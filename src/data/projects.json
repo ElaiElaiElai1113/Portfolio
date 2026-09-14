@@ -335,5 +335,578 @@
     "case_study_why": "Shows cross-platform mobile delivery with mapping, geolocation, real-time data, safety concerns, and regional requirements.",
     "case_study_contributions": ["Built Flutter passenger and driver experiences.", "Implemented routes, matching, fares, and live updates.", "Designed safety, vehicle, history, and admin workflows."],
     "case_study_md": "# GoDavao\n\n## Overview\n\nGoDavao is a cross-platform rideshare concept designed around transportation patterns in Davao, Philippines.\n\n## Problem\n\nGlobal ride models do not always cover shared local routes, group flat fares, or hourly Pakyaw rentals. Addresses and preferred driver routes can also be less standardized.\n\n## Solution\n\nI built passenger and driver modes in Flutter with route discovery, booking, ride requests, live status, history, ratings, vehicle management, and multiple ride types.\n\n## Architecture\n\nSupabase provides authentication, PostgreSQL data, and real-time updates. OSRM generates routes, while manual polyline support gives drivers control where automatic routing is not enough. Fare rules account for distance, duration, peak demand, night surcharges, fees, and carpool discounts.\n\n## Outcome\n\nThe source demonstrates a localized mobile marketplace with mapping, pricing, live coordination, and safety considerations across both sides of a ride."
+  },
+  {
+    "id": "setterlun-university",
+    "title": "Setterlun University",
+    "slug": "setterlun-university",
+    "summary": "Setterlun University brings learning, community, business coaching, and AI workspaces into one private client platform. The experience connects lessons and business context with strategy, saved work, sales operations, and a gamified campus.",
+    "role": "Full-Stack Developer · Product workflows and AI workspaces",
+    "problem": "Members need a clear path from learning to applying what they learn. Coaches and operators need shared business context, progress visibility, and practical tools across different workflows and permission levels.",
+    "solution": "A connected portal brings curriculum, roadmap progress, community, contextual AI assistance, saved work, and coaching operations together. Role, membership, and program rules guide access to the appropriate tools.",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "Vercel",
+      "LiveKit"
+    ],
+    "tags": [
+      "Learning Platform",
+      "AI Workspaces",
+      "Coaching",
+      "Sales Operations",
+      "Community"
+    ],
+    "category": "Business Systems",
+    "project_state": "client-work",
+    "client_work": true,
+    "access": "restricted",
+    "access_note": "Private client platform. Explore the interface and workflows through screenshots using demonstration data.",
+    "year": 2026,
+    "featured": false,
+    "status": "published",
+    "cover_image_url": "/assets/projects/setterlun/S01-full.webp",
+    "case_study_takeaways": [
+      "Connected learning, business context, AI workspaces and saved work in one member journey.",
+      "Contributed to member UX, Studio workflows, calendar access, coaching operations and rewards.",
+      "Kept provider setup, permissions and draft/review states explicit across the experience."
+    ],
+    "case_study_why": "Learning becomes more useful when the next action is close at hand: review a lesson, ask for contextual guidance, save a draft, and bring it to a coach or the community.",
+    "case_study_contributions": [
+      "Simplified Classroom, Roadmap and Settings journeys so members can identify their next useful step.",
+      "Improved AI Studio progressive disclosure, saved-work organization, version actions, activity and handoffs.",
+      "Implemented AI activation readiness and improved calendar access, subscriptions and validation.",
+      "Contributed to coaching operations, world navigation, member rewards and Campus Passport customization."
+    ],
+    "capabilities": [
+      {
+        "name": "AI Infrastructure",
+        "purpose": "Find the right workspace and understand its setup state.",
+        "workflow": "A suite directory groups foundations, strategy and build tools, and workforce interfaces. Readiness is separate from the catalog definition.",
+        "media_ids": [
+          "S06"
+        ]
+      },
+      {
+        "name": "AI Brain",
+        "purpose": "Give AI workspaces shared business context.",
+        "workflow": "Members describe their business, customer, offer and constraints, then reuse that context across supported tools.",
+        "media_ids": [
+          "S07"
+        ]
+      },
+      {
+        "name": "Brain Sources & Knowledge Base",
+        "purpose": "Organize the material available to AI assistance.",
+        "workflow": "The source and library routes open views inside AI Brain. Source inventory covers business context, documents, course material, call notes, agent outputs and delivery playbooks.",
+        "media_ids": [
+          "S07"
+        ]
+      },
+      {
+        "name": "AI Strategist",
+        "purpose": "Turn business context into a practical direction.",
+        "workflow": "Ask a question, review the response and its context, then continue into Studio. The displayed conversation is illustrative.",
+        "media_ids": [
+          "S08"
+        ]
+      },
+      {
+        "name": "AI Studio & saved Work",
+        "purpose": "Create a draft and keep useful work organized.",
+        "workflow": "Studio and Work are tabs within Strategist. Creation briefs lead into versioned artifacts, collections, review actions and supported handoffs. Library examples are deterministic fixtures; generation and persistence were not exercised for these captures.",
+        "media_ids": [
+          "S09",
+          "S10",
+          "S22"
+        ]
+      },
+      {
+        "name": "AI Coach Jake",
+        "purpose": "Bring contextual help into the learning journey.",
+        "workflow": "Ask about a lesson or the current page and turn guidance into a next action. Text and voice entry points exist; screenshots demonstrate text interfaces, not a live voice session.",
+        "media_ids": [
+          "S03",
+          "S11"
+        ]
+      },
+      {
+        "name": "AI Agents",
+        "purpose": "Use focused workflows for repeatable business deliverables.",
+        "workflow": "Choose a category, supply a brief, then review a run or saved asset. The complete source catalog below contains definitions, not a claim that every agent is active or executing autonomously.",
+        "media_ids": [
+          "S12",
+          "S13"
+        ],
+        "catalog": [
+          {
+            "name": "Offer + Positioning",
+            "items": [
+              "Offer Builder",
+              "Purple Ocean Offer Generator",
+              "Offer Statement Creator",
+              "Unique Mechanism Generator",
+              "Pricing Calculator",
+              "Guarantee Generator"
+            ]
+          },
+          {
+            "name": "Outbound",
+            "items": [
+              "DM Opener Generator",
+              "Cold Email Generator",
+              "Spearfishing Prospecting Agent",
+              "Bait-and-Switch Message Agent",
+              "Follow-Up Sequence Agent",
+              "Appointment Setting Script Agent",
+              "Voicemail Drop Agent"
+            ]
+          },
+          {
+            "name": "Inbound / Paid Media",
+            "items": [
+              "Ad Angle Generator",
+              "Ad Copy + Headline Generator",
+              "Creative Brief Generator",
+              "B-Roll Ad Script Agent",
+              "Video Ad Script Agent",
+              "Retargeting Sequence Agent",
+              "Image Ad Generator"
+            ]
+          },
+          {
+            "name": "Content",
+            "items": [
+              "Short-Form Content Agent",
+              "Long-Form Content Agent",
+              "Carousel Agent",
+              "Newsletter Agent",
+              "Thought Leadership Agent",
+              "Content Calendar Agent"
+            ]
+          },
+          {
+            "name": "Appointment Hygiene / Pre-Sell",
+            "items": [
+              "Confirmation Proof Page Agent",
+              "Landing Page Copy",
+              "VSL Agent",
+              "Objection Video Agent",
+              "Reminder Email Agent",
+              "Pre-Sell Email Sequence Agent",
+              "Trust Asset Agent"
+            ]
+          },
+          {
+            "name": "Sales",
+            "items": [
+              "Prescription Selling Script Agent",
+              "Objection Bank Agent",
+              "Sales Call Scorecard Agent",
+              "Care Plan PDF Agent",
+              "DIY-vs-System Comparison Table Agent"
+            ]
+          },
+          {
+            "name": "Operations",
+            "items": [
+              "Client Onboarding Map Agent",
+              "SOP Agent",
+              "Fulfillment Workflow Agent",
+              "Customer Retention Map Agent",
+              "QA Checklist Agent"
+            ]
+          },
+          {
+            "name": "Team",
+            "items": [
+              "Role Blueprint Agent",
+              "Hiring Scorecard Agent",
+              "Team Structure Agent",
+              "Delegation Plan Agent"
+            ]
+          },
+          {
+            "name": "Strategy",
+            "items": [
+              "Market Research",
+              "Competitor Research"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "AI Employees",
+        "purpose": "Review operating health by business function.",
+        "workflow": "Eleven role definitions organize weekly metrics, reports, attention states and recommendations. Connector-backed context depends on account setup. The roster shown uses preview data.",
+        "media_ids": [
+          "S14"
+        ],
+        "catalog": [
+          {
+            "name": "Complete role catalog",
+            "items": [
+              "AI Sales Manager",
+              "AI Pipeline Manager",
+              "AI Sales Trainer",
+              "AI Media Buyer",
+              "AI Content Manager",
+              "AI Fulfillment Manager",
+              "AI Customer Success Manager",
+              "AI Outbound Manager",
+              "AI Operations Manager",
+              "AI Inbox Manager",
+              "AI Calendar Manager"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "AI Ads / Media Buyer",
+        "purpose": "Review advertising context and prepare drafts.",
+        "workflow": "The workspace includes account review, ad research, script preparation and a Meta draft flow. A paused Meta draft is distinct from publishing or spending on ads. No ad was published for this case study.",
+        "media_ids": [
+          "S15"
+        ]
+      },
+      {
+        "name": "AI CEO / KPI Tracker",
+        "purpose": "Bring weekly numbers into the coaching conversation.",
+        "workflow": "Members log configurable KPIs that coaches can review, with an executive-briefing entry point. Displayed values are fictional; no financial performance result is claimed.",
+        "media_ids": [
+          "S16"
+        ]
+      },
+      {
+        "name": "Charles / AI Sales Manager",
+        "purpose": "Connect sales context, reporting and team follow-up.",
+        "workflow": "Chat sits alongside account instructions, CRM context, call reporting and grading, EOD reports, owner dashboards, appointments and team workflows. Illustrated conversations and dashboard values are local fixtures.",
+        "media_ids": [
+          "S17",
+          "S18"
+        ]
+      },
+      {
+        "name": "Learning & community",
+        "purpose": "Move from a lesson to action and feedback.",
+        "workflow": "Home highlights the next step; Classroom and Roadmap provide learning paths; community discussions give members a place to ask, share and review progress.",
+        "media_ids": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S21"
+        ]
+      },
+      {
+        "name": "Coaching & operations",
+        "purpose": "Make client progress and next actions visible.",
+        "workflow": "Coaching workspaces connect client records, check-ins, actions and calls. Supporting areas include calendar/group calls, voice rooms, resources, DFY delivery and administration.",
+        "media_ids": [
+          "S19",
+          "S16"
+        ]
+      },
+      {
+        "name": "Gamified campus",
+        "purpose": "Explore a spatial doorway into the platform.",
+        "workflow": "The 2D campus complements learning and community navigation, with curriculum-linked tower routes and rewards/challenges/leaderboards elsewhere in the portal. This is not evidence of a released Unity or multiplayer experience.",
+        "media_ids": [
+          "S20"
+        ]
+      }
+    ],
+    "case_study_md": "## From learning to useful work\n\n### The client problem\nMembers need more than a library of lessons. They need to understand what to do next, apply it to their own business, and get feedback. Coaches need enough shared context to review progress without losing the thread between curriculum, conversations and operational tasks.\n\n### Who uses the platform\nMembers explore lessons, roadmap stages, community and AI workspaces. Coaches review client check-ins, actions and calls. Sales representatives contribute reports and account activity, while owners review team priorities. Administrators manage content, access and platform operations.\n\n### A connected product journey\nA member starts on Home, continues a lesson in Classroom, and checks the relevant Roadmap stage. AI Brain supplies business context for supported AI workspaces. Jake provides contextual coaching; Strategist helps shape a direction; Studio and Work organize drafts and saved artifacts. Community and coaching provide places to review the next step.\n\nCharles supports a separate sales-management journey: account context and chat, call reporting/grading, end-of-day reporting, team workflows and an owner dashboard. AI Employees organize weekly operating reports, while AI CEO connects configurable KPIs to coaching check-ins.\n\nCalendar and group-call surfaces, voice rooms, resources and documents support the member journey. DFY workspaces organize delivery stages, notes and review. Rewards, challenges, leaderboards and Campus Passport connect progress to recognition. The 2D campus offers spatial navigation into the wider platform, including curriculum-linked tower routes.\n\n## My contribution\n\n### Product and engineering responsibilities\nI contributed across product UI, AI workspaces, coaching operations and platform workflows. My work included simplifying Classroom, Roadmap and Settings journeys; improving Studio's progressive interface, saved-work organization, version actions and handoffs; deriving AI activation readiness; improving calendar access and subscriptions; and extending rewards and Campus Passport experiences.\n\nThe application has multiple contributors. These responsibilities are supported by contribution history; they do not imply sole design, sole authorship or ownership of the client's curriculum.\n\n## Architecture and decisions\n\n### Shared context with explicit access\nThe React and TypeScript frontend uses domain data modules with Supabase-backed authentication, Postgres, storage and Edge Functions. Route and membership guards centralize role, tier and program access. Business context and source inventories connect supported AI tools without treating every document or workspace as universally accessible.\n\n### Drafts, saved work and provider boundaries\nVercel API routes and shared provider adapters separate browser workflows from server credentials. Studio separates creation, saving, version history and later handoffs so a generated draft and a persisted artifact are different states. AI activation readiness also distinguishes catalog definitions from configured capabilities. The gallery uses synthetic data to illustrate those interfaces; it does not certify provider execution or persistence.\n\n### Keeping a large platform understandable\nProgressive disclosure keeps advanced controls and catalogs available without overwhelming the first view. Simplified learning pages emphasize a useful next action. Calendar access and scoped subscriptions require careful authorization, while rewards and roadmap connections need consistent progress semantics across screens.\n\n## Providers and integrations\n\n### AI and speech\nSource adapters support OpenAI and Z.ai/GLM for AI requests, with OpenAI speech and ElevenLabs voice paths. Jake's voice entry points are part of the interface; no live voice conversation was used to make these screenshots.\n\n### Operations and infrastructure\nGoHighLevel supports CRM and sales context. Slack supports team communication, digests and event handling. Fathom supports call/transcript context and grading paths. Meta integrations support advertising/account context and draft workflows. Supabase provides the data and access foundation, Vercel hosts server API routes, and LiveKit supports authorized room-media paths.\n\nThese names describe integrations supported in source. They do not mean every integration is connected to a current client account. This case study makes no claim of autonomous execution across all agents or employee roles.\n\n## Supported outcomes\n\n### What the work delivers\nThe implementation brings learning, contextual AI interfaces, organized work, coaching and sales operations into one navigable platform. My contributions improved the member journey and the continuity of AI work and operational review. Screenshots make the private interface inspectable without distributing client access.\n\n### Evidence boundaries\nAll gallery images show the actual local application using demonstration data or deterministic local fixtures. AI responses, saved examples, campaign context and KPI values are illustrative. No customer revenue, conversion lift, user count, time saving, uptime or production-readiness claim is inferred from these images. Live generation, external publication and multi-device voice/media acceptance are outside this case study's capture evidence.",
+    "media": [
+      {
+        "id": "S01",
+        "type": "image",
+        "url": "/assets/projects/setterlun/S01-full.webp",
+        "thumbnail_url": "/assets/projects/setterlun/S01-thumb.webp",
+        "width": 1440,
+        "height": 1000,
+        "group": "Platform",
+        "caption": "Home dashboard",
+        "alt": "Home dashboard with a next lesson, member activity and community entry points.",
+        "evidence_note": "Demonstration data. Local demonstration data; no live workflow acceptance inferred.",
+        "sort_order": 1
+      },
+      {
+        "id": "S06",
+        "type": "image",
+        "url": "/assets/projects/setterlun/S06-full.webp",
+        "thumbnail_url": "/assets/projects/setterlun/S06-thumb.webp",
+        "width": 1440,
+        "height": 1000,
+        "group": "AI",
+        "caption": "AI suite directory",
+        "alt": "AI Infrastructure groups business context, strategy and workforce tools.",
+        "evidence_note": "Demonstration data. Local demonstration data; no live workflow acceptance inferred.",
+        "sort_order": 2
+      },
+      {
+        "id": "S10",
+        "type": "image",
+        "url": "/assets/projects/setterlun/S10-full.webp",
+        "thumbnail_url": "/assets/projects/setterlun/S10-thumb.webp",
+        "width": 1440,
+        "height": 1000,
+        "group": "AI",
+        "caption": "Saved Work and artifact preview",
+        "alt": "Saved Work shows a fictional artifact, collection and version actions.",
+        "evidence_note": "Demonstration data. Synthetic data-hook fixture; no generation, persistence or write action exercised.",
+        "sort_order": 3
+      },
+      {
+        "id": "S14",
+        "type": "image",
+        "url": "/assets/projects/setterlun/S14-full.webp",
+        "thumbnail_url": "/assets/projects/setterlun/S14-thumb.webp",
+        "width": 1440,
+        "height": 1000,
+        "group": "AI",
+        "caption": "AI Employee roster",
+        "alt": "AI Employees preview weekly operating health and reporting states.",
+        "evidence_note": "Demonstration data. Built-in synthetic employee data; role definitions do not establish autonomous execution.",
+        "sort_order": 4
+      },
+      {
+        "id": "S02",
+        "type": "image",
+        "url": "/assets/projects/setterlun/S02-full.webp",
+        "thumbnail_url": "/assets/projects/setterlun/S02-thumb.webp",
+        "width": 1440,
+        "height": 1000,
+        "group": "Platform",
+        "caption": "Classroom discovery",
+        "alt": "Classroom course cards organize the member learning path.",
+        "evidence_note": "Demonstration data. Built-in demonstration catalog; course playback not exercised.",
+        "sort_order": 5
+      },
+      {
+        "id": "S03",
+        "type": "image",
+        "url": "/assets/projects/setterlun/S03-full.webp",
+        "thumbnail_url": "/assets/projects/setterlun/S03-thumb.webp",
+        "width": 1440,
+        "height": 1000,
+        "group": "Platform",
+        "caption": "Lesson workspace",
+        "alt": "A demonstration onboarding lesson with summary, notes, resources and completion action.",
+        "evidence_note": "Demonstration data. Generic demo lesson only. No client lesson video or proprietary training material captured.",
+        "sort_order": 6
+      },
+      {
+        "id": "S04",
+        "type": "image",
+        "url": "/assets/projects/setterlun/S04-full.webp",
+        "thumbnail_url": "/assets/projects/setterlun/S04-thumb.webp",
+        "width": 1440,
+        "height": 1000,
+        "group": "Platform",
+        "caption": "Roadmap progression",
+        "alt": "Roadmap stages connect business learning to a next action.",
+        "evidence_note": "Demonstration data. Local demonstration data; no live workflow acceptance inferred.",
+        "sort_order": 7
+      },
+      {
+        "id": "S05",
+        "type": "image",
+        "url": "/assets/projects/setterlun/S05-full.webp",
+        "thumbnail_url": "/assets/projects/setterlun/S05-thumb.webp",
+        "width": 1440,
+        "height": 1000,
+        "group": "Platform",
+        "caption": "Community discussion",
+        "alt": "Demonstration community discussion with channels, replies and reactions.",
+        "evidence_note": "Demonstration data. Local seeded community data; no real member messages.",
+        "sort_order": 8
+      },
+      {
+        "id": "S07",
+        "type": "image",
+        "url": "/assets/projects/setterlun/S07-full.webp",
+        "thumbnail_url": "/assets/projects/setterlun/S07-thumb.webp",
+        "width": 1440,
+        "height": 1000,
+        "group": "AI",
+        "caption": "AI Brain context",
+        "alt": "AI Brain brings fictional business context, source coverage and workspace readiness together.",
+        "evidence_note": "Demonstration data. Sources/library are additional AI Brain views; detailed ingestion was not exercised.",
+        "sort_order": 9
+      },
+      {
+        "id": "S08",
+        "type": "image",
+        "url": "/assets/projects/setterlun/S08-full.webp",
+        "thumbnail_url": "/assets/projects/setterlun/S08-thumb.webp",
+        "width": 1440,
+        "height": 1000,
+        "group": "AI",
+        "caption": "AI Strategist conversation",
+        "alt": "AI Strategist displays an illustrative action plan for fictional Northstar Studio.",
+        "evidence_note": "Demonstration data. Seeded illustrative response; no model request.",
+        "sort_order": 10
+      },
+      {
+        "id": "S09",
+        "type": "image",
+        "url": "/assets/projects/setterlun/S09-full.webp",
+        "thumbnail_url": "/assets/projects/setterlun/S09-thumb.webp",
+        "width": 1440,
+        "height": 1000,
+        "group": "AI",
+        "caption": "AI Studio creation brief",
+        "alt": "AI Studio accepts a fictional brief and offers landing-page, widget and image formats.",
+        "evidence_note": "Demonstration data. Live generation intentionally unavailable in demo mode.",
+        "sort_order": 11
+      },
+      {
+        "id": "S11",
+        "type": "image",
+        "url": "/assets/projects/setterlun/S11-full.webp",
+        "thumbnail_url": "/assets/projects/setterlun/S11-thumb.webp",
+        "width": 1440,
+        "height": 1000,
+        "group": "AI",
+        "caption": "Contextual Jake coaching",
+        "alt": "Jake displays an illustrative coaching conversation and text/voice entry points.",
+        "evidence_note": "Demonstration data. Seeded text only; live voice and speech-provider execution not exercised.",
+        "sort_order": 12
+      },
+      {
+        "id": "S12",
+        "type": "image",
+        "url": "/assets/projects/setterlun/S12-full.webp",
+        "thumbnail_url": "/assets/projects/setterlun/S12-thumb.webp",
+        "width": 1440,
+        "height": 1000,
+        "group": "AI",
+        "caption": "AI Agent directory",
+        "alt": "The source-defined agent catalog groups specialized business workflows.",
+        "evidence_note": "Demonstration data. Local fixture supplies source catalog; availability labels are demonstration state.",
+        "sort_order": 13
+      },
+      {
+        "id": "S13",
+        "type": "image",
+        "url": "/assets/projects/setterlun/S13-full.webp",
+        "thumbnail_url": "/assets/projects/setterlun/S13-thumb.webp",
+        "width": 1440,
+        "height": 1000,
+        "group": "AI",
+        "caption": "Offer Builder result review",
+        "alt": "Offer Builder reviews an illustrative result with copy and save-as-asset actions.",
+        "evidence_note": "Demonstration data. Deterministic history fixture; no live run or saved mutation performed.",
+        "sort_order": 14
+      },
+      {
+        "id": "S15",
+        "type": "image",
+        "url": "/assets/projects/setterlun/S15-full.webp",
+        "thumbnail_url": "/assets/projects/setterlun/S15-thumb.webp",
+        "width": 1440,
+        "height": 1000,
+        "group": "AI",
+        "caption": "AI Ads workspace",
+        "alt": "AI Media Buyer exposes account review, ad research, script and paused-draft tools.",
+        "evidence_note": "Demonstration data. Meta is disconnected. Draft creation, account performance and ad publication are not demonstrated.",
+        "sort_order": 15
+      },
+      {
+        "id": "S16",
+        "type": "image",
+        "url": "/assets/projects/setterlun/S16-full.webp",
+        "thumbnail_url": "/assets/projects/setterlun/S16-thumb.webp",
+        "width": 1440,
+        "height": 1000,
+        "group": "Operations",
+        "caption": "AI CEO and weekly KPIs",
+        "alt": "AI CEO tracks fictional customer interviews, briefs reviewed and learning hours.",
+        "evidence_note": "Demonstration data. Synthetic KPI history; no actual financial or commercial outcomes. Briefing generation not exercised.",
+        "sort_order": 16
+      },
+      {
+        "id": "S17",
+        "type": "image",
+        "url": "/assets/projects/setterlun/S17-full.webp",
+        "thumbnail_url": "/assets/projects/setterlun/S17-thumb.webp",
+        "width": 1440,
+        "height": 1000,
+        "group": "Operations",
+        "caption": "Charles sales conversation",
+        "alt": "Charles displays a fictional sales-review conversation and account context.",
+        "evidence_note": "Demonstration data. Local response fixture; no live AI, CRM or messaging requests.",
+        "sort_order": 17
+      },
+      {
+        "id": "S18",
+        "type": "image",
+        "url": "/assets/projects/setterlun/S18-full.webp",
+        "thumbnail_url": "/assets/projects/setterlun/S18-thumb.webp",
+        "width": 1440,
+        "height": 1000,
+        "group": "Operations",
+        "caption": "Owner reporting dashboard",
+        "alt": "Owner reporting combines illustrative priorities, appointments and accountability indicators.",
+        "evidence_note": "Demonstration data. All values are fixtures. Live as-of text is part of the actual UI, not live evidence.",
+        "sort_order": 18
+      },
+      {
+        "id": "S19",
+        "type": "image",
+        "url": "/assets/projects/setterlun/S19-full.webp",
+        "thumbnail_url": "/assets/projects/setterlun/S19-thumb.webp",
+        "width": 1440,
+        "height": 1000,
+        "group": "Operations",
+        "caption": "Coaching client management",
+        "alt": "Client management displays fictional members, program status and assigned coaching.",
+        "evidence_note": "Demonstration data. Reserved example addresses and fictional coaches; no invitations or customer records changed.",
+        "sort_order": 19
+      },
+      {
+        "id": "S20",
+        "type": "image",
+        "url": "/assets/projects/setterlun/S20-full.webp",
+        "thumbnail_url": "/assets/projects/setterlun/S20-thumb.webp",
+        "width": 1440,
+        "height": 1000,
+        "group": "World",
+        "caption": "2D campus",
+        "alt": "A demo explorer navigates the 2D campus and its learning-room entry points.",
+        "evidence_note": "Demonstration data. Local rendering only. Presence and media remain unavailable; no Unity release or multiplayer claim.",
+        "sort_order": 20
+      },
+      {
+        "id": "S21",
+        "type": "image",
+        "url": "/assets/projects/setterlun/S21-full.webp",
+        "thumbnail_url": "/assets/projects/setterlun/S21-thumb.webp",
+        "width": 390,
+        "height": 844,
+        "group": "Mobile",
+        "caption": "Mobile Home",
+        "alt": "Mobile Home prioritizes the next member action.",
+        "evidence_note": "Demonstration data. Local demonstration data; no live workflow acceptance inferred.",
+        "sort_order": 21
+      },
+      {
+        "id": "S22",
+        "type": "image",
+        "url": "/assets/projects/setterlun/S22-full.webp",
+        "thumbnail_url": "/assets/projects/setterlun/S22-thumb.webp",
+        "width": 390,
+        "height": 844,
+        "group": "Mobile",
+        "caption": "Mobile saved Work",
+        "alt": "Mobile Work presents fictional artifacts, collections and review actions.",
+        "evidence_note": "Demonstration data. Synthetic data-hook fixture; no generated or persisted provider result.",
+        "sort_order": 22
+      }
+    ]
   }
 ]

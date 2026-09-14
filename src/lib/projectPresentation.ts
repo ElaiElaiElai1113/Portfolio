@@ -39,6 +39,7 @@ export function getProjectBadges(project: Project) {
 }
 
 export function getProjectActions(project: Project): ProjectAction[] {
+  if (project.access === "restricted") return [];
   const actions: ProjectAction[] = [];
   if (project.live_url && project.project_state !== "archived-build") {
     actions.push({

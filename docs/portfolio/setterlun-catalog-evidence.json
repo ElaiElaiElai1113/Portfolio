@@ -1,0 +1,1067 @@
+{
+  "source": {
+    "repository": "skool",
+    "head": "45a9143d",
+    "basis": "Read-only local source catalog; no hosted/provider acceptance inferred",
+    "date": "2026-09-14"
+  },
+  "counts": {
+    "agents": 49,
+    "agentCategories": 9,
+    "employeeRoles": 11,
+    "infrastructureModules": 7
+  },
+  "infrastructureGroups": [
+    {
+      "id": "foundations",
+      "label": "Foundations",
+      "description": "Give every AI workspace the business context and knowledge it needs."
+    },
+    {
+      "id": "strategy-build",
+      "label": "Strategy & Build",
+      "description": "Turn business context into plans, assets, and repeatable agent workflows."
+    },
+    {
+      "id": "ai-workforce",
+      "label": "AI Workforce",
+      "description": "Deploy role-specific AI systems into delivery and revenue operations."
+    }
+  ],
+  "infrastructureModules": [
+    {
+      "id": "ai-brain",
+      "label": "AI Brain",
+      "description": "Build the shared business context that powers your AI workspaces.",
+      "path": "/ai-brain",
+      "group": "foundations",
+      "icon": "brain",
+      "programManaged": true
+    },
+    {
+      "id": "ai-ceo",
+      "label": "AI CEO",
+      "description": "Review the business from an executive operating perspective.",
+      "path": "/ai-ceo",
+      "group": "foundations",
+      "icon": "crown",
+      "programManaged": false
+    },
+    {
+      "id": "knowledge-base",
+      "label": "Knowledge Base",
+      "description": "Manage the source material available to your AI system.",
+      "path": "/knowledge-base",
+      "group": "foundations",
+      "icon": "book",
+      "programManaged": true
+    },
+    {
+      "id": "ai-strategist",
+      "label": "AI Strategist",
+      "description": "Translate business context into grounded strategic direction.",
+      "path": "/ai-strategist",
+      "group": "strategy-build",
+      "icon": "target",
+      "programManaged": true,
+      "brainToolId": "strategist"
+    },
+    {
+      "id": "ai-agents",
+      "label": "AI Agents",
+      "description": "Run focused agents for repeatable planning and production work.",
+      "path": "/ai-agents",
+      "group": "strategy-build",
+      "icon": "sparkles",
+      "programManaged": true,
+      "brainToolId": "agents"
+    },
+    {
+      "id": "ai-employees",
+      "label": "AI Employees",
+      "description": "Create specialized AI roles for operational ownership.",
+      "path": "/ai-employees",
+      "group": "ai-workforce",
+      "icon": "users",
+      "programManaged": true,
+      "brainToolId": "employees"
+    },
+    {
+      "id": "ai-sales-manager",
+      "label": "AI Sales Manager",
+      "description": "Operate sales coaching, reporting, and accountability with Charles.",
+      "path": "/ai-sales-manager",
+      "group": "ai-workforce",
+      "icon": "bot",
+      "programManaged": true
+    }
+  ],
+  "agentCategories": [
+    {
+      "name": "Offer + Positioning",
+      "agents": [
+        {
+          "id": "agent-offer-builder",
+          "name": "Offer Builder",
+          "slug": "offer-builder",
+          "description": "Scores and diagnoses the current offer across buyer, pain, promise, mechanism, proof, pricing, and next asset."
+        },
+        {
+          "id": "agent-purple-ocean-offer",
+          "name": "Purple Ocean Offer Generator",
+          "slug": "purple-ocean-offer",
+          "description": "Generates differentiated Purple Ocean offer variants with mechanism, pricing, stack, and risk reversal."
+        },
+        {
+          "id": "agent-offer-statement",
+          "name": "Offer Statement Creator",
+          "slug": "offer-statement",
+          "description": "Crafts a clear 'I help X achieve Y with Z' offer statement."
+        },
+        {
+          "id": "agent-unique-mechanism",
+          "name": "Unique Mechanism Generator",
+          "slug": "unique-mechanism",
+          "description": "Names and explains a signature framework or proprietary-feeling method."
+        },
+        {
+          "id": "agent-pricing-calculator",
+          "name": "Pricing Calculator",
+          "slug": "pricing-calculator",
+          "description": "Builds pricing recommendations, anchors, packages, and payment options."
+        },
+        {
+          "id": "agent-guarantee-generator",
+          "name": "Guarantee Generator",
+          "slug": "guarantee-generator",
+          "description": "Creates risk-reversal options that strengthen the offer without overpromising."
+        }
+      ]
+    },
+    {
+      "name": "Outbound",
+      "agents": [
+        {
+          "id": "agent-dm-opener",
+          "name": "DM Opener Generator",
+          "slug": "dm-opener",
+          "description": "Creates curiosity-driven cold DM openers and follow-ups from avatar pain language."
+        },
+        {
+          "id": "agent-cold-email",
+          "name": "Cold Email Generator",
+          "slug": "cold-email",
+          "description": "Writes cold email sequences with subject lines, preheaders, CTAs, and reply triggers."
+        },
+        {
+          "id": "agent-spearfishing",
+          "name": "Spearfishing Prospecting Agent",
+          "slug": "spearfishing",
+          "description": "Creates hyper-researched 1:1 prospect messages."
+        },
+        {
+          "id": "agent-bait-switch",
+          "name": "Bait-and-Switch Message Agent",
+          "slug": "bait-switch",
+          "description": "Writes curiosity-led non-pitch openers."
+        },
+        {
+          "id": "agent-follow-up-sequence",
+          "name": "Follow-Up Sequence Agent",
+          "slug": "follow-up-sequence",
+          "description": "Builds multi-touch outbound follow-up sequences."
+        },
+        {
+          "id": "agent-appointment-setting",
+          "name": "Appointment Setting Script Agent",
+          "slug": "appointment-setting",
+          "description": "Creates setter scripts, qualification flows, and booking handoffs."
+        },
+        {
+          "id": "agent-voicemail-drop",
+          "name": "Voicemail Drop Agent",
+          "slug": "voicemail-drop",
+          "description": "Writes short cold voicemail scripts."
+        }
+      ]
+    },
+    {
+      "name": "Inbound / Paid Media",
+      "agents": [
+        {
+          "id": "agent-ad-angle",
+          "name": "Ad Angle Generator",
+          "slug": "ad-angle",
+          "description": "Generates paid campaign hook angles from avatar pains and desired outcomes."
+        },
+        {
+          "id": "agent-ad-copy",
+          "name": "Ad Copy + Headline Generator",
+          "slug": "ad-copy",
+          "description": "Writes ad headlines and primary text for paid campaigns."
+        },
+        {
+          "id": "agent-creative-brief",
+          "name": "Creative Brief Generator",
+          "slug": "creative-brief",
+          "description": "Creates briefs for designers, editors, and media buyers."
+        },
+        {
+          "id": "agent-broll-ad-script",
+          "name": "B-Roll Ad Script Agent",
+          "slug": "broll-ad-script",
+          "description": "Writes B-roll voiceover ad scripts."
+        },
+        {
+          "id": "agent-video-ad-script",
+          "name": "Video Ad Script Agent",
+          "slug": "video-ad-script",
+          "description": "Writes on-camera video ad scripts."
+        },
+        {
+          "id": "agent-retargeting-sequence",
+          "name": "Retargeting Sequence Agent",
+          "slug": "retargeting-sequence",
+          "description": "Builds retargeting ad sequences by funnel stage."
+        },
+        {
+          "id": "agent-image-ad",
+          "name": "Image Ad Generator",
+          "slug": "image-ad",
+          "description": "Creates ad image concepts, image prompts, headlines, and primary text."
+        }
+      ]
+    },
+    {
+      "name": "Content",
+      "agents": [
+        {
+          "id": "agent-content-agent",
+          "name": "Short-Form Content Agent",
+          "slug": "content-agent",
+          "description": "Creates hooks, captions, and short-form scripts from the member offer and audience."
+        },
+        {
+          "id": "agent-long-form-content",
+          "name": "Long-Form Content Agent",
+          "slug": "long-form-content",
+          "description": "Writes long-form posts, blog drafts, YouTube outlines, and podcast scripts."
+        },
+        {
+          "id": "agent-carousel-agent",
+          "name": "Carousel Agent",
+          "slug": "carousel-agent",
+          "description": "Creates multi-slide social carousel scripts."
+        },
+        {
+          "id": "agent-newsletter-agent",
+          "name": "Newsletter Agent",
+          "slug": "newsletter-agent",
+          "description": "Writes email newsletter drafts and recurring sections."
+        },
+        {
+          "id": "agent-thought-leadership",
+          "name": "Thought Leadership Agent",
+          "slug": "thought-leadership",
+          "description": "Creates POV posts and authority-building content."
+        },
+        {
+          "id": "agent-content-calendar",
+          "name": "Content Calendar Agent",
+          "slug": "content-calendar",
+          "description": "Builds weekly or monthly content plans."
+        }
+      ]
+    },
+    {
+      "name": "Appointment Hygiene / Pre-Sell",
+      "agents": [
+        {
+          "id": "agent-confirmation-proof-page",
+          "name": "Confirmation Proof Page Agent",
+          "slug": "confirmation-proof-page",
+          "description": "Creates post-booking proof and indoctrination pages."
+        },
+        {
+          "id": "agent-landing-page-copy",
+          "name": "Landing Page Copy",
+          "slug": "landing-page-copy",
+          "description": "Writes full landing page copy from hero to FAQ using the Business Brain."
+        },
+        {
+          "id": "agent-vsl-agent",
+          "name": "VSL Agent",
+          "slug": "vsl-agent",
+          "description": "Writes a video sales letter script using the avatar, pains, mechanism, proof, and offer stack."
+        },
+        {
+          "id": "agent-objection-video",
+          "name": "Objection Video Agent",
+          "slug": "objection-video",
+          "description": "Plans pre-call videos that handle common objections."
+        },
+        {
+          "id": "agent-reminder-email",
+          "name": "Reminder Email Agent",
+          "slug": "reminder-email",
+          "description": "Writes show-up rate boosting reminder emails."
+        },
+        {
+          "id": "agent-pre-sell-sequence",
+          "name": "Pre-Sell Email Sequence Agent",
+          "slug": "pre-sell-sequence",
+          "description": "Writes pre-call indoctrination email sequences."
+        },
+        {
+          "id": "agent-trust-asset",
+          "name": "Trust Asset Agent",
+          "slug": "trust-asset",
+          "description": "Creates case studies, proof assets, and credibility builders."
+        }
+      ]
+    },
+    {
+      "name": "Sales",
+      "agents": [
+        {
+          "id": "agent-prescription-selling",
+          "name": "Prescription Selling Script Agent",
+          "slug": "prescription-selling",
+          "description": "Creates diagnosis-led sales scripts using symptoms, diagnosis, and prescription."
+        },
+        {
+          "id": "agent-objection-bank",
+          "name": "Objection Bank Agent",
+          "slug": "objection-bank",
+          "description": "Builds objection, educate, and reframe swipe files."
+        },
+        {
+          "id": "agent-sales-scorecard",
+          "name": "Sales Call Scorecard Agent",
+          "slug": "sales-scorecard",
+          "description": "Creates scorecards to grade sales calls and identify coaching opportunities."
+        },
+        {
+          "id": "agent-care-plan-pdf",
+          "name": "Care Plan PDF Agent",
+          "slug": "care-plan-pdf",
+          "description": "Creates tailored post-call care plan deliverables."
+        },
+        {
+          "id": "agent-diy-comparison",
+          "name": "DIY-vs-System Comparison Table Agent",
+          "slug": "diy-comparison",
+          "description": "Creates comparison tables that justify the system over doing it alone."
+        }
+      ]
+    },
+    {
+      "name": "Operations",
+      "agents": [
+        {
+          "id": "agent-client-onboarding-map",
+          "name": "Client Onboarding Map Agent",
+          "slug": "client-onboarding-map",
+          "description": "Maps the step-by-step onboarding flow for new clients."
+        },
+        {
+          "id": "agent-sop-agent",
+          "name": "SOP Agent",
+          "slug": "sop-agent",
+          "description": "Turns a process into a clear standard operating procedure with owner, inputs, steps, QA, and handoff."
+        },
+        {
+          "id": "agent-fulfillment-workflow",
+          "name": "Fulfillment Workflow Agent",
+          "slug": "fulfillment-workflow",
+          "description": "Builds end-to-end delivery workflows."
+        },
+        {
+          "id": "agent-retention-map",
+          "name": "Customer Retention Map Agent",
+          "slug": "retention-map",
+          "description": "Maps retention touchpoints, triggers, and save plays."
+        },
+        {
+          "id": "agent-qa-checklist",
+          "name": "QA Checklist Agent",
+          "slug": "qa-checklist",
+          "description": "Creates quality assurance checklists for delivery and assets."
+        }
+      ]
+    },
+    {
+      "name": "Team",
+      "agents": [
+        {
+          "id": "agent-role-blueprint",
+          "name": "Role Blueprint Agent",
+          "slug": "role-blueprint",
+          "description": "Defines role responsibilities, outcomes, scorecards, and handoffs."
+        },
+        {
+          "id": "agent-hiring-scorecard",
+          "name": "Hiring Scorecard Agent",
+          "slug": "hiring-scorecard",
+          "description": "Creates scorecards for evaluating candidates."
+        },
+        {
+          "id": "agent-team-structure",
+          "name": "Team Structure Agent",
+          "slug": "team-structure",
+          "description": "Builds org charts, reporting lines, and team operating models."
+        },
+        {
+          "id": "agent-delegation-plan",
+          "name": "Delegation Plan Agent",
+          "slug": "delegation-plan",
+          "description": "Prioritizes what to delegate and to whom."
+        }
+      ]
+    },
+    {
+      "name": "Strategy",
+      "agents": [
+        {
+          "id": "agent-market-research",
+          "name": "Market Research",
+          "slug": "market-research",
+          "description": "Produces market sizing, trends, demand signals, and strategic opportunities from the Business Brain."
+        },
+        {
+          "id": "agent-competitor-research",
+          "name": "Competitor Research",
+          "slug": "competitor-research",
+          "description": "Finds competitor gaps, positioning angles, hooks, and messaging opportunities."
+        }
+      ]
+    }
+  ],
+  "employeeRoles": [
+    {
+      "key": "sales",
+      "title": "AI Sales Manager",
+      "description": "Reviews calls against Prescription Selling and scores symptoms, diagnosis, and close.",
+      "metrics": [
+        {
+          "key": "calls_taken",
+          "label": "Calls taken"
+        },
+        {
+          "key": "show_rate",
+          "label": "Show rate"
+        },
+        {
+          "key": "closes",
+          "label": "Closes"
+        },
+        {
+          "key": "revenue",
+          "label": "Revenue"
+        },
+        {
+          "key": "avg_score",
+          "label": "Average call score"
+        }
+      ]
+    },
+    {
+      "key": "pipeline",
+      "title": "AI Pipeline Manager",
+      "description": "Monitors CRM stages, stale leads, no-shows, and follow-up gaps.",
+      "metrics": [
+        {
+          "key": "new_leads",
+          "label": "New leads"
+        },
+        {
+          "key": "stale_leads",
+          "label": "Stale leads"
+        },
+        {
+          "key": "no_shows",
+          "label": "No-shows"
+        },
+        {
+          "key": "follow_ups_due",
+          "label": "Follow-ups due"
+        }
+      ]
+    },
+    {
+      "key": "sales_trainer",
+      "title": "AI Sales Trainer",
+      "description": "Builds drills and roleplays from real objection patterns.",
+      "metrics": [
+        {
+          "key": "drills_run",
+          "label": "Drills run"
+        },
+        {
+          "key": "roleplays",
+          "label": "Roleplays completed"
+        },
+        {
+          "key": "top_objection",
+          "label": "Top objection"
+        }
+      ]
+    },
+    {
+      "key": "media_buyer",
+      "title": "AI Media Buyer",
+      "description": "Reviews ad performance and recommends kill, scale, or iterate decisions.",
+      "metrics": [
+        {
+          "key": "spend",
+          "label": "Spend"
+        },
+        {
+          "key": "cpl",
+          "label": "Cost per lead"
+        },
+        {
+          "key": "cpa",
+          "label": "Cost per acquisition"
+        },
+        {
+          "key": "roas",
+          "label": "ROAS"
+        },
+        {
+          "key": "booked_calls",
+          "label": "Booked calls"
+        }
+      ]
+    },
+    {
+      "key": "content",
+      "title": "AI Content Manager",
+      "description": "Tracks posting cadence, top hooks, and audience growth.",
+      "metrics": [
+        {
+          "key": "posts",
+          "label": "Posts published"
+        },
+        {
+          "key": "views",
+          "label": "Total views"
+        },
+        {
+          "key": "followers_gained",
+          "label": "Followers gained"
+        },
+        {
+          "key": "top_hook",
+          "label": "Top hook"
+        }
+      ]
+    },
+    {
+      "key": "fulfillment",
+      "title": "AI Fulfillment Manager",
+      "description": "Monitors onboarding and delivery against SOPs.",
+      "metrics": [
+        {
+          "key": "active_clients",
+          "label": "Active clients"
+        },
+        {
+          "key": "overdue_tasks",
+          "label": "Overdue tasks"
+        },
+        {
+          "key": "sla_breaches",
+          "label": "SLA breaches"
+        },
+        {
+          "key": "onboarding_in_progress",
+          "label": "Onboardings in progress"
+        }
+      ]
+    },
+    {
+      "key": "customer_success",
+      "title": "AI Customer Success Manager",
+      "description": "Tracks client health, retention, and churn risk.",
+      "metrics": [
+        {
+          "key": "active_clients",
+          "label": "Active clients"
+        },
+        {
+          "key": "at_risk",
+          "label": "At-risk clients"
+        },
+        {
+          "key": "renewals_due",
+          "label": "Renewals due within 30 days"
+        },
+        {
+          "key": "wins_logged",
+          "label": "Client wins logged"
+        }
+      ]
+    },
+    {
+      "key": "outbound",
+      "title": "AI Outbound Manager",
+      "description": "Monitors prospecting volume, reply rates, and booked calls.",
+      "metrics": [
+        {
+          "key": "dms_sent",
+          "label": "DMs sent"
+        },
+        {
+          "key": "replies",
+          "label": "Replies"
+        },
+        {
+          "key": "calls_booked",
+          "label": "Calls booked"
+        }
+      ]
+    },
+    {
+      "key": "ops",
+      "title": "AI Operations Manager",
+      "description": "Tracks SOP usage, fulfillment SLAs, and bottlenecks.",
+      "metrics": [
+        {
+          "key": "sops_followed",
+          "label": "SOPs followed"
+        },
+        {
+          "key": "sla_breaches",
+          "label": "SLA breaches"
+        },
+        {
+          "key": "active_clients",
+          "label": "Active clients"
+        }
+      ]
+    },
+    {
+      "key": "inbox",
+      "title": "AI Inbox Manager",
+      "description": "Triages inbound communication, drafts replies, and surfaces priorities.",
+      "metrics": [
+        {
+          "key": "unread",
+          "label": "Unread messages"
+        },
+        {
+          "key": "response_hours",
+          "label": "Average response time"
+        },
+        {
+          "key": "vip_threads",
+          "label": "VIP threads"
+        }
+      ]
+    },
+    {
+      "key": "calendar",
+      "title": "AI Calendar Manager",
+      "description": "Protects deep work and ensures CEO priorities receive time.",
+      "metrics": [
+        {
+          "key": "deep_work_hours",
+          "label": "Deep-work time"
+        },
+        {
+          "key": "meetings",
+          "label": "Meetings"
+        },
+        {
+          "key": "ceo_priority_hours",
+          "label": "CEO-priority time"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "path": "/login",
+      "implementation": "PublicRoute LoginPage PublicRoute"
+    },
+    {
+      "path": "/signup",
+      "implementation": "PublicRoute SignupPage PublicRoute"
+    },
+    {
+      "path": "/forgot-password",
+      "implementation": "PublicRoute ForgotPasswordPage PublicRoute"
+    },
+    {
+      "path": "/reset-password",
+      "implementation": "ResetPasswordPage"
+    },
+    {
+      "path": "/profile/:username",
+      "implementation": "ProfilePage"
+    },
+    {
+      "path": "/eod/:token",
+      "implementation": "PublicEodForm"
+    },
+    {
+      "path": "/join/:program",
+      "implementation": "JoinProgramPage"
+    },
+    {
+      "path": "/onboarding",
+      "implementation": "ProtectedRoute OnboardingPage ProtectedRoute"
+    },
+    {
+      "path": "/calendar/connected",
+      "implementation": "ProtectedRoute CalendarConnectedPage ProtectedRoute"
+    },
+    {
+      "path": "/world/*",
+      "implementation": "ProtectedRoute MembershipRoute WorldRouter MembershipRoute ProtectedRoute"
+    },
+    {
+      "path": "/world-v1/*",
+      "implementation": "ProtectedRoute MembershipRoute WorldRouter variant=\"v1\" MembershipRoute ProtectedRoute"
+    },
+    {
+      "path": "/",
+      "implementation": "MembershipRoute PortalHomePage MembershipRoute"
+    },
+    {
+      "path": "/classroom",
+      "implementation": "MembershipRoute ClassroomPage MembershipRoute"
+    },
+    {
+      "path": "/classroom/lesson/:lessonId",
+      "implementation": "MembershipRoute LessonPage MembershipRoute"
+    },
+    {
+      "path": "/classroom/path/:courseId",
+      "implementation": "MembershipRoute CoursePathwayPage MembershipRoute"
+    },
+    {
+      "path": "/roadmap",
+      "implementation": "MembershipRoute RoadmapPage MembershipRoute"
+    },
+    {
+      "path": "/coaching",
+      "implementation": "ProgramMembershipRoute CoachingPage ProgramMembershipRoute"
+    },
+    {
+      "path": "/clients",
+      "implementation": "MembershipRoute programManaged ClientsPage MembershipRoute"
+    },
+    {
+      "path": "/clients/:clientId",
+      "implementation": "MembershipRoute programManaged ClientWorkspacePage MembershipRoute"
+    },
+    {
+      "path": "/group-calls",
+      "implementation": "MembershipRoute programManaged GroupCallsPage MembershipRoute"
+    },
+    {
+      "path": "/toolkit",
+      "implementation": "MembershipRoute ToolkitPage MembershipRoute"
+    },
+    {
+      "path": "/scaling-lab",
+      "implementation": "PlatformAdminRoute ScalingLab PlatformAdminRoute"
+    },
+    {
+      "path": "/scaling-lab/roadmaps",
+      "implementation": "PlatformAdminRoute LabRoadmaps PlatformAdminRoute"
+    },
+    {
+      "path": "/scaling-lab/roadmaps/:key/:stepId",
+      "implementation": "PlatformAdminRoute LabRoadmapStep PlatformAdminRoute"
+    },
+    {
+      "path": "/scaling-lab/kpi-tracker",
+      "implementation": "PlatformAdminRoute AICeoPage PlatformAdminRoute"
+    },
+    {
+      "path": "/scaling-lab/:sectionId",
+      "implementation": "PlatformAdminRoute ScalingLab PlatformAdminRoute"
+    },
+    {
+      "path": "/ai-ceo",
+      "implementation": "MembershipRoute AICeoPage MembershipRoute"
+    },
+    {
+      "path": "/kpi",
+      "implementation": "MembershipRoute KpiFormPage MembershipRoute"
+    },
+    {
+      "path": "/community",
+      "implementation": "MembershipRoute CommunityPage MembershipRoute"
+    },
+    {
+      "path": "/wins",
+      "implementation": "MembershipRoute WinsPage MembershipRoute"
+    },
+    {
+      "path": "/challenges",
+      "implementation": "MembershipRoute AdventurePage MembershipRoute"
+    },
+    {
+      "path": "/adventure",
+      "implementation": "MembershipRoute Navigate to=\" challenges\" replace MembershipRoute"
+    },
+    {
+      "path": "/experts",
+      "implementation": "MembershipRoute ExpertsPage MembershipRoute"
+    },
+    {
+      "path": "/verified-experts",
+      "implementation": "MembershipRoute VerifiedExpertsPage MembershipRoute"
+    },
+    {
+      "path": "/verified-partners",
+      "implementation": "MembershipRoute VerifiedPartnersPage MembershipRoute"
+    },
+    {
+      "path": "/bounty-board",
+      "implementation": "MembershipRoute BountyBoardPage MembershipRoute"
+    },
+    {
+      "path": "/resources",
+      "implementation": "MembershipRoute ResourcesPage MembershipRoute"
+    },
+    {
+      "path": "/documents",
+      "implementation": "MembershipRoute DocumentsPage MembershipRoute"
+    },
+    {
+      "path": "/calendar",
+      "implementation": "MembershipRoute CalendarPage MembershipRoute"
+    },
+    {
+      "path": "/weekly-digest",
+      "implementation": "MembershipRoute WeeklyDigestPage MembershipRoute"
+    },
+    {
+      "path": "/market-report",
+      "implementation": "MembershipRoute MarketReportPage MembershipRoute"
+    },
+    {
+      "path": "/community-pulse",
+      "implementation": "MembershipRoute CommunityPulsePage MembershipRoute"
+    },
+    {
+      "path": "/voice-rooms",
+      "implementation": "MembershipRoute VoiceRoomsPage MembershipRoute"
+    },
+    {
+      "path": "/polls",
+      "implementation": "MembershipRoute PollsPage MembershipRoute"
+    },
+    {
+      "path": "/feature-requests",
+      "implementation": "MembershipRoute FeatureRequestsPage MembershipRoute"
+    },
+    {
+      "path": "/bug-reports",
+      "implementation": "MembershipRoute BugReportsPage MembershipRoute"
+    },
+    {
+      "path": "/ai-coach",
+      "implementation": "MembershipRoute Navigate to=\" ai-strategist\" replace MembershipRoute"
+    },
+    {
+      "path": "/ai-infrastructure",
+      "implementation": "ProgramMembershipRoute AIInfrastructurePage ProgramMembershipRoute"
+    },
+    {
+      "path": "/ai-brain",
+      "implementation": "ProgramMembershipRoute AIBrainPage ProgramMembershipRoute"
+    },
+    {
+      "path": "/ai-strategist",
+      "implementation": "ProgramMembershipRoute AIBrainGate toolId=\"strategist\" AIStrategistPage AIBrainGate ProgramMembershipRoute"
+    },
+    {
+      "path": "/ai-brain-sources",
+      "implementation": "ProgramMembershipRoute AIBrainSourcesPage ProgramMembershipRoute"
+    },
+    {
+      "path": "/ai-agents",
+      "implementation": "ProgramMembershipRoute AIBrainGate toolId=\"agents\" AIAgentsPage AIBrainGate ProgramMembershipRoute"
+    },
+    {
+      "path": "/ai-agents/:agentSlug",
+      "implementation": "ProgramMembershipRoute AIBrainGate toolId=\"agents\" AIAgentRunnerPage AIBrainGate ProgramMembershipRoute"
+    },
+    {
+      "path": "/ai-employees",
+      "implementation": "ProgramMembershipRoute AIBrainGate toolId=\"employees\" AIEmployeesPage AIBrainGate ProgramMembershipRoute"
+    },
+    {
+      "path": "/ai-ads",
+      "implementation": "ProgramMembershipRoute AIBrainGate toolId=\"employees\" AIAdsPage AIBrainGate ProgramMembershipRoute"
+    },
+    {
+      "path": "/dfy",
+      "implementation": "MembershipRoute DFYWorkspacePage MembershipRoute"
+    },
+    {
+      "path": "/dfy/:projectId",
+      "implementation": "MembershipRoute DFYProjectPage MembershipRoute"
+    },
+    {
+      "path": "/time-capsule",
+      "implementation": "MembershipRoute TimeCapsulePage MembershipRoute"
+    },
+    {
+      "path": "/war-room",
+      "implementation": "MembershipRoute WarRoomPage MembershipRoute"
+    },
+    {
+      "path": "/goal-horizon",
+      "implementation": "MembershipRoute GoalHorizonPage MembershipRoute"
+    },
+    {
+      "path": "/settings",
+      "implementation": "MembershipRoute SettingsPage MembershipRoute"
+    },
+    {
+      "path": "/mission-control",
+      "implementation": "MembershipRoute MissionControlPage MembershipRoute"
+    },
+    {
+      "path": "/client-management",
+      "implementation": "MembershipRoute ClientManagementPage MembershipRoute"
+    },
+    {
+      "path": "/coach-management",
+      "implementation": "MembershipRoute PlatformAdminRoute CoachManagementPage PlatformAdminRoute MembershipRoute"
+    },
+    {
+      "path": "/gohighlevel",
+      "implementation": "MembershipRoute GoHighLevelPage MembershipRoute"
+    },
+    {
+      "path": "/ai-sales-manager",
+      "implementation": "ProgramMembershipRoute ChatPage ProgramMembershipRoute"
+    },
+    {
+      "path": "/ai-sales-manager/responsibilities",
+      "implementation": "ProgramMembershipRoute ResponsibilitiesPage ProgramMembershipRoute"
+    },
+    {
+      "path": "/ai-sales-manager/instructions",
+      "implementation": "ProgramMembershipRoute InstructionsPage ProgramMembershipRoute"
+    },
+    {
+      "path": "/ai-sales-manager/ghl-data",
+      "implementation": "ProgramMembershipRoute GhlDataPage ProgramMembershipRoute"
+    },
+    {
+      "path": "/ai-sales-manager/process",
+      "implementation": "ProgramMembershipRoute SalesProcessPage ProgramMembershipRoute"
+    },
+    {
+      "path": "/ai-sales-manager/offer",
+      "implementation": "ProgramMembershipRoute TheOfferPage ProgramMembershipRoute"
+    },
+    {
+      "path": "/ai-sales-manager/knowledge",
+      "implementation": "ProgramMembershipRoute IndustryKnowledgePage ProgramMembershipRoute"
+    },
+    {
+      "path": "/ai-sales-manager/call-reporting",
+      "implementation": "ProgramMembershipRoute CallReportingPage ProgramMembershipRoute"
+    },
+    {
+      "path": "/ai-sales-manager/call-grading",
+      "implementation": "ProgramMembershipRoute CallGradingPage ProgramMembershipRoute"
+    },
+    {
+      "path": "/ai-sales-manager/eod",
+      "implementation": "ProgramMembershipRoute EodReportPage ProgramMembershipRoute"
+    },
+    {
+      "path": "/ai-sales-manager/eod/dashboard",
+      "implementation": "ProgramMembershipRoute EodDashboardPage ProgramMembershipRoute"
+    },
+    {
+      "path": "/ai-sales-manager/appointments",
+      "implementation": "ProgramMembershipRoute AppointmentReportingPage ProgramMembershipRoute"
+    },
+    {
+      "path": "/ai-sales-manager/integrations",
+      "implementation": "ProgramMembershipRoute IntegrationsPage ProgramMembershipRoute"
+    },
+    {
+      "path": "/ai-sales-manager/team",
+      "implementation": "ProgramMembershipRoute TeamPage ProgramMembershipRoute"
+    },
+    {
+      "path": "/ai-sales-manager/dashboard",
+      "implementation": "ProgramMembershipRoute OwnerDashboardPage ProgramMembershipRoute"
+    },
+    {
+      "path": "/ai-coach-jake",
+      "implementation": "MembershipRoute AIBrainGate toolId=\"jake\" AICoachJakePage AIBrainGate MembershipRoute"
+    },
+    {
+      "path": "/expert-application",
+      "implementation": "MembershipRoute ExpertApplicationPage MembershipRoute"
+    },
+    {
+      "path": "/partner-application",
+      "implementation": "MembershipRoute PartnerApplicationPage MembershipRoute"
+    },
+    {
+      "path": "/business-profile",
+      "implementation": "MembershipRoute BusinessProfilePage MembershipRoute"
+    },
+    {
+      "path": "/leaderboard",
+      "implementation": "MembershipRoute LeaderboardPage MembershipRoute"
+    },
+    {
+      "path": "/inspiration-library",
+      "implementation": "MembershipRoute InspirationLibraryPage MembershipRoute"
+    },
+    {
+      "path": "/messages",
+      "implementation": "MembershipRoute MessagesPage MembershipRoute"
+    },
+    {
+      "path": "/admin/ai-students",
+      "implementation": "MembershipRoute AIStudentsPage MembershipRoute"
+    },
+    {
+      "path": "/knowledge-base",
+      "implementation": "ProgramMembershipRoute KnowledgeBasePage ProgramMembershipRoute"
+    },
+    {
+      "path": "/ai-coach-jake/voice",
+      "implementation": "MembershipRoute AIBrainGate toolId=\"jake\" Navigate to=\" ai-coach-jake?voice=1\" replace AIBrainGate MembershipRoute"
+    },
+    {
+      "path": "*",
+      "implementation": "Navigate to=\" \" replace"
+    }
+  ],
+  "evidence": [
+    {
+      "source": "src/lib/aiAgents.ts",
+      "line": 90
+    },
+    {
+      "source": "src/lib/aiInfrastructure.ts",
+      "line": 55
+    },
+    {
+      "source": "src/lib/aiEmployees.ts",
+      "symbol": "AI_EMPLOYEES"
+    },
+    {
+      "source": "src/App.tsx",
+      "line": 213
+    }
+  ]
+}

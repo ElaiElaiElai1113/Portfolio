@@ -36,6 +36,9 @@ export interface Project {
   repo_url?: string;
   live_url?: string;
   demo_video_url?: string;
+  access?: "restricted";
+  access_note?: string;
+  capabilities?: ProjectCapability[];
   cover_image_url?: string;
   case_study_meta?: { label: string; value: string }[];
   case_study_takeaways?: string[];
@@ -50,7 +53,21 @@ export interface ProjectMedia {
   type: "image" | "video";
   url: string;
   caption?: string;
+  alt?: string;
+  thumbnail_url?: string;
+  width?: number;
+  height?: number;
+  group?: "Platform" | "AI" | "Operations" | "World" | "Mobile";
+  evidence_note?: string;
   sort_order: number;
+}
+
+export interface ProjectCapability {
+  name: string;
+  purpose: string;
+  workflow: string;
+  media_ids?: string[];
+  catalog?: { name: string; items: string[] }[];
 }
 
 export interface Experience {

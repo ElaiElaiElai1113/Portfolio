@@ -23,6 +23,9 @@ const baseProject: Project = {
 };
 
 describe("project presentation", () => {
+  it("suppresses retained external URLs on restricted projects", () => {
+    expect(getProjectActions({ ...baseProject, access: "restricted", live_url: "https://example.com", repo_url: "https://github.com/example/private" })).toEqual([]);
+  });
   it("uses the approved hiring-focused category order", () => {
     expect(PROJECT_CATEGORIES).toEqual([
       "All",

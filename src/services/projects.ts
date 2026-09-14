@@ -37,5 +37,5 @@ export async function getProjectMedia(projectId: string): Promise<ProjectMedia[]
   if (!project) {
     throw new Error(`Project not found: ${projectId}`);
   }
-  return getData(project.media || []);
+  return getData([...(project.media || [])].sort((a, b) => a.sort_order - b.sort_order));
 }

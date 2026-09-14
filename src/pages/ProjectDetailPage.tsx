@@ -10,7 +10,7 @@ import { ArrowLeft, Github, ExternalLink, Play, User, Lightbulb, Rocket, Award, 
 import ReactMarkdown from "react-markdown";
 import { motion } from "framer-motion";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ProjectVisual } from "@/components/ProjectVisual";
 import {
   getProjectActions,
@@ -19,6 +19,8 @@ import {
 } from "@/lib/projectPresentation";
 import { SEO } from "@/components/SEO";
 import { parseCaseStudy } from "@/lib/caseStudy";
+import { ProjectGallery } from "@/components/projects/ProjectGallery";
+import { ProjectCapabilities } from "@/components/projects/ProjectCapabilities";
 
 export default function ProjectDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -26,6 +28,23 @@ export default function ProjectDetailPage() {
   const h3IndexRef = useRef(0);
   const caseStudyCardRef = useRef<HTMLDivElement | null>(null);
   const [readingProgress, setReadingProgress] = useState(0);
+  const [activeTab, setActiveTab] = useState("overview");
+  const [galleryScrollRequest, setGalleryScrollRequest] = useState(0);
+  const [gallerySelection, setGallerySelection] = useState<{ ids: string[]; name: string } | null>(null);
+  const galleryRef = useCallback((node: HTMLDivElement | null) => {
+    if (node && galleryScrollRequest > 0) {
+      node.focus({ preventScroll: true });
+      const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      node.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+    }
+  }, [galleryScrollRequest]);
+
+  useEffect(() => {
+    setActiveTab("overview");
+    setGalleryScrollRequest(0);
+    setGallerySelection(null);
+    setCaseStudyExpanded(false);
+  }, [slug]);
 
   const { data: project, isLoading } = useQuery({
     queryKey: ["project", slug],
@@ -210,7 +229,7 @@ export default function ProjectDetailPage() {
                 </a>
               </Button>
             ))}
-            {project.demo_video_url && (
+            {project.demo_video_url && project.access !== "restricted" && (
               <Button size="lg" variant="outline" asChild className="group hover-lift">
                 <a
                   href={project.demo_video_url}
@@ -221,7 +240,11 @@ export default function ProjectDetailPage() {
                 </a>
               </Button>
             )}
+            {media?.some(item => item.type === "image") && (
+              <Button size="lg" onClick={() => { setGallerySelection(null); setActiveTab("gallery"); setGalleryScrollRequest(value => value + 1); }}>View screenshots</Button>
+            )}
           </div>
+          {project.access_note && <p className="text-sm text-muted-foreground">{project.access_note}</p>}
         </div>
       </ScrollReveal>
 
@@ -242,6 +265,13 @@ export default function ProjectDetailPage() {
           />
         </motion.div>
       </ScrollReveal>
+
+      {(project.access === "restricted" || !!project.capabilities?.length) && media?.some(item => item.type === "image") && <section aria-label="Selected screenshots" className="space-y-4">
+        <h2 className="text-2xl font-bold">Selected screenshots</h2>
+        <ProjectGallery key={`${project.id}-preview`} media={media} projectTitle={project.title} preview />
+      </section>}
+
+      {!!project.capabilities?.length && <ProjectCapabilities capabilities={project.capabilities} media={media ?? []} onViewScreenshots={(ids, name) => { setGallerySelection({ ids, name }); setActiveTab("gallery"); setGalleryScrollRequest(value => value + 1); }} />}
 
       {/* Tech Stack */}
       <ScrollReveal delay={0.3}>
@@ -269,7 +299,7 @@ export default function ProjectDetailPage() {
 
       {/* Tabs */}
       <ScrollReveal delay={0.4}>
-        <Tabs defaultValue="overview" className="w-full">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <div className="w-full overflow-x-auto pb-1">
           <TabsList className="min-w-max justify-start glass p-1">
             <TabsTrigger value="overview" className="data-[state=active]:bg-background/50">Overview</TabsTrigger>
@@ -545,52 +575,12 @@ export default function ProjectDetailPage() {
           {/* Media Gallery Tab */}
           {media && media.length > 0 && (
             <TabsContent value="gallery" className="mt-6">
-              <div className="grid gap-6 md:grid-cols-2">
-                {media.map((item, index) => (
-                  <motion.div
-                    key={item.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                  >
-                    <Card className="glass hover:shadow-glow transition-all overflow-hidden group">
-                      {item.type === "image" ? (
-                        <a
-                          href={item.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="relative block aspect-[4/3] overflow-hidden"
-                          aria-label={`Open ${item.caption ?? project.title} screenshot`}
-                        >
-                          <motion.div
-                            className="h-full w-full"
-                            whileHover={{ scale: 1.035 }}
-                            transition={{ duration: 0.3 }}
-                          >
-                            <ProjectVisual
-                              src={item.url}
-                              alt={item.caption || `${project.title} project screenshot`}
-                              className="h-full w-full object-cover object-top"
-                            />
-                          </motion.div>
-                        </a>
-                      ) : (
-                        <video
-                          src={item.url}
-                          controls
-                          className="w-full aspect-video"
-                        />
-                      )}
-                      {item.caption && (
-                        <CardContent className="pt-4">
-                          <p className="text-sm text-muted-foreground">
-                            {item.caption}
-                          </p>
-                        </CardContent>
-                      )}
-                    </Card>
-                  </motion.div>
-                ))}
+              <div ref={galleryRef} tabIndex={-1} aria-label="Project screenshots" className="scroll-mt-24 space-y-4">
+                {gallerySelection && <div className="flex flex-wrap items-center justify-between gap-3">
+                  <p className="text-sm text-muted-foreground">Screenshots for {gallerySelection.name}</p>
+                  <Button variant="outline" size="sm" onClick={() => setGallerySelection(null)}>Show all screenshots</Button>
+                </div>}
+                <ProjectGallery key={`${project.id}-${gallerySelection?.name ?? "all"}`} media={gallerySelection ? media.filter(item => gallerySelection.ids.includes(item.id) && item.type === "image") : media} projectTitle={project.title} />
               </div>
             </TabsContent>
           )}

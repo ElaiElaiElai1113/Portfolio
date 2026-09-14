@@ -1,0 +1,70 @@
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { ProjectGallery } from "./ProjectGallery";
+import type { ProjectMedia } from "@/types/portfolio";
+
+const media: ProjectMedia[] = Array.from({ length: 9 }, (_, i) => ({ id: String(i), type: "image", url: `/full-${i}.webp`, thumbnail_url: `/thumb-${i}.webp`, caption: `Screen ${i}`, alt: `Workflow ${i}`, sort_order: i, group: i < 3 ? "AI" : "Platform" }));
+
+describe("ProjectGallery", () => {
+  it("renders ordered lazy thumbnails progressively and only nonempty groups", () => {
+    render(<ProjectGallery media={[...media].reverse()} projectTitle="Portal" />);
+    expect(screen.getAllByRole("img")).toHaveLength(6);
+    expect(screen.getAllByRole("img")[0]).toHaveAttribute("src", "/thumb-0.webp");
+    screen.getAllByRole("img").forEach(img => expect(img).toHaveAttribute("loading", "lazy"));
+    expect(screen.queryByRole("button", { name: "World" })).not.toBeInTheDocument();
+    expect(document.querySelector('img[src^="/full"]')).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /Show more/ }));
+    expect(screen.getAllByRole("img")).toHaveLength(9);
+    fireEvent.click(screen.getByRole("button", { name: "AI" }));
+    expect(screen.getAllByRole("img")).toHaveLength(3);
+  });
+  it("navigates the filtered images and restores focus after Escape", async () => {
+    render(<ProjectGallery media={media} projectTitle="Portal" />);
+    fireEvent.click(screen.getByRole("button", { name: "AI" }));
+    const opener = screen.getByRole("button", { name: "Open Screen 0" });
+    opener.focus();
+    fireEvent.click(opener);
+    const dialog = screen.getByRole("dialog");
+    expect(within(dialog).getByRole("img")).toHaveAttribute("src", "/full-0.webp");
+    const actualSize = within(dialog).getByRole("button", { name: "Actual size" });
+    expect(actualSize).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(actualSize);
+    expect(actualSize).toHaveAttribute("aria-pressed", "true");
+    expect(within(dialog).getByRole("img")).toHaveClass("max-w-none");
+    const imageRegion = within(dialog).getByRole("region", { name: "Screenshot image" });
+    imageRegion.focus();
+    expect(fireEvent.keyDown(imageRegion, { key: "ArrowRight" })).toBe(true);
+    expect(within(dialog).getByRole("img")).toHaveAttribute("src", "/full-0.webp");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Next screenshot" }));
+    expect(within(dialog).getByRole("img")).toHaveAttribute("src", "/full-1.webp");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Previous screenshot" }));
+    fireEvent.click(actualSize);
+    expect(within(dialog).getByRole("img")).not.toHaveClass("max-w-none");
+    const close = within(dialog).getByRole("button", { name: "Close" });
+    close.focus();
+    fireEvent.keyDown(close, { key: "Tab" });
+    expect(within(dialog).getByRole("button", { name: "Previous screenshot" })).toHaveFocus();
+    opener.focus();
+    expect(dialog).toContainElement(document.activeElement as HTMLElement);
+    fireEvent.keyDown(dialog, { key: "ArrowLeft" });
+    expect(within(dialog).getByRole("img")).toHaveAttribute("src", "/full-2.webp");
+    expect(within(dialog).getByText("3 of 3")).toBeInTheDocument();
+    fireEvent.keyDown(dialog, { key: "ArrowRight" });
+    expect(within(dialog).getByRole("img")).toHaveAttribute("src", "/full-0.webp");
+    fireEvent.keyDown(dialog, { key: "Escape" });
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(opener).toHaveFocus();
+  });
+  it("handles image errors and keeps legacy video manually controlled", () => {
+    render(<ProjectGallery media={[{ id: "old", type: "image", url: "/old.png", sort_order: 0 }, { id: "video", type: "video", url: "/clip.mp4", sort_order: 1 }]} projectTitle="Legacy" />);
+    fireEvent.error(screen.getByRole("img"));
+    expect(screen.getByText("Preview unavailable")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Open Legacy screenshot" }));
+    fireEvent.error(within(screen.getByRole("dialog")).getByRole("img"));
+    expect(screen.getByText("Image unavailable. Try another screenshot.")).toBeInTheDocument();
+    const video = document.querySelector("video");
+    expect(video).toHaveAttribute("controls");
+    expect(video).not.toHaveAttribute("autoplay");
+    expect(video).toHaveAttribute("preload", "none");
+  });
+});
