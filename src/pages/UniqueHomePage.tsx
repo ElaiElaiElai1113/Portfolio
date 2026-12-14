@@ -48,8 +48,11 @@ export default function UniqueHomePage() {
                 Engineering case studies
               </h2>
               <p className="mt-4 max-w-2xl text-muted-foreground">
-                Explore my individual builds and team contributions. The membership
-                platform studies use original diagrams to protect client privacy.
+                At Setterlun University (Skool), I worked on the learning platform
+                from course publishing to AI onboarding.{" "}
+                <Link to="/experience" className="text-primary underline underline-offset-4">
+                  Explore my full role
+                </Link>
               </p>
             </div>
             <Button variant="ghost" asChild className="group">
@@ -86,7 +89,7 @@ export default function UniqueHomePage() {
               {
                 icon: Briefcase,
                 title: "Experience",
-                description: "Independent client delivery",
+                description: "Full-stack roles and team projects",
                 details: "Client product work since March 2026",
                 href: "/experience",
                 color: "text-terracotta",

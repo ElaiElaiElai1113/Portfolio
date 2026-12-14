@@ -11,11 +11,9 @@
     "bullets": [
       "Owned architecture, frontend, backend, data, integrations, deployment, and maintenance as the sole full-stack developer for the majority of engagements",
       "Delivered EasyDrive, RewardMe, Synergize Business Group, Innerfire Co., and Loyality / Medellin Rewards across customer-facing and operational workflows",
-      "Helped build editable AI onboarding and tested draft recovery with six local PostgreSQL checks on a membership platform",
-      "Helped evaluate 45 AI workflows offline and refine seven prompts, including a spoken-word check for generated scripts",
       "Automated FormBay submissions for pvDOCS with Playwright, including validation and duplicate prevention"
     ],
-    "skills": ["React", "TypeScript", "Next.js", "Supabase", "PostgreSQL", "Shopify", "Playwright", "AI evaluation"],
+    "skills": ["React", "TypeScript", "Next.js", "Supabase", "PostgreSQL", "Shopify", "Playwright"],
     "sort_order": 0
   },
   {

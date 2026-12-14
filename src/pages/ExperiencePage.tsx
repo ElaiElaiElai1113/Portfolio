@@ -50,7 +50,7 @@ export default function ExperiencePage() {
     <>
       <SEO
         title="Experience"
-        description="My professional journey in development and my career. View my work history, roles, and career milestones."
+        description="Full-stack development at Setterlun University (Skool), Stadiops and independent clients. Explore course publishing, AI evaluation and release work."
       />
 
       <div className="max-w-4xl mx-auto px-6 space-y-12">
@@ -64,6 +64,65 @@ export default function ExperiencePage() {
             </p>
           </div>
         </ScrollReveal>
+
+        <section aria-labelledby="setterlun" className="border-y border-border py-8 sm:py-10">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm font-medium text-primary">
+            <p>Full-Stack Developer</p>
+            <p>June – December 2026</p>
+          </div>
+          <h2 id="setterlun" className="mt-3 font-['Playfair_Display'] text-3xl font-semibold sm:text-5xl">
+            Setterlun University (Skool)
+          </h2>
+          <p className="mt-5 max-w-3xl text-lg leading-relaxed">
+            I built Supabase tools for administrators to organize courses, modules and
+            lessons. I connected the published lessons to the member classroom and
+            added progress tracking so learners could see what they had completed.
+          </p>
+          <dl className="mt-8 grid gap-x-10 gap-y-7 sm:grid-cols-2">
+            <div>
+              <dt className="font-semibold">Team releases</dt>
+              <dd className="mt-2 leading-relaxed text-muted-foreground">
+                I set up a shared Git workflow for three developers. I also helped
+                ship 18 database migrations and verified that the content counts
+                matched before and after the release.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold">Partner portal</dt>
+              <dd className="mt-2 leading-relaxed text-muted-foreground">
+                I reviewed 26 pages across 12 viewport sizes and fixed tablet
+                navigation, form validation and recovery after failed saves.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold">Draft recovery</dt>
+              <dd className="mt-2 leading-relaxed text-muted-foreground">
+                I helped members recover drafts after interrupted saves and account
+                switches. Six local PostgreSQL checks covered cases including
+                simultaneous writes and lost confirmations.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold">AI onboarding and evaluation</dt>
+              <dd className="mt-2 leading-relaxed text-muted-foreground">
+                I helped build an onboarding interview where members could edit AI
+                suggestions. I also helped evaluate 45 workflows offline and refine
+                seven prompts.
+              </dd>
+            </div>
+          </dl>
+          <nav aria-label="Setterlun case studies" className="mt-8 flex flex-wrap gap-x-6 gap-y-4">
+            {[
+              ["draft-recovery", "Recovering unsaved work"],
+              ["ai-onboarding", "Conversational onboarding"],
+              ["ai-evaluation", "Testing AI scripts"],
+            ].map(([slug, title]) => (
+              <Link key={slug} to={`/projects/${slug}`} className="text-primary underline underline-offset-4">
+                {title}
+              </Link>
+            ))}
+          </nav>
+        </section>
 
         <ScrollReveal delay={0.05}>
           <Card className="overflow-hidden border-primary/20 bg-gradient-to-br from-primary/10 via-background to-background">

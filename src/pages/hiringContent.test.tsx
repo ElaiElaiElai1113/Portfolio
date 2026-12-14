@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
+import ExperiencePage from "@/pages/ExperiencePage";
 import AutomationPage from "@/pages/AutomationPage";
 import CertificationsPage from "@/pages/CertificationsPage";
 import UniqueAboutPage from "@/pages/UniqueAboutPage";
@@ -19,6 +20,16 @@ function renderWithProviders(ui: React.ReactNode) {
 }
 
 describe("hiring-focused portfolio content", () => {
+  it("connects the dated Setterlun role to the three engineering studies", () => {
+    renderWithProviders(<ExperiencePage />);
+    expect(screen.getByRole("heading", { name: "Setterlun University (Skool)" })).toBeVisible();
+    expect(screen.getByText(/June – December 2026/)).toBeVisible();
+    for (const slug of ["draft-recovery", "ai-onboarding", "ai-evaluation"]) {
+      expect(screen.getAllByRole("link").map(link => link.getAttribute("href")))
+        .toContain("/projects/" + slug);
+    }
+  });
+
   it("compares inventory snapshots without treating a failed check as a restock", () => {
     renderWithProviders(<AutomationPage />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("ZazaSync");

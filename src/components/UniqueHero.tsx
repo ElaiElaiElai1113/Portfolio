@@ -96,8 +96,8 @@ export function UniqueHero() {
                 <span className="block sm:inline">AI Integration &amp; Automation</span>
               </p>
               <p className="mt-3 text-base sm:text-xl text-muted-foreground leading-relaxed">
-                I build React and TypeScript apps backed by PostgreSQL. I’ve helped
-                members recover drafts, tested AI scripts and automated inventory checks.
+                I build React and TypeScript apps backed by PostgreSQL. At Setterlun
+                University, I built course publishing tools and helped members track their progress.
               </p>
             </motion.div>
 

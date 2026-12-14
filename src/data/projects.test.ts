@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { matchesProject } from "@/lib/projectPresentation";
 import projectsData from "@/data/projects.json";
 import {
   getFeaturedProjects,
@@ -80,6 +81,14 @@ describe("project content", () => {
     ]));
     expect(published.filter(p => p.category === "Automation").map(p => p.slug).sort())
       .toEqual(["pvdocs", "zazasync"]);
+  });
+
+  it("finds the same three studies under either name on the resume", async () => {
+    const published = await getPublishedProjects();
+    for (const query of ["Setterlun", "Skool"]) {
+      expect(published.filter(p => matchesProject(p, query, "All")).map(p => p.slug).sort())
+        .toEqual(["ai-evaluation", "ai-onboarding", "draft-recovery"]);
+    }
   });
 
   it("resolves removed or unknown project slugs without retryable failures", async () => {

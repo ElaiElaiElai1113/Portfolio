@@ -66,8 +66,9 @@ export default function UniqueAboutPage() {
                   </p>
                   <p>
                     I’ve built automotive and commerce platforms independently.
-                    On a membership platform, I worked with a team on conversational
-                    onboarding, draft recovery and offline evaluation of AI workflows.
+                    At <Link to="/experience" className="text-primary underline underline-offset-4">Setterlun University (Skool)</Link>,
+                    I built tools for publishing courses and tracking lesson progress.
+                    I also helped the team release database changes and evaluate AI workflows.
                   </p>
                   <p>
                     I care about clear requirements, dependable data, thoughtful
