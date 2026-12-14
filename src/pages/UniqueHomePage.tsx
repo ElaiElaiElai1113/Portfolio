@@ -25,7 +25,7 @@ export default function UniqueHomePage() {
   return (
     <>
       <SEO
-        description="Full-stack product developer building production web, mobile, commerce, rewards, and business systems from customer experience through reliable operations."
+        description="Full-stack developer in Davao City building React and TypeScript applications, AI integrations and workflow automation with Python and PostgreSQL."
       />
 
       {/* Hero Section */}
@@ -42,14 +42,14 @@ export default function UniqueHomePage() {
           >
             <div>
               <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-3">
-                Shipped Systems
+                Selected work
               </p>
               <h2 className="text-4xl sm:text-5xl font-['Playfair_Display'] font-semibold">
-                Commercial products, built end to end
+                Engineering case studies
               </h2>
               <p className="mt-4 max-w-2xl text-muted-foreground">
-                Customer-facing experiences and operational platforms spanning automotive,
-                commerce, rewards, and business networks.
+                Explore my individual builds and team contributions. The membership
+                platform studies use original diagrams to protect client privacy.
               </p>
             </div>
             <Button variant="ghost" asChild className="group">
@@ -103,7 +103,7 @@ export default function UniqueHomePage() {
                 icon: Code,
                 title: "All Projects",
                 description: "The complete portfolio",
-                details: "10 case studies across live products and technical builds",
+                details: "Client projects, AI tools and automation",
                 href: "/projects",
                 color: "text-indigo",
               },
@@ -145,7 +145,7 @@ export default function UniqueHomePage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <Card className="surface-paper p-12 lg:p-16 text-center">
+            <Card className="surface-paper p-4 sm:p-12 lg:p-16 text-center">
               <h2 className="text-4xl sm:text-5xl font-['Playfair_Display'] font-semibold mb-6">
                 Let's work together
               </h2>
@@ -155,13 +155,13 @@ export default function UniqueHomePage() {
                 shipping reliable features from idea to deployment.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
-                <Button size="lg" asChild className="rounded-full px-8">
+                <Button size="lg" asChild className="rounded-full px-4 sm:px-8">
                   <Link to="/contact">
                     <Mail className="mr-2 h-5 w-5" />
                     Start a Conversation
                   </Link>
                 </Button>
-                <Button size="lg" variant="outline" asChild className="rounded-full px-8">
+                <Button size="lg" variant="outline" asChild className="rounded-full px-4 sm:px-8">
                   <Link to="/projects">
                     <Code className="mr-2 h-5 w-5" />
                     View My Work

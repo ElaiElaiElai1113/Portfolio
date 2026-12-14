@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img">
+<title>Draft recovery after a missing confirmation</title>
+<defs>
+ <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#9ec8ff" opacity=".19"/></pattern>
+ <radialGradient id="light"><stop stop-color="#9ec8ff" stop-opacity=".15"/><stop offset="1" stop-color="#9ec8ff" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="960" height="540" fill="#111720"/>
+<rect width="960" height="540" fill="url(#dots)"/>
+<ellipse cx="520" cy="260" rx="520" ry="340" fill="url(#light)"/>
+<g font-family="Arial,sans-serif" fill="#f4f6fa" font-size="32" color="#9ec8ff">
+<rect x="114" y="150" width="260" height="238" rx="22" fill="#19232e" stroke="currentColor" stroke-opacity=".6" stroke-width="2"/>
+<text x="152" y="210" font-size="42" fill="white">Draft</text>
+<path d="M155 251h174m-174 34h136m-136 34h82" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="586" y="150" width="260" height="238" rx="22" fill="#19232e" stroke="currentColor" stroke-opacity=".6" stroke-width="2"/>
+<text x="624" y="210" font-size="42" fill="white">Saved</text>
+<circle cx="716" cy="293" r="28" fill="currentColor" opacity=".12"/><path d="M704 293l9 9 16 -19" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M374 226h210m-20 -18 20 18 -20 18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M586 312H379" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 14"/>
+<text x="461" y="366" font-size="45" fill="currentColor">?</text>
+<text x="282" y="451" font-size="34" fill="currentColor">Confirmation interrupted</text>
+
+</g>
+</svg>

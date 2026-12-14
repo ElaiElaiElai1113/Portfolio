@@ -1,7 +1,8 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
+import AutomationPage from "@/pages/AutomationPage";
 import CertificationsPage from "@/pages/CertificationsPage";
 import UniqueAboutPage from "@/pages/UniqueAboutPage";
 
@@ -18,6 +19,17 @@ function renderWithProviders(ui: React.ReactNode) {
 }
 
 describe("hiring-focused portfolio content", () => {
+  it("compares inventory snapshots without treating a failed check as a restock", () => {
+    renderWithProviders(<AutomationPage />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("ZazaSync");
+    fireEvent.click(screen.getByRole("button", { name: "Restocked" }));
+    expect(screen.getByRole("status")).toHaveTextContent("Alert queued");
+    fireEvent.click(screen.getByRole("button", { name: "Check failed" }));
+    expect(screen.getByRole("status")).toHaveTextContent("Stock unknown");
+    fireEvent.click(screen.getByRole("button", { name: "Still out" }));
+    expect(screen.getByRole("status")).toHaveTextContent("No alert");
+  });
+
   it("uses one honest certification disclosure instead of repeated placeholders", async () => {
     renderWithProviders(<CertificationsPage />);
 

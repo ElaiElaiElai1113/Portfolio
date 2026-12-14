@@ -14,6 +14,7 @@ export type ProjectState =
   | "demo"
   | "source-available"
   | "client-work"
+  | "independent-build"
   | "archived-build";
 
 export interface Project {
@@ -29,6 +30,8 @@ export interface Project {
   category: ProjectCategory;
   project_state: ProjectState;
   year: number;
+  date_label?: string;
+  cover_alt?: string;
   client_work?: boolean;
   status?: "draft" | "published" | "hidden";
   featured?: boolean;

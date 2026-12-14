@@ -17,6 +17,7 @@ const stateLabels: Record<ProjectState, string> = {
   demo: "Demo",
   "source-available": "Source Available",
   "client-work": "Client Work",
+  "independent-build": "Independent Build",
   "archived-build": "Archived Build",
 };
 

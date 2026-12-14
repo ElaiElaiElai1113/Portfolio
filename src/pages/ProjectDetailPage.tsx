@@ -150,7 +150,7 @@ export default function ProjectDetailPage() {
         <div className="space-y-6">
           <div>
             <p className="mb-4 text-xs uppercase tracking-[0.28em] text-muted-foreground">
-              {project.category} <span aria-hidden="true">·</span> {project.year}
+              {project.category} <span aria-hidden="true">·</span> {project.date_label ?? project.year}
             </p>
             <div className="mb-4 flex flex-wrap items-center gap-3">
               {getProjectBadges(project).map((label, index) =>
@@ -170,7 +170,7 @@ export default function ProjectDetailPage() {
                 ),
               )}
             </div>
-            <h1 className="text-5xl sm:text-6xl font-bold mb-4 bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold mb-4 bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
               {project.title}
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl">{project.summary}</p>
@@ -192,6 +192,9 @@ export default function ProjectDetailPage() {
 
           {/* Action Buttons */}
           <div className="flex flex-wrap gap-3">
+            {project.slug === "zazasync" && (
+              <Button asChild><Link to="/automation">Try the inventory walkthrough <ArrowRight /></Link></Button>
+            )}
             {projectActions.map((action, index) => (
               <Button
                 key={`${action.kind}-${action.url}`}
@@ -236,7 +239,7 @@ export default function ProjectDetailPage() {
         >
           <ProjectVisual
             src={project.cover_image_url}
-            alt={`${project.title} product preview`}
+            alt={project.cover_alt ?? `${project.title} product preview`}
             className="h-full w-full object-cover object-top"
             loading="eager"
           />

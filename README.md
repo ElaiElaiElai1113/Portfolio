@@ -13,7 +13,7 @@ A case-study-led portfolio for Elijah De Los Santos, an independent full-stack d
 - Production work for EasyDrive, RewardMe, Synergize, Innerfire Co., and Medellin Rewards / Loyality
 - Earlier mobile, AI, travel, and commerce projects retained as supporting work
 - Independent client experience from March 2026 and BS Information Systems graduation in June 2026
-- Interactive n8n workflow demonstration, clearly identified as illustrative
+- ZazaSync inventory walkthrough with fictional snapshots, plus three anonymized membership platform studies
 - Responsive dark/light interface, keyboard-accessible navigation, and contextual SEO metadata
 - Direct email-draft contact flow with no simulated form-delivery claims
 - Route-level code splitting so visitors download page code as they need it

@@ -6,7 +6,7 @@ import { ResumeActions } from "@/components/ResumeActions";
 
 export function UniqueHero() {
   return (
-    <section className="relative min-h-[85vh] flex items-center py-20">
+    <section className="relative min-h-[85vh] flex items-center py-5 sm:py-16">
       {/* Unique background - organic shapes, not gradients */}
       <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
         {/* Large organic shapes using SVG */}
@@ -55,7 +55,7 @@ export function UniqueHero() {
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-5xl">
           {/* Organic, asymmetrical layout */}
-          <div className="space-y-8">
+          <div className="space-y-4 sm:space-y-7">
             {/* Status indicator */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -76,8 +76,8 @@ export function UniqueHero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.1 }}
             >
-              <h1 className="text-6xl sm:text-7xl lg:text-8xl font-medium leading-[1.05] tracking-tight">
-                <span className="block">Hello, I'm</span>
+              <h1 className="text-5xl sm:text-7xl xl:text-8xl font-medium leading-[1.05] tracking-tight">
+                <span className="hidden sm:block">Hello, I'm</span>
                 <span className="block mt-2 font-['Playfair_Display'] font-semibold">
                   Elijah De Los Santos
                 </span>
@@ -91,36 +91,14 @@ export function UniqueHero() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="max-w-2xl"
             >
-              <p className="text-xl sm:text-2xl text-muted-foreground leading-relaxed font-light">
-                I build <span className="font-medium text-foreground">full-stack products</span>{" "}
-                that connect customer experience, business operations, and reliable data—from the first workflow to production.
+              <p className="text-lg sm:text-2xl font-medium text-primary">
+                Full-Stack Developer <span aria-hidden="true" className="hidden sm:inline">· </span>
+                <span className="block sm:inline">AI Integration &amp; Automation</span>
               </p>
-            </motion.div>
-
-            {/* Roles - distinctive presentation */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="flex flex-wrap gap-4"
-            >
-              {[
-                "Sole Full-Stack Developer",
-                "React & TypeScript",
-                "Supabase & SQL",
-                "Product Delivery",
-              ].map((role, index) => (
-                <motion.span
-                  key={role}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.4 + index * 0.1 }}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-border/50 bg-card/50 text-sm font-medium"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-primary/70" />
-                  {role}
-                </motion.span>
-              ))}
+              <p className="mt-3 text-base sm:text-xl text-muted-foreground leading-relaxed">
+                I build React and TypeScript apps backed by PostgreSQL. I’ve helped
+                members recover drafts, tested AI scripts and automated inventory checks.
+              </p>
             </motion.div>
 
             {/* CTA - distinctive style */}
@@ -128,12 +106,12 @@ export function UniqueHero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.5 }}
-              className="flex flex-wrap gap-4 pt-4"
+              className="flex flex-wrap gap-3 sm:pt-2"
             >
               <Button
                 size="lg"
                 asChild
-                className="group relative overflow-hidden rounded-full px-8"
+                className="group relative overflow-hidden rounded-full px-5"
               >
                 <Link to="/projects">
                   <span className="relative z-10 flex items-center gap-2">
@@ -143,24 +121,24 @@ export function UniqueHero() {
                 </Link>
               </Button>
 
+              <ResumeActions
+                size="lg"
+                wrapperClassName="w-full sm:w-auto"
+                viewClassName="rounded-full px-3 max-[360px]:[&>svg:last-child]:hidden"
+                downloadClassName="rounded-full px-2 max-[360px]:px-1"
+              />
+
               <Button
                 size="lg"
                 variant="outline"
                 asChild
-                className="group rounded-full px-8 border-2"
+                className="group rounded-full px-5 border-2"
               >
                 <Link to="/contact">
                   <Mail className="mr-2 h-4 w-4" />
                   Get in Touch
                 </Link>
               </Button>
-
-              <ResumeActions
-                size="lg"
-                wrapperClassName="w-full sm:w-auto"
-                viewClassName="rounded-full px-6"
-                downloadClassName="rounded-full px-4"
-              />
             </motion.div>
 
             {/* Social links - unique presentation */}
@@ -205,7 +183,7 @@ export function UniqueHero() {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.7 }}
-            className="absolute right-6 top-0 hidden w-56 space-y-6 text-right lg:block xl:right-0"
+            className="absolute right-6 top-0 hidden w-56 space-y-6 text-right xl:block"
           >
             <div className="space-y-2">
               <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
@@ -241,23 +219,6 @@ export function UniqueHero() {
             </div>
           </motion.div>
         </div>
-
-        {/* Scroll indicator - unique style */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2"
-        >
-          <div className="flex flex-col items-center gap-2 text-muted-foreground">
-            <span className="text-xs uppercase tracking-widest">Scroll</span>
-            <motion.div
-              animate={{ y: [0, 8, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-              className="w-px h-8 bg-current"
-            />
-          </div>
-        </motion.div>
       </div>
     </section>
   );

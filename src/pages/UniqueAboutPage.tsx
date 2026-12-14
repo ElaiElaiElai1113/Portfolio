@@ -65,10 +65,9 @@ export default function UniqueAboutPage() {
                     de Davao University in June 2026 while working.
                   </p>
                   <p>
-                    I build production products that connect customer experience
-                    with the operational systems behind it. My client work spans
-                    automotive, rewards, commerce, and B2B platforms, and I have
-                    owned the majority of those builds as the sole full-stack developer.
+                    I’ve built automotive and commerce platforms independently.
+                    On a membership platform, I worked with a team on conversational
+                    onboarding, draft recovery and offline evaluation of AI workflows.
                   </p>
                   <p>
                     I care about clear requirements, dependable data, thoughtful
@@ -125,7 +124,7 @@ export default function UniqueAboutPage() {
                 icon: Target,
                 title: "Automate Repetitive Work",
                 description:
-                  "Using n8n, I build workflows that remove repetitive manual tasks. Recent automations include invoice handling, onboarding flows, and content publishing support.",
+                  "I built ZazaSync to monitor inventory with Cloudflare Workers and D1. For pvDOCS, I used Playwright to validate forms and prevent duplicate submissions.",
                 color: "text-sage",
               },
               {

@@ -37,11 +37,10 @@ export function ResumeActions({
 }: ResumeActionsProps) {
   const reduceMotion = useReducedMotion();
   const hover = reduceMotion ? undefined : { y: -2 };
-  const tap = reduceMotion ? undefined : { scale: 0.98 };
 
   return (
     <div className={cn("flex flex-wrap items-center gap-2", wrapperClassName)}>
-      <motion.div whileHover={hover} whileTap={tap}>
+      <motion.div whileHover={hover}>
         <Button asChild variant="outline" size={size} className={viewClassName}>
           <a
             href={resumeUrl}
@@ -57,7 +56,7 @@ export function ResumeActions({
         </Button>
       </motion.div>
 
-      <motion.div whileHover={hover} whileTap={tap}>
+      <motion.div whileHover={hover}>
         <Button asChild variant="ghost" size={size} className={downloadClassName}>
           <a
             href={resumeUrl}

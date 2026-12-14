@@ -26,7 +26,7 @@ export function UniqueProjectCard({ project, index = 0 }: UniqueProjectCardProps
     >
       <Link
         to={`/projects/${project.slug}`}
-        className="relative block aspect-[16/10] overflow-hidden border-b border-border/50 bg-muted/30"
+        className="relative block aspect-video overflow-hidden border-b border-border/50 bg-muted/30"
         aria-label={`View ${project.title} case study`}
       >
         <motion.div
@@ -36,7 +36,7 @@ export function UniqueProjectCard({ project, index = 0 }: UniqueProjectCardProps
         >
           <ProjectVisual
             src={project.cover_image_url}
-            alt={`${project.title} product preview`}
+            alt={project.cover_alt ?? `${project.title} product preview`}
             className="h-full w-full object-cover object-top"
             loading={index < 2 ? "eager" : "lazy"}
           />
@@ -49,7 +49,7 @@ export function UniqueProjectCard({ project, index = 0 }: UniqueProjectCardProps
 
       <div className="flex flex-1 flex-col p-6 sm:p-7">
         <p className="mb-3 text-[0.68rem] font-medium uppercase tracking-[0.24em] text-muted-foreground">
-          {project.category} <span aria-hidden="true">·</span> {project.year}
+          {project.category} <span aria-hidden="true">·</span> {project.date_label ?? project.year}
         </p>
 
         <div className="mb-3 flex items-start justify-between gap-4">
@@ -122,10 +122,10 @@ export function UniqueProjectGrid({ projects, loading }: UniqueProjectGridProps)
           <div
             key={item}
             className={`surface-paper overflow-hidden ${
-              index === 0 ? "lg:col-span-7" : index === 1 ? "lg:col-span-5" : "lg:col-span-4"
+              index % 2 === 0 ? "lg:col-span-7" : "lg:col-span-5"
             }`}
           >
-            <div className="aspect-[16/10] animate-pulse bg-muted/35" />
+            <div className="aspect-video animate-pulse bg-muted/35" />
             <div className="space-y-4 p-7">
               <div className="h-3 w-1/3 animate-pulse rounded bg-muted/35" />
               <div className="h-7 w-2/3 animate-pulse rounded bg-muted/45" />
@@ -143,7 +143,7 @@ export function UniqueProjectGrid({ projects, loading }: UniqueProjectGridProps)
         <div
           key={project.id}
           className={
-            index === 0 ? "lg:col-span-7" : index === 1 ? "lg:col-span-5" : "lg:col-span-4"
+            index % 2 === 0 ? "lg:col-span-7" : "lg:col-span-5"
           }
         >
           <UniqueProjectCard project={project} index={index} />

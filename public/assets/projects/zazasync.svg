@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img">
+<title>Two inventory checks two hours apart</title>
+<defs>
+ <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#99d6e8" opacity=".19"/></pattern>
+ <radialGradient id="light"><stop stop-color="#99d6e8" stop-opacity=".15"/><stop offset="1" stop-color="#99d6e8" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="960" height="540" fill="#111720"/>
+<rect width="960" height="540" fill="url(#dots)"/>
+<ellipse cx="520" cy="260" rx="520" ry="340" fill="url(#light)"/>
+<g font-family="Arial,sans-serif" fill="#f4f6fa" font-size="32" color="#99d6e8">
+<rect x="110" y="134" width="740" height="298" rx="22" fill="#19232e" stroke="currentColor" stroke-opacity=".6" stroke-width="2"/>
+<path d="M173 353H478V232H784" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="175" cy="353" r="9" fill="currentColor"/><circle cx="782" cy="232" r="9" fill="currentColor"/><text x="150" y="201" font-size="30" fill="currentColor">08:00</text>
+<text x="150" y="249" font-size="40" fill="white">0 units</text>
+<text x="648" y="313" font-size="30" fill="currentColor">10:00</text>
+<text x="648" y="366" font-size="40" fill="white">8 units</text>
+<path d="M478 164V400" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 14" opacity=".45"/>
+
+</g>
+</svg>

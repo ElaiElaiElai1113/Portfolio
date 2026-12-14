@@ -3,6 +3,12 @@ import { describe, expect, it, vi } from "vitest";
 import { ResumeActions } from "@/components/ResumeActions";
 
 describe("ResumeActions", () => {
+  it("keeps only the two resume links in the tab order", () => {
+    const { container } = render(<ResumeActions />);
+    expect([...container.querySelectorAll('a[href], [tabindex="0"]')])
+      .toEqual(screen.getAllByRole("link"));
+  });
+
   it("offers explicit preview and direct-download links", () => {
     render(<ResumeActions />);
 

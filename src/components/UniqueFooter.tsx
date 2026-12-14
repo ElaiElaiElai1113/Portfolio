@@ -15,8 +15,8 @@ export function UniqueFooter() {
               Elijah De Los Santos
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Full-stack product developer building customer experiences and
-              reliable business systems from workflow to production.
+              Full-stack developer working with React, TypeScript, AI integrations
+              and automation.
             </p>
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
               <span>Made with</span>

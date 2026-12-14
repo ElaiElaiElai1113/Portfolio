@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img">
+<title>Editable onboarding example</title>
+<defs>
+ <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#c4b3ff" opacity=".19"/></pattern>
+ <radialGradient id="light"><stop stop-color="#c4b3ff" stop-opacity=".15"/><stop offset="1" stop-color="#c4b3ff" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="960" height="540" fill="#111720"/>
+<rect width="960" height="540" fill="url(#dots)"/>
+<ellipse cx="520" cy="260" rx="520" ry="340" fill="url(#light)"/>
+<g font-family="Arial,sans-serif" fill="#f4f6fa" font-size="32" color="#c4b3ff">
+<rect x="125" y="121" width="485" height="100" rx="22" fill="#19232e" stroke="currentColor" stroke-opacity=".6" stroke-width="2"/>
+<text x="163" y="183" font-size="37" fill="white">I teach photography.</text>
+<rect x="307" y="241" width="530" height="100" rx="22" fill="#19232e" stroke="currentColor" stroke-opacity=".6" stroke-width="2"/>
+<text x="342" y="303" font-size="37" fill="currentColor">Who are your students?</text>
+<rect x="126" y="362" width="480" height="90" rx="22" fill="#19232e" stroke="currentColor" stroke-opacity=".6" stroke-width="2"/>
+<text x="161" y="419" font-size="33" fill="white">First-time photographers</text>
+<path d="M561 385v43" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+
+</g>
+</svg>

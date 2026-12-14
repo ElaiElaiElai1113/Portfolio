@@ -15,15 +15,16 @@ const states = [
   "demo",
   "source-available",
   "client-work",
+  "independent-build",
   "archived-build",
 ];
 
 describe("project content", () => {
-  it("contains the ten approved projects with unique IDs and slugs", () => {
-    expect(projects).toHaveLength(10);
+  it("contains the sixteen approved projects with unique IDs and slugs", () => {
+    expect(projects).toHaveLength(16);
     expect(projects.map((project) => project.slug)).not.toContain("issuepilot");
-    expect(new Set(projects.map((project) => project.id)).size).toBe(10);
-    expect(new Set(projects.map((project) => project.slug)).size).toBe(10);
+    expect(new Set(projects.map((project) => project.id)).size).toBe(16);
+    expect(new Set(projects.map((project) => project.slug)).size).toBe(16);
   });
 
   it("contains complete hiring-focused metadata", () => {
@@ -60,16 +61,25 @@ describe("project content", () => {
     const featured = await getFeaturedProjects();
     expect(featured.map((project) => project.slug)).toEqual([
       "easydrive-ecosystem",
-      "rewardme",
-      "synergize-business-group",
-      "innerfire-co",
-      "medellin-rewards",
+      "draft-recovery",
+      "ai-onboarding",
+      "ai-evaluation",
+      "zazasync",
       "pokebuddy",
     ]);
   });
 
   it("keeps every approved project in the published archive", async () => {
-    expect(await getPublishedProjects()).toHaveLength(10);
+    expect(await getPublishedProjects()).toHaveLength(16);
+  });
+
+  it("keeps the previous catalog and makes both automation examples discoverable", async () => {
+    const published = await getPublishedProjects();
+    expect(published.map(({ slug }) => slug)).toEqual(expect.arrayContaining([
+      "rewardme", "synergize-business-group", "innerfire-co", "medellin-rewards", "stadiops",
+    ]));
+    expect(published.filter(p => p.category === "Automation").map(p => p.slug).sort())
+      .toEqual(["pvdocs", "zazasync"]);
   });
 
   it("resolves removed or unknown project slugs without retryable failures", async () => {

@@ -31,7 +31,7 @@ export function EnhancedProjectCard({ project, index = 0 }: EnhancedProjectCardP
       <Card className="relative flex h-full flex-col overflow-hidden border-white/8 bg-white/[0.025] transition-all duration-300 hover:-translate-y-1 hover:border-white/15 hover:shadow-glow">
         <Link
           to={`/projects/${project.slug}`}
-          className="relative block aspect-[16/10] overflow-hidden border-b border-white/6 bg-muted/30"
+          className="relative block aspect-video overflow-hidden border-b border-white/6 bg-muted/30"
           aria-label={`View ${project.title} case study`}
         >
           <motion.div
@@ -41,7 +41,7 @@ export function EnhancedProjectCard({ project, index = 0 }: EnhancedProjectCardP
           >
             <ProjectVisual
               src={project.cover_image_url}
-              alt={`${project.title} product preview`}
+              alt={project.cover_alt ?? `${project.title} product preview`}
               className="h-full w-full object-cover object-top"
             />
           </motion.div>
@@ -53,7 +53,7 @@ export function EnhancedProjectCard({ project, index = 0 }: EnhancedProjectCardP
 
         <CardHeader className="space-y-3 p-6 pb-4">
           <p className="text-[0.68rem] font-medium uppercase tracking-[0.22em] text-muted-foreground">
-            {project.category} <span aria-hidden="true">·</span> {project.year}
+            {project.category} <span aria-hidden="true">·</span> {project.date_label ?? project.year}
           </p>
           <h2 className="text-2xl font-semibold leading-none tracking-tight transition-colors group-hover:text-primary">
             <Link
@@ -127,7 +127,7 @@ export function ProjectGrid({ projects, loading }: ProjectGridProps) {
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {[1, 2, 3, 4, 5, 6].map((item) => (
           <Card key={item} className="h-full overflow-hidden border-white/8 bg-white/[0.025]">
-            <div className="aspect-[16/10] animate-pulse bg-muted/40" />
+            <div className="aspect-video animate-pulse bg-muted/40" />
             <CardHeader className="p-6">
               <div className="mb-2 h-6 w-3/4 rounded bg-muted/50" />
               <div className="h-4 w-full rounded bg-muted/40" />

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -8,7 +9,7 @@ import {
   Calendar,
   Building2,
   TrendingUp,
-  GraduationCap,
+  Users,
 } from "lucide-react";
 import { ScrollReveal } from "@/components/animations/PageTransition";
 import { SEO } from "@/components/SEO";
@@ -58,8 +59,8 @@ export default function ExperiencePage() {
           <div className="space-y-4">
             <h1 className="text-4xl md:text-5xl font-bold">Experience</h1>
             <p className="text-xl text-muted-foreground">
-              Client products delivered end to end, backed by the work ethic of
-              completing my degree while building professionally.
+              I’ve delivered client products independently and worked on teams building
+              booking software, conversational AI and database recovery flows.
             </p>
           </div>
         </ScrollReveal>
@@ -69,24 +70,23 @@ export default function ExperiencePage() {
             <CardContent className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-4">
                 <div className="rounded-2xl bg-primary/15 p-3 text-primary">
-                  <GraduationCap className="h-6 w-6" />
+                  <Users className="h-6 w-6" />
                 </div>
                 <div>
                   <p className="text-xs uppercase tracking-[0.28em] text-muted-foreground">
-                    Education milestone
+                    Team project · About six months
                   </p>
                   <h2 className="mt-2 text-xl font-semibold">
-                    BS Information Systems · Graduated June 2026
+                    Stadiops · Software Developer
                   </h2>
                   <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-                    Completed my degree at Ateneo de Davao University while
-                    working, then continued delivering client products.
+                    On a three-developer team, I built participant selection and checkout
+                    features with Next.js and a Laravel API. I fixed a booking error
+                    involving matching participant IDs and added a regression test.
                   </p>
                 </div>
               </div>
-              <Badge variant="outline" className="w-fit">
-                Working graduate
-              </Badge>
+              <Link to="/projects/stadiops" className="shrink-0 text-primary underline underline-offset-4">Read the case study</Link>
             </CardContent>
           </Card>
         </ScrollReveal>
