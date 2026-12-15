@@ -21,11 +21,11 @@
     "company": "Department of Information and Communications Technology - Region 11",
     "role": "Software Development Intern",
     "location": "Davao City, Philippines",
-    "start_date": "2025-01-01",
-    "end_date": "2025-01-01",
-    "date_label": "2025 · 3 months",
+    "start_date": "2026-01-01",
+    "end_date": "2026-04-01",
+    "date_label": "January–April 2026",
     "current": false,
-    "description": "Translated internal government processes into maintainable web and mobile tools during a three-month software development internship.",
+    "description": "Built web and mobile tools for internal government workflows.",
     "bullets": [
       "Built a Django Locator Slip system and a Flutter/Supabase fleet management application for internal operational workflows",
       "Collaborated with stakeholders on requirements, implementation, testing, and documentation"

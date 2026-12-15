@@ -29,9 +29,12 @@ describe("professional experience", () => {
 
     expect(internship).toMatchObject({
       role: "Software Development Intern",
-      date_label: "2025 · 3 months",
+      start_date: "2026-01-01",
+      end_date: "2026-04-01",
+      date_label: "January–April 2026",
       sort_order: 1,
     });
+    expect(internship?.description).not.toMatch(/three-month/i);
     expect(internship?.bullets.join(" ")).toContain("Django Locator Slip");
     expect(internship?.bullets.join(" ")).toContain("Flutter/Supabase");
   });
