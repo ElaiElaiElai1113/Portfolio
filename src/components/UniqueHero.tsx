@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, Mail, Github, Linkedin, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { LINKEDIN_URL } from "@/lib/site";
 import { ResumeActions } from "@/components/ResumeActions";
 
 export function UniqueHero() {
@@ -158,7 +159,7 @@ export function UniqueHero() {
                   },
                   {
                     icon: Linkedin,
-                    href: "https://linkedin.com/in/elijahndelosantos",
+                    href: LINKEDIN_URL,
                     label: "LinkedIn",
                   },
                 ].map((social) => (

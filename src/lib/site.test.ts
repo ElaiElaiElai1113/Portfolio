@@ -4,9 +4,11 @@ import { createElement } from "react";
 import { render, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
+import { UniqueHero } from "@/components/UniqueHero";
 import { SEO } from "@/components/SEO";
 import {
   CONTACT_EMAIL,
+  LINKEDIN_URL,
   SITE_URL,
   buildCanonicalUrl,
   buildContactMailtoUrl,
@@ -17,6 +19,15 @@ describe("site identity", () => {
   it("uses the confirmed production identity", () => {
     expect(SITE_URL).toBe("https://portfolio-inky-eight-48.vercel.app");
     expect(CONTACT_EMAIL).toBe("elaidelossantos05@gmail.com");
+  });
+
+  it("links the homepage and shared contact links to Elijah’s working LinkedIn profile", () => {
+    const { getByRole } = render(
+      createElement(MemoryRouter, null, createElement(UniqueHero)),
+    );
+
+    expect(LINKEDIN_URL).toBe("https://www.linkedin.com/in/elijah-delos-santos-19bb9130a/");
+    expect(getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", LINKEDIN_URL);
   });
 
   it("builds canonical URLs and recruiter-readable titles", () => {
