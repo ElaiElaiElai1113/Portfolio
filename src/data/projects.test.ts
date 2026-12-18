@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { matchesProject } from "@/lib/projectPresentation";
+import { getProjectActions, matchesProject } from "@/lib/projectPresentation";
 import projectsData from "@/data/projects.json";
 import {
   getFeaturedProjects,
@@ -21,11 +21,11 @@ const states = [
 ];
 
 describe("project content", () => {
-  it("contains the sixteen approved projects with unique IDs and slugs", () => {
-    expect(projects).toHaveLength(16);
+  it("contains the eighteen approved projects with unique IDs and slugs", () => {
+    expect(projects).toHaveLength(18);
     expect(projects.map((project) => project.slug)).not.toContain("issuepilot");
-    expect(new Set(projects.map((project) => project.id)).size).toBe(16);
-    expect(new Set(projects.map((project) => project.slug)).size).toBe(16);
+    expect(new Set(projects.map((project) => project.id)).size).toBe(projects.length);
+    expect(new Set(projects.map((project) => project.slug)).size).toBe(projects.length);
   });
 
   it("contains complete hiring-focused metadata", () => {
@@ -65,22 +65,40 @@ describe("project content", () => {
       "draft-recovery",
       "ai-onboarding",
       "ai-evaluation",
+      "company-watch",
+      "developer-outreach-skills",
       "zazasync",
       "pokebuddy",
     ]);
   });
 
   it("keeps every approved project in the published archive", async () => {
-    expect(await getPublishedProjects()).toHaveLength(16);
+    expect(await getPublishedProjects()).toHaveLength(18);
   });
 
-  it("keeps the previous catalog and makes both automation examples discoverable", async () => {
+  it("keeps the previous catalog and makes the automation examples discoverable", async () => {
     const published = await getPublishedProjects();
     expect(published.map(({ slug }) => slug)).toEqual(expect.arrayContaining([
       "rewardme", "synergize-business-group", "innerfire-co", "medellin-rewards", "stadiops",
     ]));
     expect(published.filter(p => p.category === "Automation").map(p => p.slug).sort())
-      .toEqual(["pvdocs", "zazasync"]);
+      .toEqual(["company-watch", "developer-outreach-skills", "pvdocs", "zazasync"]);
+  });
+
+  it("links both open-source tools and offers the public demo only for Company Watch", async () => {
+    const tools = (await getPublishedProjects()).filter(p => matchesProject(p, "open source", "Automation"));
+    expect(tools.map(p => p.slug)).toEqual(["company-watch", "developer-outreach-skills"]);
+    for (const project of tools) {
+      expect(project.repo_url).toBe(`https://github.com/ElaiElaiElai1113/${project.slug}`);
+      expect(project.cover_alt).toBeTruthy();
+    }
+    expect(getProjectActions(tools[0])).toEqual([
+      { kind: "live", label: "View Demo", url: "https://company-watch-blush.vercel.app/" },
+      { kind: "source", label: "View Source", url: tools[0].repo_url },
+    ]);
+    expect(getProjectActions(tools[1])).toEqual([
+      { kind: "source", label: "View Source", url: tools[1].repo_url },
+    ]);
   });
 
   it("finds the same three studies under either name on the resume", async () => {

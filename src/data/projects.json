@@ -134,6 +134,83 @@
     "featured_order": 4
   },
   {
+    "id": "company-watch",
+    "title": "Company Watch",
+    "slug": "company-watch",
+    "category": "Automation",
+    "year": 2026,
+    "featured": true,
+    "status": "published",
+    "client_work": false,
+    "featured_order": 5,
+    "project_state": "demo",
+    "summary": "A research inbox that tracks company announcements, highlights revisions and matches them to work samples. Try a failed refresh in the demo and see what survives.",
+    "role": "Full-Stack Developer",
+    "problem": "A feed can repeat a post, edit it in place or stop responding. I wanted to keep the original evidence and my review decisions through all three cases.",
+    "solution": "I built a TypeScript feed reader with revision history in embedded PostgreSQL and a React inbox for comparing, saving and exporting updates.",
+    "stack": [
+      "React",
+      "TypeScript",
+      "PostgreSQL",
+      "Playwright",
+      "Node.js",
+      "PGlite",
+      "RSS",
+      "Atom"
+    ],
+    "tags": [
+      "Open source",
+      "MIT",
+      "Automation",
+      "Job search",
+      "Reliability",
+      "Developer tools"
+    ],
+    "cover_image_url": "/assets/projects/company-watch.png",
+    "cover_alt": "A fictional Northline update about group bookings beside its previous version and a matching scheduling test",
+    "live_url": "https://company-watch-blush.vercel.app/",
+    "repo_url": "https://github.com/ElaiElaiElai1113/company-watch",
+    "media": [],
+    "case_study_md": "## Try a failed refresh\n\nSelect **View Demo**, then **Run check**. Northline has changed its reservation flow to support groups. Open the update and compare it with the previous version. A sample regression test covers two participants who share a numeric ID.\n\nSave the update, simulate a timeout and retry. The saved list should still contain one copy. The public demo uses fictional data and resets on reload.\n\n## Keep a reliable history\n\nThe local app reads RSS and Atom feeds. I used the source URL and entry identifier to track each item. A PostgreSQL transaction compares the new content with the latest revision, so an unchanged post can be checked again without creating another record. If a publisher restores an older version, the reversal gets its own place in the history.\n\n## Test the failure cases\n\nI tested overlapping checks, broken feeds, retries and saved decisions after reopening the database. A storage test also caught a subtle issue with clipping an emoji in half. I changed the excerpt logic to preserve complete Unicode code points.\n\n## Use a saved update\n\nThe inbox shows which terms matched a work sample. A product release leaves hiring, location and pay unconfirmed. You can export a brief for [Developer Outreach Skills](/projects/developer-outreach-skills) to research those questions locally."
+  },
+  {
+    "id": "developer-outreach-skills",
+    "title": "Developer Outreach Skills",
+    "slug": "developer-outreach-skills",
+    "category": "Automation",
+    "year": 2026,
+    "featured": true,
+    "status": "published",
+    "client_work": false,
+    "featured_order": 6,
+    "project_state": "source-available",
+    "summary": "Eleven Codex skills for researching employers, checking remote eligibility and drafting a personal introduction grounded in work a developer can show.",
+    "role": "Developer",
+    "problem": "An interesting product announcement can be mistaken for an opening. A saved draft can also be mistaken for a message that was sent.",
+    "solution": "I separated employer research, qualification and writing into reusable Codex skills, with a Python helper for checking saved briefs against local records.",
+    "stack": [
+      "Python",
+      "Codex",
+      "Markdown",
+      "GitHub Actions",
+      "JSON",
+      "CSV"
+    ],
+    "tags": [
+      "Open source",
+      "MIT",
+      "AI agents",
+      "Automation",
+      "Job search",
+      "Developer tools"
+    ],
+    "cover_image_url": "/assets/projects/developer-outreach-skills.svg",
+    "cover_alt": "A sample hiring signal check classifies a group booking release as product news and leaves hiring unconfirmed.",
+    "repo_url": "https://github.com/ElaiElaiElai1113/developer-outreach-skills",
+    "media": [],
+    "case_study_md": "## Start with a claim\n\nImagine a booking platform announces group reservations. That tells us what the team shipped. It leaves a different question open. Is the team hiring?\n\nI wrote the hiring signals skill to classify that announcement as product news. A separate research step checks the employer’s own careers page and records the source for each claim.\n\n## Connect the evidence\n\nThe portfolio matching skill looks for a contribution the applicant can explain and verify. In this example, a test for duplicate participant IDs gives the applicant a concrete way to discuss booking systems without assuming the company has that bug.\n\n## Keep the applicant in control\n\nThe Python helper groups saved briefs from [Company Watch](/projects/company-watch) and flags potential overlaps with local application records. A name match calls for manual review. The follow-up skill requires evidence of a sent message before preparing another draft.\n\n## Check the boundaries\n\nI tested the installer against existing skills and checked how the helper handles duplicate records, fictional exports and invalid links. The repository includes short scenarios for evaluating the instructions separately. The tools leave sending and submitting to the applicant."
+  },
+  {
     "id": "zazasync",
     "slug": "zazasync",
     "title": "ZazaSync",
@@ -157,7 +234,7 @@
     "cover_image_url": "/assets/projects/zazasync.svg",
     "cover_alt": "Two inventory checks two hours apart",
     "case_study_md": "## Collect observations\n\nA scheduled Cloudflare Worker checks the catalog every two hours. Periodic checks give a history of observed availability. A change between checks can go unobserved.\n\n## Keep the history\n\nI stored snapshots in D1 and tracked crawl status. The distinction matters when a product cannot be read. A failed check alone tells us nothing about how many units remain.\n\n## Queue the alert\n\nThe workflow queues restock alerts separately from collecting inventory. The interactive walkthrough uses a fictional product to show how two observations affect the alert decision.",
-    "featured_order": 5
+    "featured_order": 7
   },
   {
     "id": "pvdocs",
@@ -392,7 +469,7 @@
     "stack": ["React", "TypeScript", "Django", "ChromaDB", "RAG", "OpenAI", "Ollama"],
     "tags": ["AI", "RAG", "Vector Search", "REST API", "Citations"],
     "featured": true,
-    "featured_order": 6,
+    "featured_order": 8,
     "status": "published",
     "cover_image_url": "/assets/PokeBuddy.png",
     "repo_url": "https://github.com/ElaiElaiElai1113/pokebuddy",
