@@ -48,9 +48,8 @@ export default function ProjectsPage() {
           <div className="space-y-4">
             <h1 className="text-4xl md:text-5xl font-bold">Projects</h1>
             <p className="text-xl text-muted-foreground max-w-3xl">
-              Production products, client platforms, and technical builds across full-stack
-              web, mobile, AI, and automation. Every entry is labeled by its real delivery
-              state.
+              Search by technology or choose a category. Open a case study to see
+              what I worked on, with demos and source code where available.
             </p>
           </div>
         </ScrollReveal>
@@ -62,7 +61,7 @@ export default function ProjectsPage() {
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
               <Input
                 type="text"
-                placeholder="Search products, outcomes, or technology..."
+                placeholder="Search projects or skills…"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="pl-10 h-12"

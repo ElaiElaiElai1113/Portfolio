@@ -3,10 +3,10 @@
     "id": "easydrive-ecosystem",
     "title": "EasyDrive Ecosystem",
     "slug": "easydrive-ecosystem",
-    "summary": "A connected automotive platform spanning vehicle discovery, financing acquisition, lead delivery, customer purchase flows, and dealer operations across two production products.",
-    "role": "Sole Full-Stack Developer",
-    "problem": "Automotive customers and dealer teams were moving through disconnected discovery, financing, lead, and back-office workflows, creating friction for buyers and repeated manual work for operators.",
-    "solution": "Built a connected marketplace and finance acquisition system that guides customers from vehicle discovery or pre-approval into structured lead delivery while giving dealer teams operational tools for inventory, customers, appointments, sales, and reporting.",
+    "summary": "I added checks for duplicate and incomplete vehicle listings during inventory sync and wrote Playwright tests for dealer appointments.",
+    "role": "Full-Stack Developer",
+    "problem": "A stock number alone can match two listings from different source URLs. Matching on that number can merge the wrong vehicles during an inventory update.",
+    "solution": "I added checks for missing data and duplicate records. A regression test covers listings that share a stock number but come from different URLs.",
     "category": "Business Systems",
     "project_state": "live-product",
     "year": 2026,
@@ -27,24 +27,16 @@
         "sort_order": 1
       }
     ],
-    "case_study_meta": [
-      { "label": "Role", "value": "Sole Full-Stack Developer" },
-      { "label": "Scope", "value": "Marketplace, finance funnel, dealer operations" },
-      { "label": "Status", "value": "Two live production products" },
-      { "label": "Year", "value": "2026" }
-    ],
     "case_study_takeaways": [
-      "Connected a customer marketplace, financing funnel, and dealer operating workflows.",
-      "Implemented secure account, lead, inventory, sales, and payment-adjacent experiences.",
-      "Designed independent products to share a clear customer journey and operational handoff."
+      "A stock number can refer to more than one listing.",
+      "Tests cover both inventory synchronization and appointment management."
     ],
-    "case_study_why": "Shows ownership of a commercially complex platform across customer acquisition, transactional workflows, integrations, and internal operations.",
+    "case_study_why": "Dealers rely on the inventory record when they follow up with a buyer. An incorrect match can attach an update to the wrong vehicle.",
     "case_study_contributions": [
-      "Architected and delivered both production applications end to end.",
-      "Built the marketplace, financing journey, account flows, and dealer administration surfaces.",
-      "Integrated lead delivery, payments, email, reporting, and browser-based quality coverage."
+      "Added checks for duplicate and incomplete vehicle records.",
+      "Wrote Playwright tests for appointment management."
     ],
-    "case_study_md": "# EasyDrive Ecosystem\n\n## Overview\n\nEasyDrive is a connected automotive ecosystem made up of a public vehicle marketplace and a focused financing acquisition product. I owned full-stack delivery across customer journeys, operational tooling, and integrations.\n\n## Business Problem\n\nVehicle discovery, credit pre-approval, lead delivery, and dealership operations were fragmented. Buyers needed a trustworthy path from browsing to financing, while staff needed structured records instead of manual handoffs.\n\n## Solution\n\nI built EasyDrive Canada for discovery, inventory, accounts, purchase support, and dealer operations, plus EasyDrive Finance for vehicle-first pre-approval and scored lead delivery.\n\n## Key Workflows\n\nCustomers browse verified inventory, request financing, manage purchase steps, and move into coordinated follow-up. Teams manage leads, appointments, customers, vendors, inventory, sales, e-signatures, reports, billing, and configuration.\n\n## Architecture and Integrations\n\nTyped React applications use server-side workflows, Supabase services, Stripe, email delivery, Google Sheets and CRM-compatible lead routing, analytics events, and Playwright coverage. The second live product is https://easydrivefinance.ca/.\n\n## Reliability and Security\n\nSensitive operations remain server-side, validation is shared across boundaries, access is role-scoped, and lead delivery has explicit failure handling.\n\n## Challenges and Trade-offs\n\nThe challenge was joining two conversion journeys without coupling releases. I kept product boundaries clear and standardized the acquisition-to-operations handoff.\n\n## Outcome\n\nThe result is a live platform spanning acquisition UX, transactional workflows, and operational software—not just a marketing site."
+    "case_study_md": "## Two listings, one stock number\n\nEasyDrive Canada lets customers browse vehicles and contact a dealership. [EasyDrive Finance](https://easydrivefinance.ca/) handles financing inquiries. My work included inventory synchronization and dealer appointment management.\n\n## Inventory matching\n\nConsider two listings that share a stock number but have different source URLs. If the sync treats the number as a unique identifier, an update could overwrite the wrong listing. I added checks for duplicate and incomplete records. A regression test verifies that the shared stock number alone cannot trigger a match.\n\n## Appointment testing\n\nI wrote Playwright tests for the appointment workflow. This let me check what staff could do in the browser alongside the checks on inventory data."
   },
   {
     "id": "draft-recovery",
@@ -264,9 +256,9 @@
     "id": "stadiops",
     "slug": "stadiops",
     "title": "Stadiops",
-    "date_label": "About six months",
+    "date_label": "April – September 2026",
     "category": "Business Systems",
-    "summary": "I fixed a booking bug where an account owner and a dependent could share the same numeric ID.",
+    "summary": "I fixed a booking bug that confused account owners with dependents when their numeric IDs matched.",
     "role": "Software Developer · Three-person development team",
     "problem": "Participant selection had to distinguish an owner from a dependent even when their IDs matched. A mistaken selection could carry through checkout.",
     "solution": "I fixed the collision and added a regression test. I also implemented tax calculations, coupon limits and notification preferences.",
@@ -424,9 +416,9 @@
     "summary": "A bilingual member, business, and admin rewards platform with QR transactions, Supabase-backed reward operations, PWA delivery, and native mobile wrappers.",
     "role": "Sole Full-Stack Developer",
     "problem": "Local reward programs needed one dependable product for member acquisition, business operations, QR transactions, administration, and multilingual delivery across web and mobile contexts.",
-    "solution": "Built the Loyality rewards foundation and delivered Medellin Rewards as a live localized program with member, business, and admin roles, QR workflows, tenant-aware operations, PWA installation, and mobile wrappers.",
+    "solution": "Built the Loyality rewards foundation and delivered Medellin Rewards as a localized program with member, business, and admin roles, QR workflows, tenant-aware operations, PWA installation, and mobile wrappers.",
     "category": "Commerce",
-    "project_state": "live-product",
+    "project_state": "client-work",
     "year": 2026,
     "client_work": true,
     "stack": ["React", "TypeScript", "Supabase", "PostgreSQL", "PWA", "Capacitor"],
@@ -434,12 +426,11 @@
     "featured": false,
     "status": "published",
     "cover_image_url": "/assets/projects/medellin-rewards-cover.jpg",
-    "live_url": "https://www.medellinrewards.com/",
     "media": [],
     "case_study_meta": [
       { "label": "Role", "value": "Sole Full-Stack Developer" },
       { "label": "Product", "value": "Loyality platform and Medellin deployment" },
-      { "label": "Status", "value": "Live bilingual product" },
+      { "label": "Status", "value": "Bilingual client project" },
       { "label": "Year", "value": "2026" }
     ],
     "case_study_takeaways": [
@@ -453,7 +444,7 @@
       "Implemented QR, reward, membership, gift-card, reporting, and onboarding flows.",
       "Built deployment, migration, monitoring, and cross-tenant quality gates."
     ],
-    "case_study_md": "# Loyality / Medellin Rewards\n\n## Overview\n\nLoyality is a full-stack rewards foundation delivered publicly through programs including Medellin Rewards. I owned the majority of development across member, business, administrator, platform, deployment, and mobile surfaces.\n\n## Business Problem\n\nA real program must coordinate customer identity, business participation, balances, redemptions, reporting, localization, and support. Ad-hoc points tracking cannot provide the isolation or auditability required for multiple programs.\n\n## Solution\n\nI built a tenant-aware platform and localized Medellin experience with bilingual acquisition, member accounts, business workflows, QR transactions, memberships, gift cards, administrative reporting, and program configuration.\n\n## Key Workflows\n\nMembers join, discover businesses, use QR credentials, earn value, and redeem rewards. Businesses manage activity and reports. Administrators control operations without crossing tenant boundaries.\n\n## Architecture and Integrations\n\nThe React and TypeScript client uses Supabase, PostgreSQL, server-side services, storage, email, and deployment automation. It ships as a PWA with Capacitor wrappers.\n\n## Reliability and Security\n\nRow-level policies, tenant-scoped services, idempotent redemption, atomic fulfillment, migrations, health checks, and cross-tenant tests protect financial-like records.\n\n## Challenges and Trade-offs\n\nThe challenge was growing from one program into a reusable platform without leaking brand, language, data, or permissions. Shared behavior moved into tenant-aware services.\n\n## Outcome\n\nMedellin Rewards is live, and Loyality supports repeatable program delivery with serious operational and security foundations."
+    "case_study_md": "# Loyality / Medellin Rewards\n\n## Overview\n\nLoyality is a full-stack rewards foundation delivered publicly through programs including Medellin Rewards. I owned the majority of development across member, business, administrator, platform, deployment, and mobile surfaces.\n\n## Business Problem\n\nA real program must coordinate customer identity, business participation, balances, redemptions, reporting, localization, and support. Ad-hoc points tracking cannot provide the isolation or auditability required for multiple programs.\n\n## Solution\n\nI built a tenant-aware platform and localized Medellin experience with bilingual acquisition, member accounts, business workflows, QR transactions, memberships, gift cards, administrative reporting, and program configuration.\n\n## Key Workflows\n\nMembers join, discover businesses, use QR credentials, earn value, and redeem rewards. Businesses manage activity and reports. Administrators control operations without crossing tenant boundaries.\n\n## Architecture and Integrations\n\nThe React and TypeScript client uses Supabase, PostgreSQL, server-side services, storage, email, and deployment automation. It ships as a PWA with Capacitor wrappers.\n\n## Reliability and Security\n\nRow-level policies, tenant-scoped services, idempotent redemption, atomic fulfillment, migrations, health checks, and cross-tenant tests protect financial-like records.\n\n## Challenges and Trade-offs\n\nThe challenge was growing from one program into a reusable platform without leaking brand, language, data, or permissions. Shared behavior moved into tenant-aware services.\n\n## Outcome\n\nMedellin Rewards brought member sign-up, QR transactions and reporting into a bilingual program that runs on the web and mobile devices."
   },
   {
     "id": "pokebuddy-pokedex-study-buddy",
@@ -554,10 +545,11 @@
     "id": "godavao-rideshare",
     "title": "GoDavao — Rideshare Platform",
     "slug": "godavao-rideshare",
-    "summary": "A cross-platform rideshare application for Davao with passenger and driver modes, route matching, live location, dynamic fares, carpooling, and hourly rentals.",
-    "role": "Full-Stack Developer",
+    "summary": "Our team thesis explored how passengers in Davao City could find drivers with overlapping routes and share the fare.",
+    "role": "Full-Stack Developer · Thesis team",
+    "delivery_label": "Team thesis",
     "problem": "Davao riders and drivers needed transportation options tailored to local patterns, including shared rides, group fares, custom routes, and hourly vehicle hire.",
-    "solution": "Built a Flutter and Supabase platform with passenger and driver experiences, OSRM-assisted route creation, proximity matching, fares, live coordination, safety tools, and administration.",
+    "solution": "Our team built a Flutter and Supabase prototype that matches passengers to routes, tracks rides and calculates shared fares.",
     "category": "Mobile",
     "project_state": "source-available",
     "year": 2025,
@@ -568,9 +560,8 @@
     "cover_image_url": "/assets/GoDavao.png",
     "repo_url": "https://github.com/ElaiElaiElai1113/GoDavao",
     "media": [],
-    "case_study_takeaways": ["Modeled passenger, driver, and admin workflows.", "Combined OSRM with custom route support.", "Implemented dynamic fares and real-time coordination."],
-    "case_study_why": "Shows cross-platform mobile delivery with mapping, geolocation, real-time data, safety concerns, and regional requirements.",
-    "case_study_contributions": ["Built Flutter passenger and driver experiences.", "Implemented routes, matching, fares, and live updates.", "Designed safety, vehicle, history, and admin workflows."],
-    "case_study_md": "# GoDavao\n\n## Overview\n\nGoDavao is a cross-platform rideshare concept designed around transportation patterns in Davao, Philippines.\n\n## Problem\n\nGlobal ride models do not always cover shared local routes, group flat fares, or hourly Pakyaw rentals. Addresses and preferred driver routes can also be less standardized.\n\n## Solution\n\nI built passenger and driver modes in Flutter with route discovery, booking, ride requests, live status, history, ratings, vehicle management, and multiple ride types.\n\n## Architecture\n\nSupabase provides authentication, PostgreSQL data, and real-time updates. OSRM generates routes, while manual polyline support gives drivers control where automatic routing is not enough. Fare rules account for distance, duration, peak demand, night surcharges, fees, and carpool discounts.\n\n## Outcome\n\nThe source demonstrates a localized mobile marketplace with mapping, pricing, live coordination, and safety considerations across both sides of a ride."
+    "case_study_takeaways": ["Drivers can create and adjust routes.", "Passengers can compare routes and follow a ride in real time.", "Tests cover minimum fares and night surcharges."],
+    "case_study_why": "Two riders may share only part of a trip. The prototype connects route matching with distance-based pricing.",
+    "case_study_md": "## A shared route in Davao City\n\nGoDavao was our team thesis at Ateneo de Davao University. We explored how drivers could share a planned route and pick up passengers headed in the same direction.\n\n## Route matching\n\nThe Flutter prototype uses OSRM for routing and lets drivers adjust the path manually. Supabase stores pickup and destination information and provides real-time updates during a ride.\n\n## Fare rules\n\nThe app calculates shared fares using distance. The public repository includes tests for minimum fares and night surcharges, so readers can inspect how those rules affect the total."
   }
 ]

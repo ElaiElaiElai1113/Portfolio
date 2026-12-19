@@ -120,10 +120,11 @@ export default function ProjectDetailPage() {
   }
 
   const projectActions = getProjectActions(project);
+  const delivery = project.delivery_label ?? (project.client_work ? "Client work" : "Independent build");
   const caseStudyMeta = [
     { label: "Role", value: project.role ?? "Full-Stack Developer" },
     { label: "Product State", value: getProjectStateLabel(project.project_state) },
-    { label: "Delivery", value: project.client_work ? "Client Work" : "Independent Build" },
+    { label: "Delivery", value: delivery },
     { label: "Stack", value: project.stack.slice(0, 4).join(" · ") },
   ];
 
@@ -138,11 +139,11 @@ export default function ProjectDetailPage() {
       <div className="max-w-5xl mx-auto px-6 space-y-8 pb-16">
       {/* Back button */}
       <ScrollReveal>
-        <Link to="/projects">
-          <Button variant="ghost" className="group">
+        <Button variant="ghost" className="group" asChild>
+          <Link to="/projects">
             <ArrowLeft className="mr-2 h-4 w-4 group-hover:-translate-x-1 transition-transform" /> Back to Projects
-          </Button>
-        </Link>
+          </Link>
+        </Button>
       </ScrollReveal>
 
       {/* Hero */}
@@ -184,7 +185,7 @@ export default function ProjectDetailPage() {
               <span>
                 <span className="text-muted-foreground">Delivery</span>{" "}
                 <strong className="ml-2 font-semibold text-foreground">
-                  {project.client_work ? "Client product" : "Independent build"}
+                  {delivery}
                 </strong>
               </span>
             </div>
@@ -287,6 +288,15 @@ export default function ProjectDetailPage() {
 
           {/* Overview Tab */}
           <TabsContent value="overview" className="space-y-6 mt-6">
+            {project.slug === "company-watch" && (
+              <details className="rounded-xl border bg-card p-5">
+                <summary className="cursor-pointer font-semibold">Compare revisions · Sample data</summary>
+                <h3 className="mt-4 text-lg">What changed?</h3>
+                <p className="my-2">Northline · Court bookings</p>
+                <p><del>Each reservation supports one participant.</del></p>
+                <p><ins>A member can add multiple participants to a single court reservation.</ins></p>
+              </details>
+            )}
             {project.role && (
               <motion.div
                 initial={{ opacity: 0, y: 20 }}

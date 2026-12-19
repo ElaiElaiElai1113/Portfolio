@@ -33,6 +33,7 @@ export interface Project {
   date_label?: string;
   cover_alt?: string;
   client_work?: boolean;
+  delivery_label?: string;
   status?: "draft" | "published" | "hidden";
   featured?: boolean;
   featured_order?: number;

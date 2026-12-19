@@ -8,17 +8,13 @@ import { ScrollReveal } from "@/components/animations/PageTransition";
 import { SEO } from "@/components/SEO";
 import { motion } from "framer-motion";
 import { LINKEDIN_URL } from "@/lib/site";
+import { formatMonth } from "@/lib/calendarMonth";
 
 export default function CertificationsPage() {
   const { data: certifications, isLoading } = useQuery({
     queryKey: ["certifications"],
     queryFn: getCertifications,
   });
-
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    return date.toLocaleDateString("en-US", { year: "numeric", month: "long" });
-  };
 
   return (
     <>
@@ -87,7 +83,7 @@ export default function CertificationsPage() {
                         </div>
                         <div className="flex items-center gap-2 text-sm text-muted-foreground">
                           <Calendar className="h-4 w-4" />
-                          <time dateTime={cert.issue_date}>{formatDate(cert.issue_date)}</time>
+                          <time dateTime={cert.issue_date}>{formatMonth(cert.issue_date)}</time>
                         </div>
                       </div>
 

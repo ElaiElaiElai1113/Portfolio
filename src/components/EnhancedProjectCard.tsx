@@ -28,10 +28,10 @@ export function EnhancedProjectCard({ project, index = 0 }: EnhancedProjectCardP
       }}
       className="group h-full"
     >
-      <Card className="relative flex h-full flex-col overflow-hidden border-white/8 bg-white/[0.025] transition-all duration-300 hover:-translate-y-1 hover:border-white/15 hover:shadow-glow">
+      <Card className="relative flex h-full flex-col overflow-hidden border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/60 hover:shadow-glow">
         <Link
           to={`/projects/${project.slug}`}
-          className="relative block aspect-video overflow-hidden border-b border-white/6 bg-muted/30"
+          className="relative block aspect-video overflow-hidden border-b border-border bg-muted/30"
           aria-label={`View ${project.title} case study`}
         >
           <motion.div
@@ -46,7 +46,7 @@ export function EnhancedProjectCard({ project, index = 0 }: EnhancedProjectCardP
             />
           </motion.div>
           <div className="absolute inset-0 bg-gradient-to-t from-background/65 via-transparent to-transparent opacity-70 transition-opacity group-hover:opacity-90" />
-          <Badge className="absolute left-4 top-4 border-white/10 bg-background/75 text-foreground backdrop-blur-md hover:bg-background/80">
+          <Badge className="absolute left-4 top-4 border-border bg-background/75 text-foreground backdrop-blur-md hover:bg-background/80">
             {getProjectStateLabel(project.project_state)}
           </Badge>
         </Link>
@@ -77,7 +77,7 @@ export function EnhancedProjectCard({ project, index = 0 }: EnhancedProjectCardP
             {project.stack.length > 4 && (
               <Badge
                 variant="secondary"
-                className="border-white/8 bg-white/[0.03] text-xs text-muted-foreground"
+                className="border-border bg-muted/50 text-xs text-muted-foreground"
               >
                 +{project.stack.length - 4}
               </Badge>
@@ -97,7 +97,7 @@ export function EnhancedProjectCard({ project, index = 0 }: EnhancedProjectCardP
                 size="sm"
                 variant="outline"
                 asChild
-                className="rounded-full border-white/10 bg-transparent"
+                className="rounded-full border-border bg-transparent"
               >
                 <a href={action.url} target="_blank" rel="noopener noreferrer">
                   {action.kind === "live" ? (
@@ -126,7 +126,7 @@ export function ProjectGrid({ projects, loading }: ProjectGridProps) {
     return (
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {[1, 2, 3, 4, 5, 6].map((item) => (
-          <Card key={item} className="h-full overflow-hidden border-white/8 bg-white/[0.025]">
+          <Card key={item} className="h-full overflow-hidden border-border bg-card">
             <div className="aspect-video animate-pulse bg-muted/40" />
             <CardHeader className="p-6">
               <div className="mb-2 h-6 w-3/4 rounded bg-muted/50" />

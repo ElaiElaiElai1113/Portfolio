@@ -10,7 +10,8 @@
     "description": "Building web applications, AI integrations and workflow automation for clients.",
     "bullets": [
       "Owned architecture, frontend, backend, data, integrations, deployment, and maintenance as the sole full-stack developer for the majority of engagements",
-      "Delivered EasyDrive, RewardMe, Synergize Business Group, Innerfire Co., and Loyality / Medellin Rewards across customer-facing and operational workflows",
+      "Added checks for duplicate and incomplete inventory records at EasyDrive and wrote Playwright tests for appointment management",
+      "Built customer and staff workflows for RewardMe, Synergize Business Group, Innerfire Co. and Loyality / Medellin Rewards",
       "Automated FormBay submissions for pvDOCS with Playwright, including validation and duplicate prevention"
     ],
     "skills": ["React", "TypeScript", "Next.js", "Supabase", "PostgreSQL", "Shopify", "Playwright"],
@@ -27,7 +28,7 @@
     "current": false,
     "description": "Built web and mobile tools for internal government workflows.",
     "bullets": [
-      "Built a Django Locator Slip system and a Flutter/Supabase fleet management application for internal operational workflows",
+      "Built a Django Locator Slip system and contributed to a Flutter/Supabase fleet management application",
       "Collaborated with stakeholders on requirements, implementation, testing, and documentation"
     ],
     "skills": ["Django", "Python", "Flutter", "Dart", "Supabase", "Requirements", "Testing", "Documentation"],

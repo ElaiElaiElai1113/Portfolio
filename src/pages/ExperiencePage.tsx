@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useQuery } from "@tanstack/react-query";
 import { getExperiences } from "@/services";
+import { formatMonth } from "@/lib/calendarMonth";
 import {
   MapPin,
   Calendar,
@@ -21,18 +22,12 @@ export default function ExperiencePage() {
     queryFn: getExperiences,
   });
 
-  const formatDate = (dateString: string | null) => {
-    if (!dateString) return "Present";
-    const date = new Date(dateString);
-    return date.toLocaleDateString("en-US", { year: "numeric", month: "long" });
-  };
-
   const calculateDuration = (startDate: string, endDate: string | null) => {
     const start = new Date(startDate);
     const end = endDate ? new Date(endDate) : new Date();
     const months =
-      (end.getFullYear() - start.getFullYear()) * 12 +
-      (end.getMonth() - start.getMonth());
+      (end.getUTCFullYear() - start.getUTCFullYear()) * 12 +
+      (end.getUTCMonth() - start.getUTCMonth());
 
     const years = Math.floor(months / 12);
     const remainingMonths = months % 12;
@@ -70,7 +65,7 @@ export default function ExperiencePage() {
             <p>Full-Stack Developer</p>
             <p>June – December 2026</p>
           </div>
-          <h2 id="setterlun" className="mt-3 font-['Playfair_Display'] text-3xl font-semibold sm:text-5xl">
+          <h2 id="setterlun" className="mt-3 font-serif text-3xl font-semibold sm:text-5xl">
             Setterlun University (Skool)
           </h2>
           <p className="mt-5 max-w-3xl text-lg leading-relaxed">
@@ -133,7 +128,7 @@ export default function ExperiencePage() {
                 </div>
                 <div>
                   <p className="text-xs uppercase tracking-[0.28em] text-muted-foreground">
-                    Team project · About six months
+                    Team project · April – September 2026
                   </p>
                   <h2 className="mt-2 text-xl font-semibold">
                     Stadiops · Software Developer
@@ -230,8 +225,8 @@ export default function ExperiencePage() {
                               <span>
                                 {experience.date_label ?? (
                                   <>
-                                    {formatDate(experience.start_date)} -{" "}
-                                    {formatDate(experience.end_date)}
+                                    {formatMonth(experience.start_date)} -{" "}
+                                    {formatMonth(experience.end_date)}
                                   </>
                                 )}
                               </span>

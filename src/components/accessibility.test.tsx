@@ -66,12 +66,21 @@ describe("public-page accessibility", () => {
     expect(menuToggle).toHaveAttribute("aria-expanded", "false");
     fireEvent.click(menuToggle);
 
-    const closeButtons = await screen.findAllByRole("button", { name: "Close menu" });
-    expect(closeButtons).toHaveLength(2);
-    expect(closeButtons[0]).toHaveAttribute("aria-expanded", "true");
-    const homeLinks = screen.getAllByRole("link", { name: "Home" });
-    expect(homeLinks).toHaveLength(2);
-    expect(homeLinks.every((link) => link.getAttribute("href") === "/")).toBe(true);
+    expect(screen.getByRole("button", { name: "Close menu" })).toBe(menuToggle);
+    expect(menuToggle).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: "Home" })).toHaveFocus();
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(menuToggle).toHaveFocus();
+    expect(menuToggle).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("leaves typing and modified browser shortcuts alone", () => {
+    renderWithProviders(<><UniqueNavigation /><input aria-label="Search" /><LocationProbe /></>);
+    expect(fireEvent.keyDown(screen.getByLabelText("Search"), { key: "p" })).toBe(true);
+    expect(fireEvent.keyDown(window, { key: "r", ctrlKey: true })).toBe(true);
+    expect(fireEvent.keyDown(window, { key: "p", metaKey: true })).toBe(true);
+    expect(screen.getByLabelText("Current route").textContent).toBe("/");
   });
 
   it("exposes Certifications in primary navigation and through its shortcut", async () => {
@@ -84,15 +93,7 @@ describe("public-page accessibility", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
 
-    const certificationLinks = await screen.findAllByRole("link", {
-      name: "Certifications",
-    });
-    expect(certificationLinks).toHaveLength(2);
-    expect(
-      certificationLinks.every(
-        (link) => link.getAttribute("href") === "/certifications",
-      ),
-    ).toBe(true);
+    expect(screen.getByRole("link", { name: "Certifications" })).toHaveAttribute("href", "/certifications");
 
     fireEvent.keyDown(window, { key: "r" });
     await waitFor(() =>
@@ -105,6 +106,7 @@ describe("public-page accessibility", () => {
   it("keeps shortcut help synchronized with implemented keys", async () => {
     renderWithProviders(<UniqueNavigation />);
 
+    fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
     fireEvent.click(screen.getByRole("button", { name: "Keyboard shortcuts" }));
     const dialog = await screen.findByRole("dialog");
 

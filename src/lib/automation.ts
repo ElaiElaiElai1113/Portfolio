@@ -28,3 +28,13 @@ export function getWorkflowConnectionPosition(index: number, nodeCount: number) 
     labelX: asPercentage((x1 + x2) / 2),
   };
 }
+
+export const checks = [
+  { label: "Still out", units: 0 },
+  { label: "Restocked", units: 8 },
+  { label: "Check failed", units: null },
+];
+
+export function isRestock(previous: number, current: number | null) {
+  return previous === 0 && current !== null && current > 0;
+}

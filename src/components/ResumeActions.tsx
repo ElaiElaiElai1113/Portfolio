@@ -1,9 +1,10 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { Download, ExternalLink, FileText } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Download, ExternalLink, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 interface ResumeActionsProps {
+  compact?: "view" | "download";
   resumeUrl?: string;
   downloadName?: string;
   size?: "default" | "sm" | "lg";
@@ -28,6 +29,7 @@ function trackResumeAction(eventName: "resume_view" | "resume_download") {
 }
 
 export function ResumeActions({
+  compact,
   resumeUrl = "/elijah-de-los-santos-resume.pdf",
   downloadName = "Elijah-De-Los-Santos-Resume.pdf",
   size = "default",
@@ -37,6 +39,23 @@ export function ResumeActions({
 }: ResumeActionsProps) {
   const reduceMotion = useReducedMotion();
   const hover = reduceMotion ? undefined : { y: -2 };
+
+  if (compact === "view") {
+    return (
+      <a className="button primary" href={resumeUrl} aria-label="View resume PDF in a new tab"
+        target="_blank" rel="noreferrer" onClick={() => trackResumeAction("resume_view")}>
+        View résumé <ArrowUpRight aria-hidden="true" />
+      </a>
+    );
+  }
+  if (compact === "download") {
+    return (
+      <a className="plain" href={resumeUrl} download={downloadName} aria-label="Download resume PDF"
+        onClick={() => trackResumeAction("resume_download")}>
+        Résumé PDF <ArrowDown aria-hidden="true" />
+      </a>
+    );
+  }
 
   return (
     <div className={cn("flex flex-wrap items-center gap-2", wrapperClassName)}>

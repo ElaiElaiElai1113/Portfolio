@@ -4,7 +4,8 @@ import { createElement } from "react";
 import { render, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
-import { UniqueHero } from "@/components/UniqueHero";
+import { UniquePublicLayout } from "@/layouts/UniquePublicLayout";
+import UniqueHomePage from "@/pages/UniqueHomePage";
 import { SEO } from "@/components/SEO";
 import {
   CONTACT_EMAIL,
@@ -23,7 +24,9 @@ describe("site identity", () => {
 
   it("links the homepage and shared contact links to Elijah’s working LinkedIn profile", () => {
     const { getByRole } = render(
-      createElement(MemoryRouter, null, createElement(UniqueHero)),
+      createElement(MemoryRouter, null,
+        createElement(UniquePublicLayout, { children: createElement(UniqueHomePage) }),
+      ),
     );
 
     expect(LINKEDIN_URL).toBe("https://www.linkedin.com/in/elijah-delos-santos-19bb9130a/");

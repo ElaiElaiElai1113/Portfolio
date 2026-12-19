@@ -37,6 +37,10 @@ function PageFallback() {
 function AnimatedOutlet() {
   const location = useLocation();
 
+  if (location.pathname === "/") {
+    return <Suspense fallback={<PageFallback />}><Outlet /></Suspense>;
+  }
+
   return (
     <PageTransition key={location.pathname}>
       <Suspense fallback={<PageFallback />}>

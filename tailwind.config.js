@@ -51,9 +51,9 @@ export default {
         forest: "hsl(var(--forest))",
       },
       fontFamily: {
-        sans: ["Space Grotesk", "system-ui", "sans-serif"],
-        serif: ["Playfair Display", "Georgia", "serif"],
-        mono: ["JetBrains Mono", "monospace"],
+        sans: ["DM", "system-ui", "sans-serif"],
+        serif: ["DM", "Arial", "sans-serif"],
+        mono: ["Consolas", "monospace"],
       },
       keyframes: {
         "accordion-down": {

@@ -5,7 +5,9 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "@/components/theme-provider";
 import App from "./App.tsx";
+import { MotionConfig } from "framer-motion";
 import "./index.css";
+import "./portfolio.css";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -19,9 +21,11 @@ const queryClient = new QueryClient({
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider defaultTheme="dark" storageKey="portfolio-theme">
+      <ThemeProvider defaultTheme="light" storageKey="portfolio-theme">
         <BrowserRouter>
-          <App />
+          <MotionConfig reducedMotion="user">
+            <App />
+          </MotionConfig>
           <Toaster />
         </BrowserRouter>
       </ThemeProvider>

@@ -40,7 +40,7 @@ export default function UniqueAboutPage() {
               <Sparkles className="h-4 w-4 text-primary" />
               <span className="text-sm font-medium">A bit about me</span>
             </div>
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-['Playfair_Display'] font-semibold">
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-serif font-semibold">
               The story so far
             </h1>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
@@ -54,7 +54,7 @@ export default function UniqueAboutPage() {
           <Card className="surface-paper p-8 lg:p-12">
             <div className="grid lg:grid-cols-5 gap-8">
               <div className="lg:col-span-3 space-y-6">
-                <h2 className="text-3xl font-['Playfair_Display'] font-semibold">
+                <h2 className="text-3xl font-serif font-semibold">
                   Hi, I'm Elijah
                 </h2>
                 <div className="space-y-4 text-lg leading-relaxed text-muted-foreground">
@@ -65,16 +65,15 @@ export default function UniqueAboutPage() {
                     de Davao University in June 2026 while working.
                   </p>
                   <p>
-                    I’ve built automotive and commerce platforms independently.
+                    At EasyDrive, I added checks for duplicate vehicle listings and wrote tests for appointment management.
                     At <Link to="/experience" className="text-primary underline underline-offset-4">Setterlun University (Skool)</Link>,
                     I built tools for publishing courses and tracking lesson progress.
                     I also helped the team release database changes and evaluate AI workflows.
                   </p>
                   <p>
-                    I care about clear requirements, dependable data, thoughtful
-                    interfaces, and maintainable delivery. Clear communication
-                    and documentation are part of the engineering work, not an
-                    afterthought.
+                    One bug I fixed at <Link to="/projects/stadiops" className="text-primary underline underline-offset-4">Stadiops</Link> involved
+                    two people with the same numeric ID. I corrected the booking
+                    logic and added a regression test to catch that case.
                   </p>
                 </div>
               </div>
@@ -86,7 +85,7 @@ export default function UniqueAboutPage() {
                   </div>
                   <div className="flex items-center gap-3 text-sm">
                     <GraduationCap className="h-5 w-5 text-primary" />
-                    <span>BS Information Systems · Graduated June 2026</span>
+                    <span>BS Information Systems · Cum Laude · June 2026</span>
                   </div>
                   <div className="flex items-center gap-3 text-sm">
                     <Award className="h-5 w-5 text-primary" />
@@ -109,7 +108,7 @@ export default function UniqueAboutPage() {
 
         {/* What I Actually Do - Authentic descriptions */}
         <section>
-          <h2 className="text-3xl font-['Playfair_Display'] font-semibold mb-8">
+          <h2 className="text-3xl font-serif font-semibold mb-8">
             What I actually do
           </h2>
           <div className="grid gap-6 md:grid-cols-2">
@@ -118,7 +117,7 @@ export default function UniqueAboutPage() {
                 icon: Code,
                 title: "Build Full-Stack Applications",
                 description:
-                  "I deliver production Next.js, React, and TypeScript products backed by Supabase/PostgreSQL, including Shopify commerce and Flutter mobile experiences. I own the path from requirements and data modeling through testing and deployment.",
+                  "At Setterlun, I connected course publishing tools to the member classroom. Learners could open published lessons and track which ones they had finished.",
                 color: "text-terracotta",
               },
               {
@@ -132,14 +131,14 @@ export default function UniqueAboutPage() {
                 icon: Users,
                 title: "Lead & Collaborate",
                 description:
-                  "I've led cross-functional teams through Agile sprints and coordinated multiple projects simultaneously. I believe good process enables good work, not the other way around.",
+                  "I set up a shared Git workflow for three developers and helped release 18 database migrations. I checked that content counts matched before and after the release.",
                 color: "text-indigo",
               },
               {
                 icon: BookOpen,
-                title: "Keep Learning",
+                title: "Evaluate AI Workflows",
                 description:
-                  "The tech landscape changes fast. I spend time exploring new frameworks, tools, and best practices. Recently, I've been diving deep into AI/ML and automation architecture.",
+                  "I helped evaluate 45 AI workflows offline. For a narration script, I counted only the words a presenter would read aloud to catch scripts that ran short.",
                 color: "text-primary",
               },
             ].map((item, index) => (
@@ -166,7 +165,7 @@ export default function UniqueAboutPage() {
         <section>
           <Card className="surface-paper p-8 lg:p-12">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-['Playfair_Display'] font-semibold mb-4">
+              <h2 className="text-3xl font-serif font-semibold mb-4">
                 Skills & Tools
               </h2>
               <p className="text-muted-foreground">
@@ -203,7 +202,7 @@ export default function UniqueAboutPage() {
               <div>
                 <h3 className="font-semibold text-lg mb-4">Backend &amp; Data</h3>
                 <div className="flex flex-wrap gap-2">
-                  {["Supabase", "PostgreSQL", "Django", "REST APIs", "Authentication", "Row-Level Security", "SQL", "API Integrations"].map(
+                  {["Python", "Supabase", "PostgreSQL", "Django", "REST APIs", "Authentication", "Row-Level Security", "SQL", "API Integrations"].map(
                     (skill) => (
                       <Badge
                         key={skill}
@@ -256,7 +255,7 @@ export default function UniqueAboutPage() {
 
         {/* Beyond Code - Personal interests */}
         <section>
-          <h2 className="text-3xl font-['Playfair_Display'] font-semibold mb-8">
+          <h2 className="text-3xl font-serif font-semibold mb-8">
             Beyond the code
           </h2>
           <Card className="surface-paper p-8 lg:p-12">
@@ -300,7 +299,7 @@ export default function UniqueAboutPage() {
         {/* Connect - Authentic invitation */}
         <section className="text-center py-12">
           <Card className="surface-paper p-12">
-            <h2 className="text-3xl font-['Playfair_Display'] font-semibold mb-4">
+            <h2 className="text-3xl font-serif font-semibold mb-4">
               Let's have a conversation
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-8">

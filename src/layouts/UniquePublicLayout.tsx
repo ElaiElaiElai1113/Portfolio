@@ -1,3 +1,4 @@
+import { useLocation } from "react-router-dom";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { UniqueNavigation } from "@/components/UniqueNavigation";
@@ -8,9 +9,10 @@ export function UniquePublicLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const home = useLocation().pathname === "/";
   return (
     <ErrorBoundary>
-      <div className="min-h-screen bg-background">
+      <div id="home" className="min-h-screen bg-background">
         <ScrollToTop />
         <a
           href="#main-content"
@@ -20,8 +22,7 @@ export function UniquePublicLayout({
         </a>
         <UniqueNavigation />
 
-        {/* Main content with top padding for fixed nav */}
-        <main id="main-content" tabIndex={-1} className="pt-20">
+        <main id="main-content" tabIndex={-1} className={home ? undefined : "pt-8 sm:pt-12"}>
           {children}
         </main>
 

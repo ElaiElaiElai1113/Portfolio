@@ -28,31 +28,38 @@ export function ThemeProvider({
   ...props
 }: ThemeProviderProps) {
   const [theme, setTheme] = React.useState<Theme>(
-    () => (localStorage.getItem(storageKey) as Theme) || defaultTheme,
+    () => {
+      try {
+        const value = localStorage.getItem(storageKey);
+        if (value === "light" || value === "dark" || value === "system") return value;
+      } catch {
+        // Private browsing may disable storage.
+      }
+      return defaultTheme;
+    },
   );
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     const root = window.document.documentElement;
 
+    const resolved = theme === "system"
+      ? window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
+      : theme;
     root.classList.remove("light", "dark");
-
-    if (theme === "system") {
-      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
-        .matches
-        ? "dark"
-        : "light";
-
-      root.classList.add(systemTheme);
-      return;
-    }
-
-    root.classList.add(theme);
+    root.classList.add(resolved);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+      "content", resolved === "dark" ? "#0e131e" : "#fdfdfc",
+    );
   }, [theme]);
 
   const value = {
     theme,
     setTheme: (theme: Theme) => {
-      localStorage.setItem(storageKey, theme);
+      try {
+        localStorage.setItem(storageKey, theme);
+      } catch {
+        // Still allow theme changes for this visit.
+      }
       setTheme(theme);
     },
   };

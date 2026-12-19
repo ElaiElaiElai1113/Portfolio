@@ -3,17 +3,12 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Bell, Clock, Database } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SEO } from "@/components/SEO";
-
-const checks = [
-  { label: "Still out", units: 0 },
-  { label: "Restocked", units: 8 },
-  { label: "Check failed", units: null },
-];
+import { checks, isRestock } from "@/lib/automation";
 
 export default function AutomationPage() {
   const [check, setCheck] = useState(checks[0]);
   const previous = 0;
-  const restocked = previous === 0 && check.units !== null && check.units > 0;
+  const restocked = isRestock(previous, check.units);
 
   return (
     <>
@@ -24,7 +19,7 @@ export default function AutomationPage() {
       <div className="max-w-5xl mx-auto px-6 py-10 space-y-12">
         <header className="space-y-5">
           <p className="text-xs uppercase tracking-[0.24em] text-primary">Automation / Inventory monitoring</p>
-          <h1 className="font-['Playfair_Display'] text-5xl sm:text-7xl font-semibold">ZazaSync</h1>
+          <h1 className="font-serif text-5xl sm:text-7xl font-semibold">ZazaSync</h1>
           <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">
             I built a TypeScript worker that checks inventory every two hours. A single
             reading tells you what’s in stock. Two readings tell you what came back.

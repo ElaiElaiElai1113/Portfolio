@@ -21,6 +21,15 @@ const states = [
 ];
 
 describe("project content", () => {
+  it("credits the thesis team and keeps the unavailable rewards site off public actions", async () => {
+    const thesis = await getProjectBySlug("godavao-rideshare");
+    expect(thesis?.delivery_label).toBe("Team thesis");
+    expect(thesis?.summary).toMatch(/team thesis/i);
+    const rewards = await getProjectBySlug("medellin-rewards");
+    expect(rewards?.project_state).toBe("client-work");
+    expect(getProjectActions(rewards!)).toEqual([]);
+  });
+
   it("contains the eighteen approved projects with unique IDs and slugs", () => {
     expect(projects).toHaveLength(18);
     expect(projects.map((project) => project.slug)).not.toContain("issuepilot");
