@@ -1,3 +1,4 @@
+import pageMeta from "@/data/pageMeta.json";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
@@ -23,10 +24,7 @@ import { GITHUB_URL, LINKEDIN_URL } from "@/lib/site";
 export default function UniqueAboutPage() {
   return (
     <>
-      <SEO
-        title="About"
-        description="Elijah N. De Los Santos — full-stack product developer building customer experiences, operational platforms, and reliable data systems."
-      />
+      <SEO {...pageMeta["/about"]} />
 
       <div className="max-w-5xl mx-auto px-6 space-y-16">
         {/* Header */}

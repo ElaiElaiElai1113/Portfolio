@@ -1,3 +1,4 @@
+import pageMeta from "@/data/pageMeta.json";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Bell, Clock, Database } from "lucide-react";
@@ -12,10 +13,7 @@ export default function AutomationPage() {
 
   return (
     <>
-      <SEO
-        title="ZazaSync inventory automation"
-        description="See how a TypeScript Cloudflare Worker checks inventory every two hours, stores snapshots in D1 and queues restock alerts."
-      />
+      <SEO {...pageMeta["/automation"]} />
       <div className="max-w-5xl mx-auto px-6 py-10 space-y-12">
         <header className="space-y-5">
           <p className="text-xs uppercase tracking-[0.24em] text-primary">Automation / Inventory monitoring</p>

@@ -22,8 +22,26 @@ const clips = [
 export function SourceLab({ jump }: { jump: (seconds: number) => void }) {
   const [approved, setApproved] = useState(false);
   const [field, setField] = useState(true);
-  const [query, setQuery] = useState("mangrove roots");
-  const terms = new Set(query.toLowerCase().match(/[a-z]{3,}/g));
+  const [query, setQuery] = useState("What do mangrove roots do?");
+  const terms = new Set(
+    query
+      .toLowerCase()
+      .match(/[a-z]{3,}/g)
+      ?.filter(
+        (term) =>
+          ![
+            "the",
+            "and",
+            "for",
+            "how",
+            "what",
+            "are",
+            "can",
+            "where",
+            "why",
+          ].includes(term),
+      ),
+  );
   const allowed = approved && field;
   const [match] = (allowed ? passages : [])
     .map((text, index) => ({
@@ -41,34 +59,20 @@ export function SourceLab({ jump }: { jump: (seconds: number) => void }) {
       aria-labelledby="source-lab"
       className="space-y-6 rounded-2xl border bg-card p-5 sm:p-8"
     >
-      <div
-        className="flex flex-wrap gap-2"
-        role="group"
-        aria-label="Watch a workflow"
-      >
-        {clips.map(([name, seconds]) => (
-          <Button key={seconds} variant="outline" onClick={() => jump(seconds)}>
-            {name}
-          </Button>
-        ))}
-      </div>
-      <div className="border-t pt-6">
-        <p className="text-sm font-medium text-muted-foreground">
-          Canopy · Interactive simulation
-        </p>
+      <div>
         <h2 className="mt-2 text-2xl font-bold" id="source-lab">
           Which sources can the advisor use?
         </h2>
         <p className="mt-2 max-w-3xl">
-          Approve the field briefing, then switch tracks. This browser example
-          uses keyword matches. The video shows the local model ranking passages
-          and writing a cited answer.
+          Approve the briefing and switch tracks. This demo matches keywords as
+          you type. The video shows how the local model uses the approved
+          passages.
         </p>
       </div>
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-2">
         <div className="space-y-4">
           <label className="block font-medium">
-            Find a passage
+            Ask a question
             <Input
               type="search"
               className="mt-2"
@@ -131,7 +135,27 @@ export function SourceLab({ jump }: { jump: (seconds: number) => void }) {
           )}
         </div>
       </div>
-      <div className="flex flex-wrap gap-x-5 gap-y-2 border-t pt-4 underline">
+      <details className="text-sm">
+        <summary className="mb-3 cursor-pointer font-semibold">
+          Watch more workflows
+        </summary>
+        <div
+          className="flex flex-wrap gap-2"
+          role="group"
+          aria-label="Watch a workflow"
+        >
+          {clips.map(([name, seconds]) => (
+            <Button
+              key={seconds}
+              variant="outline"
+              onClick={() => jump(seconds)}
+            >
+              {name}
+            </Button>
+          ))}
+        </div>
+      </details>
+      <div className="flex flex-wrap gap-x-5 gap-y-2 border-t pt-4 underline text-sm">
         <a href="https://github.com/ElaiElaiElai1113/canopy-learning-lab/blob/a8fefd27d217f48a1d83a0aa07f387474da63d9b/evidence.test.js">
           Inspect the failure cases
         </a>

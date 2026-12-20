@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createElement } from "react";
 import { render, waitFor } from "@testing-library/react";
@@ -168,7 +168,11 @@ describe("site identity", () => {
     expect(hero).toContain("<ResumeActions");
     expect(home).toContain("<ResumeActions");
     expect(existsSync(resumePath)).toBe(true);
-    expect(statSync(resumePath).size).toBeGreaterThan(50_000);
+    const pdf=readFileSync(resumePath,"latin1");
+    expect(pdf.startsWith("%PDF-")).toBe(true);
+    expect(pdf.trimEnd().endsWith("%%EOF")).toBe(true);
+    expect(pdf).toContain("canopy-learning-lab");
+    expect(pdf).toContain(CONTACT_EMAIL);
   });
 
   it("uses level-two headings for projects in the archive", () => {

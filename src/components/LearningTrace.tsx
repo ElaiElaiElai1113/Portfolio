@@ -12,6 +12,14 @@ const stages = {
 export function LearningTrace() {
   const [learner, setLearner] = useState<"Fern" | "Reed">("Reed");
   const [stage, setStage] = useState<keyof typeof stages>("ready");
+  const [attempts, setAttempts] = useState(0);
+  // Each retry batch repeats the same learner-scoped requests.
+  const saved = new Set(
+    Array.from(
+      { length: Math.min(attempts, 16) },
+      (_, i) => (i % 2 ? "Reed" : "Fern") + ":A17",
+    ),
+  );
   const field = learner === "Reed";
   const pending = stage === "lost";
   const nodes = [
@@ -103,6 +111,7 @@ export function LearningTrace() {
         <Button
           variant="outline"
           onClick={() => {
+            setAttempts(0);
             setStage("ready");
             setLearner("Reed");
           }}
@@ -116,6 +125,22 @@ export function LearningTrace() {
           I sent 16 parallel requests using one request ID across two learners.
           PostgreSQL stored two notes, one per learner. The other 14 requests
           returned the existing notes.
+        </p>
+        <div className="cs-line">
+          <Button onClick={() => setAttempts((n) => n + 16)}>
+            {attempts ? "Replay 16 requests" : "Simulate 16 saves"}
+          </Button>
+          <span aria-live="polite">
+            {attempts > 0 &&
+              saved.size +
+                " saved notes · " +
+                (attempts - saved.size) +
+                " replays"}
+          </span>
+        </div>
+        <p className="text-sm mt-2">
+          The simulation groups requests by learner and request ID. The linked
+          test runs against PostgreSQL.
         </p>
         <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 underline">
           <a href="https://github.com/ElaiElaiElai1113/canopy-learning-lab/blob/a8fefd27d217f48a1d83a0aa07f387474da63d9b/lab.test.js#L54-L64">

@@ -101,9 +101,8 @@ export function UniqueNavigation() {
         window.scrollY + innerHeight >=
         document.documentElement.scrollHeight - 2;
       const visible = [
-        "work",
-        "stories",
         "selected-work",
+        "stories",
         "experience",
         "services",
         "notes",
@@ -133,7 +132,7 @@ export function UniqueNavigation() {
       <Link
         to={work}
         aria-current={
-          active === "selected-work" || (active === "work" && work === "/#work")
+          active === "selected-work"
             ? "location"
             : undefined
         }

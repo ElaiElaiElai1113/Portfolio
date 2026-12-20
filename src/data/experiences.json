@@ -2,7 +2,7 @@
   {
     "id": "independent-full-stack-developer",
     "company": "Independent Client Work",
-    "role": "Full-Stack Developer",
+    "role": "Full-Stack Developer · Freelance",
     "location": "Davao City, Philippines · Remote",
     "start_date": "2026-03-01",
     "end_date": null,
@@ -11,7 +11,7 @@
     "bullets": [
       "Owned architecture, frontend, backend, data, integrations, deployment, and maintenance as the sole full-stack developer for the majority of engagements",
       "Added checks for duplicate and incomplete inventory records at EasyDrive and wrote Playwright tests for appointment management",
-      "Built customer and staff workflows for RewardMe, Synergize Business Group, Innerfire Co. and Loyality / Medellin Rewards",
+      "Built the Synergize Business Group marketplace as sole full-stack developer, including its retry-safe credit ledger and admin history",
       "Automated FormBay submissions for pvDOCS with Playwright, including validation and duplicate prevention"
     ],
     "skills": ["React", "TypeScript", "Next.js", "Supabase", "PostgreSQL", "Shopify", "Playwright"],

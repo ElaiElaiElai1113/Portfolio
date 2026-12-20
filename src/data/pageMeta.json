@@ -1,0 +1,29 @@
+{
+  "/": {
+    "description": "I build web apps and AI tools that catch reporting errors, prevent duplicate credits and keep work safe when connections drop."
+  },
+  "/experience": {
+    "title": "Experience",
+    "description": "Full-stack development for a learning platform, Stadiops and independent clients. Explore course publishing, AI evaluation and release work."
+  },
+  "/about": {
+    "title": "About",
+    "description": "Elijah N. De Los Santos — full-stack product developer building customer experiences, operational platforms, and reliable data systems."
+  },
+  "/automation": {
+    "title": "ZazaSync inventory automation",
+    "description": "See how a TypeScript Cloudflare Worker checks inventory every two hours, stores snapshots in D1 and queues restock alerts."
+  },
+  "/certifications": {
+    "title": "Certifications",
+    "description": "Certifications and professional learning milestones supporting my approach to quality, process improvement, and product delivery."
+  },
+  "/contact": {
+    "title": "Contact",
+    "description": "Get in touch! Have a project in mind or just want to say hello? I'd love to hear from you."
+  },
+  "/projects": {
+    "title": "Projects",
+    "description": "Explore commercial products, client platforms, and technical builds across full-stack web, mobile, AI, commerce, and automation."
+  }
+}

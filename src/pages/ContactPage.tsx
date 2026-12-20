@@ -1,3 +1,4 @@
+import pageMeta from "@/data/pageMeta.json";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -66,10 +67,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <SEO
-        title="Contact"
-        description="Get in touch! Have a project in mind or just want to say hello? I'd love to hear from you."
-      />
+      <SEO {...pageMeta["/contact"]} />
 
       <div className="max-w-6xl mx-auto px-6 space-y-16">
         {/* Header */}
@@ -80,8 +78,7 @@ export default function ContactPage() {
             </div>
             <h1 className="text-4xl md:text-5xl font-bold">Get In Touch</h1>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Have a project in mind or just want to say hello? I'd love to hear
-              from you!
+              For a new role, tell me about the team. For a fix, tell me what went wrong and what you expected. I’ll reproduce the issue and share a scope and estimate. You can try the fix before it goes live.
             </p>
           </div>
         </ScrollReveal>

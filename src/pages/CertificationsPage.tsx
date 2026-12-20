@@ -1,3 +1,4 @@
+import pageMeta from "@/data/pageMeta.json";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -18,10 +19,7 @@ export default function CertificationsPage() {
 
   return (
     <>
-      <SEO
-        title="Certifications"
-        description="Certifications and professional learning milestones supporting my approach to quality, process improvement, and product delivery."
-      />
+      <SEO {...pageMeta["/certifications"]} />
 
       <div className="max-w-6xl mx-auto px-6 space-y-12">
         {/* Header */}

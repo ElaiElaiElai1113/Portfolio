@@ -1,4 +1,4 @@
-import { motion, Transition } from 'framer-motion';
+import { motion, Transition, useReducedMotion } from 'framer-motion';
 
 interface PageTransitionProps {
   children: React.ReactNode;
@@ -18,6 +18,7 @@ const pageTransition: Transition = {
 };
 
 export function PageTransition({ children }: PageTransitionProps) {
+  if(useReducedMotion())return <>{children}</>;
   return (
     <motion.div
       initial="initial"
@@ -43,6 +44,7 @@ const staggerContainerVariants = {
 };
 
 export function StaggerContainer({ children, className = '' }: PageTransitionProps) {
+  if(useReducedMotion())return <>{children}</>;
   return (
     <motion.div
       initial="initial"

@@ -31,12 +31,18 @@ export function getProjectStateLabel(state: ProjectState) {
   return stateLabels[state];
 }
 
-export function projectCategoriesFor(project: Pick<Project, "category" | "additional_categories">) {
+export function projectCategoriesFor(
+  project: Pick<Project, "category" | "additional_categories">,
+) {
   return [project.category, ...(project.additional_categories ?? [])];
 }
 
 export function getProjectBadges(project: Project) {
-  if (project.client_work && project.project_state === "demo" && project.delivery_label) {
+  if (
+    project.client_work &&
+    project.project_state === "demo" &&
+    project.delivery_label
+  ) {
     return [project.delivery_label];
   }
   const badges = [getProjectStateLabel(project.project_state)];
@@ -51,12 +57,17 @@ export function getProjectActions(project: Project): ProjectAction[] {
   if (project.live_url && project.project_state !== "archived-build") {
     actions.push({
       kind: "live",
-      label: project.project_state === "demo" ? "View Demo" : "Visit Live Product",
+      label:
+        project.project_state === "demo" ? "View Demo" : "Visit Live Product",
       url: project.live_url,
     });
   }
   if (project.repo_url) {
-    actions.push({ kind: "source", label: project.source_label ?? "View Source", url: project.repo_url });
+    actions.push({
+      kind: "source",
+      label: project.source_label ?? "View Source",
+      url: project.repo_url,
+    });
   }
   for (const link of project.source_links ?? []) {
     actions.push({ kind: "source", ...link });
@@ -69,14 +80,34 @@ export function matchesProject(
   query: string,
   category: ProjectCategoryFilter,
 ) {
-  if (category !== "All" && !projectCategoriesFor(project).includes(category)) return false;
+  if (category !== "All" && !projectCategoriesFor(project).includes(category))
+    return false;
   const normalized = query.trim().toLowerCase();
   if (!normalized) return true;
-  return [
+  const synonyms: Record<string, string> = {
+    stadiops:
+      "booking bookings checkout participant participants dependent appointment",
+    "easydrive-ecosystem":
+      "bookings booking appointments listings duplicates inventory",
+    "synergize-business-group": "business credits retry ledger balances",
+    "leadflow-ai": "crm outages rental automation handoff",
+    "leadflow-onboardnow": "crm move-in handoff",
+    canopy:
+      "lesson search simultaneous retries permissions attendance agents ai knowledge base voice courses classroom coaching WebRTC",
+  };
+  const terms = [
     project.title,
     project.summary,
+    project.slug,
+    project.role,
     ...projectCategoriesFor(project),
     ...project.stack,
     ...project.tags,
-  ].some((value) => value.toLowerCase().includes(normalized));
+    synonyms[project.slug],
+  ]
+    .join(" ")
+    .toLowerCase();
+  return normalized
+    .split(/\s+/)
+    .every((word) => terms.includes(word === "bookings" ? "booking" : word));
 }

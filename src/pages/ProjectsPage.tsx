@@ -1,3 +1,4 @@
+import pageMeta from "@/data/pageMeta.json";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -37,10 +38,7 @@ export default function ProjectsPage() {
 
   return (
     <>
-      <SEO
-        title="Projects"
-        description="Explore commercial products, client platforms, and technical builds across full-stack web, mobile, AI, commerce, and automation."
-      />
+      <SEO {...pageMeta["/projects"]} />
 
       <div className="container mx-auto px-6 space-y-12">
         {/* Header */}

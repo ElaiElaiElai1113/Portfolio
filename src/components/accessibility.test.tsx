@@ -120,7 +120,7 @@ describe("public-page accessibility", () => {
     renderWithProviders(<ContactPage />);
 
     for (const name of [
-      "Send Me a Message",
+      "Add details to your email",
       "Contact Info",
       "Social Links",
       "Let's Create Something Amazing",

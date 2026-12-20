@@ -1,5 +1,5 @@
 import { useLocation } from 'react-router-dom';
-import { SITE_URL, buildCanonicalUrl, buildPageTitle } from '@/lib/site';
+import { SITE_URL, buildCanonicalUrl, buildPageTitle } from '../lib/site';
 
 interface SEOProps {
   title?: string;
@@ -12,17 +12,20 @@ interface SEOProps {
 const defaultSEO = {
   title: buildPageTitle(),
   description: 'Independent full-stack developer delivering production web, commerce, rewards, automotive, and business systems for clients.',
-  image: '/assets/projects/easydrive-canada-cover.jpg',
+  image: '/assets/projects/canopy.jpg',
   type: 'website' as const,
 };
 
-export function SEO({ title, description, image, type, noIndex }: SEOProps) {
-  const location = useLocation();
+export function SEO(props: SEOProps) {
+  return <PageHead {...props} pathname={useLocation().pathname}/>;
+}
+
+export function PageHead({ title, description, image, type, noIndex,pathname }: SEOProps & {pathname:string}) {
   const fullTitle = title ? buildPageTitle(title) : defaultSEO.title;
   const metaDescription = description || defaultSEO.description;
   const metaImage = image || defaultSEO.image;
   const metaType = type || defaultSEO.type;
-  const url = buildCanonicalUrl(location.pathname);
+  const url = buildCanonicalUrl(pathname);
   const imageUrl = metaImage.startsWith('http')
     ? metaImage
     : `${SITE_URL}${metaImage.startsWith('/') ? metaImage : `/${metaImage}`}`;

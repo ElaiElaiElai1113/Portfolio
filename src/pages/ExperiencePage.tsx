@@ -1,3 +1,4 @@
+import pageMeta from "@/data/pageMeta.json";
 import { useLayoutEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -53,10 +54,7 @@ export default function ExperiencePage() {
 
   return (
     <>
-      <SEO
-        title="Experience"
-        description="Full-stack development for a learning platform, Stadiops and independent clients. Explore course publishing, AI evaluation and release work."
-      />
+      <SEO {...pageMeta["/experience"]} />
 
       <div className="max-w-4xl mx-auto px-6 space-y-12">
         {/* Header */}
@@ -83,72 +81,17 @@ export default function ExperiencePage() {
             lessons. I connected the published lessons to the member classroom and
             added progress tracking so learners could see what they had completed.
           </p>
-          <dl className="mt-8 grid gap-x-10 gap-y-7 sm:grid-cols-2">
-            <div>
-              <dt className="font-semibold">Lesson search</dt>
-              <dd className="mt-2 leading-relaxed text-muted-foreground">
-                I precomputed search data whenever a lesson changed. In a hosted
-                comparison, searches returned the same results faster and kept
-                each learner’s access rules intact.
-              </dd>
-            </div>
-            <div>
-              <dt className="font-semibold">AI and automation</dt>
-              <dd className="mt-2 leading-relaxed text-muted-foreground">
-                I built an earlier retrieval workflow with reviewed sources and
-                citations. I also implemented weekly coaching schedules and
-                duplicate protection for reminders. I verified parts of the
-                coaching flow in development and testing.
-              </dd>
-            </div>
-            <div>
-              <dt className="font-semibold">Team releases</dt>
-              <dd className="mt-2 leading-relaxed text-muted-foreground">
-                I set up a shared Git workflow for the team. I helped release
-                database migrations and verified that the content counts
-                matched before and after the release.
-              </dd>
-            </div>
-            <div>
-              <dt className="font-semibold">Partner portal</dt>
-              <dd className="mt-2 leading-relaxed text-muted-foreground">
-                I reviewed the portal across phone, tablet and desktop sizes and fixed tablet
-                navigation, form validation and recovery after failed saves.
-              </dd>
-            </div>
-            <div>
-              <dt className="font-semibold">Draft recovery</dt>
-              <dd className="mt-2 leading-relaxed text-muted-foreground">
-                I helped members recover drafts after interrupted saves and account
-                switches. Six local PostgreSQL checks covered cases including
-                simultaneous writes and lost confirmations.
-              </dd>
-            </div>
-            <div>
-              <dt className="font-semibold">AI onboarding and evaluation</dt>
-              <dd className="mt-2 leading-relaxed text-muted-foreground">
-                I helped build an onboarding interview where members could edit AI
-                suggestions. I also helped evaluate 45 workflows offline and refine
-                seven prompts.
-              </dd>
-            </div>
-            <div>
-              <dt className="font-semibold">AI reporting and recovery</dt>
-              <dd className="mt-2 leading-relaxed text-muted-foreground">
-                I tied reports to saved counts and added recovery for interrupted agent runs.
-                I tested a real model with synthetic worksheets, including missing records
-                and a target that disagreed with measured results.
-              </dd>
-            </div>
-            <div>
-              <dt className="font-semibold">Voice and media</dt>
-              <dd className="mt-2 leading-relaxed text-muted-foreground">
-                I implemented usage holds and settlement for voice sessions and tested
-                competing requests in PostgreSQL locally. Separately, I fixed audio
-                recovery in shared rooms and tested playback after a browser refusal.
-              </dd>
-            </div>
+          <dl className="mt-8 grid gap-7">
+            {[
+              ["Move work out of lesson searches","I precomputed PostgreSQL search vectors when lessons changed. This costs storage and makes edits more expensive. In eight hosted administrator timings per version, the mean fell and sampled results matched. Learner access checks passed, but the timings only describe those admin samples.","faster-search-with-the-same-access-rules"],
+              ["Keep interrupted saves recoverable","I helped members recover drafts after a lost reply or an account switch. Six local PostgreSQL checks covered cases including concurrent writes and missing confirmations. I rebuilt the retry scenario separately in Canopy.","the-ambiguous-save"],
+              ["Check reports against saved counts","I tied reports to recorded counts and added recovery for interrupted runs. I tested a real model with synthetic worksheets, including missing records and a target that disagreed with the result.","testing-a-model-against-evidence"],
+            ].map(([title,copy,section])=><div key={section}>
+              <dt className="font-semibold">{title}</dt>
+              <dd className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">{copy} <Link className="text-primary underline underline-offset-4" to={"/projects/canopy#"+section}>Read the details</Link></dd>
+            </div>)}
           </dl>
+          <p className="mt-6 max-w-3xl">I also set up a shared Git workflow, helped ship migrations and compared content counts before and after release.</p>
           <nav aria-label="Learning platform case studies" className="mt-8 flex flex-wrap gap-x-6 gap-y-4">
             {[
               ["canopy", "Canopy · Independent demo"],
@@ -171,7 +114,7 @@ export default function ExperiencePage() {
                 </div>
                 <div>
                   <p className="text-xs uppercase tracking-[0.28em] text-muted-foreground">
-                    Team project · April – September 2026
+                    Team contract · April – September 2026
                   </p>
                   <h2 className="mt-2 text-xl font-semibold">
                     Stadiops · Software Developer

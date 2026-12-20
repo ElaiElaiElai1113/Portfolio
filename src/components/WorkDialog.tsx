@@ -1,3 +1,5 @@
+import { matchesProject } from "@/lib/projectPresentation";
+import type { Project } from "@/types/portfolio";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Fragment, useState, type ReactElement } from "react";
 import { Link } from "react-router-dom";
@@ -134,13 +136,7 @@ export function WorkDialog({
 
 function ProjectSearch() {
   const [query, setQuery] = useState("");
-  const term = query.trim().toLowerCase();
-  const matches = published.filter((p) =>
-    [p.title, p.slug, p.role, p.category, ...(p.additional_categories ?? []), ...p.stack, ...p.tags]
-      .join(" ")
-      .toLowerCase()
-      .includes(term),
-  );
+  const matches = published.filter(p => matchesProject(p as Project, query, "All"));
   return (
     <>
       <div className="label">Portfolio · {published.length} projects</div>

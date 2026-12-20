@@ -1,6 +1,11 @@
 import { createContext, type Dispatch, type SetStateAction } from "react";
 
 export const messages = {
+  "Stadiops · Booking issue": ["Which step fails for your customers?", "I saw your Stadiops booking fix. Our checkout issue is "],
+  "LeadFlow · Failed handoff": ["Which tools should share the record?", "I saw your LeadFlow demo. Our handoff breaks when "],
+  "Synergize · Credit ledger": ["When does the balance become incorrect?", "I saw the Synergize credit example. Our team needs help with "],
+  "Canopy · AI project": ["What task should the AI handle and how will you check the result?", "I saw your Canopy demo. We want to build "],
+  "EasyDrive · Inventory sync": ["What should happen when a listing changes?", "I saw your EasyDrive example. Our inventory sync issue is "],
   "General inquiry": [
     "Tell me a little about the role or project and what you’d like to accomplish.",
     "I’d like to talk about ",

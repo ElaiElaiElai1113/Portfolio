@@ -376,7 +376,7 @@
     "category": "SaaS",
     "additional_categories": ["AI"],
     "source_label": "View demo code",
-    "summary": "I built search and coaching tools on a learning platform team. In Canopy, I use fictional data to show how I check AI reports and recover lost saves.",
+    "summary": "I built course publishing, lesson search and progress tracking on a team. I created Canopy independently to demonstrate AI retrieval, permissions and recovery with fictional learners.",
     "role": "Full-stack developer",
     "problem": "What happens when an AI advisor invents a number, a learner lacks access to a source or a save succeeds without a reply?",
     "solution": "I tested model output against recorded facts, filtered sources before ranking and checked receipts before repeating work. Explore those decisions in the independent lab.",

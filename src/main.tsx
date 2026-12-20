@@ -8,6 +8,8 @@ import App from "./App.tsx";
 import { MotionConfig } from "framer-motion";
 import "./index.css";
 import "./portfolio.css";
+import "./v9.css";
+document.querySelectorAll("[data-route-meta]").forEach(node => node.remove());
 
 const queryClient = new QueryClient({
   defaultOptions: {

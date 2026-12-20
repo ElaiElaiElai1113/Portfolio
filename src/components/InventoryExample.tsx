@@ -135,7 +135,7 @@ function Vehicle({ model }: { model: string }) {
   );
 }
 
-export function InventoryExample({ children }: { children: ReactNode }) {
+export function InventoryExample({ children, inline }: { children: ReactNode; inline?: boolean }) {
   const [incoming, setIncoming] = useState(scenarios.collision);
   const [outcome, setOutcome] = useState<ReturnType<typeof compare>>();
   const result = useRef<HTMLDivElement>(null);
@@ -164,7 +164,7 @@ export function InventoryExample({ children }: { children: ReactNode }) {
   return (
     <>
       <div className="label">EasyDrive · Sample data</div>
-      <Dialog.Title>Should these listings merge?</Dialog.Title>
+      {inline ? <h2>Should these listings merge?</h2> : <Dialog.Title>Should these listings merge?</Dialog.Title>}
       <p>
         Edit the incoming listing or try a scenario. This simplified example
         runs in your browser.

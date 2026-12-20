@@ -25,7 +25,7 @@ function renderWithProviders(ui: React.ReactNode) {
 }
 
 describe("hiring-focused portfolio content", () => {
-  it("links V8.1 to the archive, featured studies and both résumé actions", () => {
+  it("links V9 to the archive, featured studies and both résumé actions", () => {
     const { container } = renderWithProviders(<UniqueHomePage />);
     const hrefs = Array.from(container.querySelectorAll("a"), (a) =>
       a.getAttribute("href"),
@@ -55,6 +55,7 @@ describe("hiring-focused portfolio content", () => {
 
   it("compares the sample listings, resets after dismissal and opens the full project", async () => {
     renderWithProviders(<UniqueHomePage />);
+    fireEvent.click(screen.getByRole("button",{name:"Next story"}));
     const trigger = screen.getByRole("button", {
       name: "Compare two listings",
     });
@@ -69,7 +70,7 @@ describe("hiring-focused portfolio content", () => {
     expect(modal.getByRole("status")).toHaveTextContent("Keep both listings");
     fireEvent.click(modal.getByRole("button", { name: "Close" }));
     fireEvent.click(trigger);
-    expect(screen.getByRole("status")).toHaveTextContent("Ready to compare");
+    expect(within(screen.getByRole("dialog")).getByRole("status")).toHaveTextContent("Ready to compare");
     fireEvent.click(
       within(screen.getByRole("dialog")).getByRole("button", {
         name: "Case study",
@@ -83,6 +84,7 @@ describe("hiring-focused portfolio content", () => {
 
   it("validates edits, flags duplicates and clears stale inventory results", () => {
     renderWithProviders(<UniqueHomePage />);
+    fireEvent.click(screen.getByRole("button",{name:"Next story"}));
     fireEvent.click(
       screen.getByRole("button", { name: "Compare two listings" }),
     );
@@ -110,10 +112,12 @@ describe("hiring-focused portfolio content", () => {
 
   it("makes platform engineering and the separate reconstruction visible from home", () => {
     renderWithProviders(<UniqueHomePage />);
-    expect(screen.getByRole("link", { name: /Explore the learning platform/i })).toHaveAttribute("href", "/projects/canopy");
+    expect(screen.getByRole("link", { name: /Explore the learning platform/i })).toHaveAttribute("href", "/projects/canopy#knowledge");
+    expect(screen.getByRole("link",{name:"Compare two listings"})).toHaveAttribute("href","/projects/easydrive-ecosystem#compare");
+    expect(screen.getByRole("link",{name:"Explore work"})).toHaveAttribute("href","/#selected-work");
     const featured = within(screen.getByRole("region", { name: /Selected work/i }));
     expect(featured.getAllByRole("heading", { level: 3 }).map(el => el.textContent))
-      .toEqual(["Canopy", "Synergize Business Group", "LeadFlow / RentalOps"]);
+      .toEqual(["Canopy", "Synergize Business Group", "LeadFlow / RentalOps","EasyDrive Canada"]);
     expect(featured.getByText(/team contribution · independent demo/i)).toBeVisible();
   });
 
@@ -169,7 +173,7 @@ describe("hiring-focused portfolio content", () => {
       </MemoryRouter>,
     );
     fireEvent.click(screen.getByText("Let’s talk"));
-    expect(screen.queryByText("Use the contact form")).toBeNull();
+    expect(screen.queryByText("Add details to email")).toBeNull();
     expect(screen.getByText("Open email draft")).toBeVisible();
   });
 
@@ -188,7 +192,7 @@ describe("hiring-focused portfolio content", () => {
     const text = "Can we discuss bookings & fees? #team";
     fireEvent.change(input, { target: { value: text } });
     fireEvent.click(screen.getByText("Preview message"));
-    expect(screen.getByRole("status")).toHaveTextContent(
+    expect(within(screen.getByRole("dialog")).getByRole("status")).toHaveTextContent(
       "Nothing has been sent",
     );
     const url = new URL(
@@ -210,13 +214,13 @@ describe("hiring-focused portfolio content", () => {
     fireEvent.change(filter, { target: { value: "unmatched-query-xyz" } });
     expect(screen.getByText(/No matching projects/)).toBeVisible();
     fireEvent.click(screen.getByText("Clear search"));
-    expect(screen.getByRole("status")).toHaveTextContent("21 of 21");
+    expect(within(screen.getByRole("dialog")).getByRole("status")).toHaveTextContent("21 of 21");
     fireEvent.change(filter, { target: { value: "Synergize" } });
     fireEvent.click(
       screen.getByRole("button", { name: /Synergize Business Group/ }),
     );
     fireEvent.click(screen.getByRole("button", { name: "Ledger" }));
-    expect(screen.getByRole("status")).toHaveTextContent(/first success/);
+    expect(within(screen.getByRole("dialog")).getByRole("status")).toHaveTextContent(/first success/);
     expect(screen.getByText("Full project")).toHaveAttribute(
       "href",
       "/projects/synergize-business-group",
@@ -243,7 +247,7 @@ describe("hiring-focused portfolio content", () => {
   it("dismisses the persistent footer dialog when navigating to the contact form", async () => {
     renderWithProviders(<UniqueFooter />);
     fireEvent.click(screen.getByRole("button", { name: "Let’s talk" }));
-    fireEvent.click(screen.getByRole("link", { name: "Use the contact form" }));
+    fireEvent.click(screen.getByRole("link", { name: "Add details to email" }));
     expect(
       await screen.findByRole("button", { name: "Let’s talk" }),
     ).toHaveAttribute("aria-expanded", "false");

@@ -1,4 +1,9 @@
-import { useParams, Link } from "react-router-dom";
+import { createPortal } from "react-dom";
+import { Lab, Proof } from "@/components/Lab";
+import { ContactDialog } from "@/components/ContactDialog";
+import { InventoryExample } from "@/components/InventoryExample";
+import { buildCanonicalUrl } from "@/lib/site";
+import { useLocation, useNavigate, useParams, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -11,10 +16,11 @@ import ReactMarkdown from "react-markdown";
 import { motion } from "framer-motion";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { SourceLab } from "@/components/SourceLab";
+import { CanopyStudio } from "@/components/CanopyStudio";
+import { demoFor } from "@/lib/canopy";
 import { ModelCheck } from "@/components/ModelCheck";
 import { Walkthrough, type WalkthroughHandle } from "@/components/Walkthrough";
-import { LearningTrace } from "@/components/LearningTrace";
+
 import { ProjectVisual } from "@/components/ProjectVisual";
 import {
   getProjectActions,
@@ -25,10 +31,33 @@ import {
 import { SEO } from "@/components/SEO";
 import { parseCaseStudy } from "@/lib/caseStudy";
 
+const topics = {
+  "leadflow-ai": ["LeadFlow · Failed handoff","Discuss a failed handoff"],
+  "leadflow-onboardnow": ["LeadFlow · Failed handoff","Discuss a failed handoff"],
+  canopy: ["Canopy · AI project","Discuss an AI project"],
+  stadiops: ["Stadiops · Booking issue","Discuss a booking issue"],
+  "easydrive-ecosystem": ["EasyDrive · Inventory sync","Discuss inventory sync"],
+  "synergize-business-group": ["Synergize · Credit ledger","Discuss a credit system"]
+} as const;
+
+function SectionLink({id}:{id:string}){
+  const [status,change]=useState("");
+  return <div className="mt-1 text-sm text-primary">
+    <button type="button" className="min-h-9 hover:underline" onClick={async()=>{
+      const url = new URL("#"+id,window.location.href).href;
+      try{await navigator.clipboard.writeText(url);change("Link copied")}catch{change(url)}
+    }}>Copy section link</button>
+    <span role="status" className="ml-2 text-muted-foreground break-all">{status}</span>
+  </div>
+}
 export default function ProjectDetailPage() {
   const walkthrough = useRef<WalkthroughHandle>(null);
   const { slug } = useParams<{ slug: string }>();
-  const [caseStudyExpanded, setCaseStudyExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const {hash,key} = useLocation();
+  const navigate = useNavigate();
+  const anchor = hash.slice(1);
+  const topic = topics[slug as keyof typeof topics];
   const h3IndexRef = useRef(0);
   const caseStudyCardRef = useRef<HTMLDivElement | null>(null);
   const [readingProgress, setReadingProgress] = useState(0);
@@ -59,6 +88,21 @@ export default function ProjectDetailPage() {
   );
   const h3Items = caseStudyToc.filter((item) => item.level === 3);
 
+  const atSection = caseStudyToc.some(item=>item.id===anchor);
+  const caseStudyExpanded = expanded || atSection;
+  const active = atSection || anchor === "case-study" ? "case-study" : anchor==="tab-gallery" ? "gallery":"overview";
+  useEffect(()=>{
+    if(!anchor || !project) return;
+    const id = project.slug==="canopy" && demoFor(anchor) ? "canopy-studio" : ["tab-overview","case-study","tab-gallery"].includes(anchor) ? "reader9" : anchor;
+    const handle = requestAnimationFrame(()=>{
+      const target=document.getElementById(id);
+      if(!target)return;
+      target.tabIndex=-1;
+      if(!target.contains(document.activeElement))target.focus({preventScroll:true});
+      target.scrollIntoView({block:"start",behavior:"instant"});
+    });
+    return ()=>cancelAnimationFrame(handle);
+  },[anchor,project,key]);
   const navLinks = useMemo(() => {
     if (!allProjects || !project) return { prev: null, next: null };
     const currentIndex = allProjects.findIndex((p) => p.slug === project.slug);
@@ -146,6 +190,14 @@ export default function ProjectDetailPage() {
         type="article"
       />
       <div className="max-w-5xl mx-auto px-6 space-y-8 pb-16">
+      {caseStudyBody && createPortal(<article className="print9">
+        <header>Elijah De Los Santos &nbsp; / &nbsp; Full-stack development</header>
+        <h1>{project.title}</h1>
+        <p><strong>{project.role} · {delivery}</strong></p><p>{project.summary}</p>
+        <p>{buildCanonicalUrl("/projects/"+project.slug)}</p>
+        {projectActions.map(a=><p key={a.url}>{a.label} · <a href={a.url}>{a.url}</a></p>)}
+        {caseStudySections.map(s=><section key={s.id}><h2>{s.title}</h2><ReactMarkdown>{s.content}</ReactMarkdown></section>)}
+      </article>,document.body)}
       {/* Back button */}
       <ScrollReveal>
         <Button variant="ghost" className="group" asChild>
@@ -157,7 +209,8 @@ export default function ProjectDetailPage() {
 
       {/* Hero */}
       {isCanopy ? (
-        <div className="grid items-center gap-7 lg:grid-cols-[0.85fr_1.15fr] lg:gap-10">
+        <>
+        <div className="grid items-center gap-3 lg:grid-cols-[1.3fr_1fr] lg:gap-10">
           <div>
             <p className="text-sm font-semibold text-primary">{delivery}</p>
             <h1 className="mb-4 mt-2 text-5xl tracking-tight sm:text-7xl">{project.title}</h1>
@@ -165,8 +218,10 @@ export default function ProjectDetailPage() {
             <p className="text-sm text-muted-foreground">
               {project.role} · {projectCategoriesFor(project).join(" · ")} · {project.year}
             </p>
+
             <div className="mt-6 flex flex-wrap gap-2 sm:gap-3">
-              <Button onClick={() => playDemo()} className="h-11 px-3 sm:px-4">
+              <Button asChild className="h-11 px-3 sm:px-4"><Link to="#knowledge">Try 5 demos <ArrowRight/></Link></Button>
+              <Button variant="outline" onClick={() => playDemo()} className="h-11 px-3 sm:px-4">
                 <Play aria-hidden /> Watch walkthrough
               </Button>
               {projectActions.map(action => (
@@ -178,8 +233,11 @@ export default function ProjectDetailPage() {
               ))}
             </div>
           </div>
-          <ModelCheck jump={playDemo} />
+          <div><Proof/>{topic&&<ContactDialog topic={topic[0]}><Button className="mt-3" variant="outline">{topic[1]} <ArrowRight/></Button></ContactDialog>}</div>
         </div>
+        <CanopyStudio jump={playDemo} anchor={anchor}/>
+        <ModelCheck jump={playDemo} />
+        </>
       ) : (
       <ScrollReveal delay={0.1}>
         <div className="space-y-6">
@@ -227,6 +285,10 @@ export default function ProjectDetailPage() {
 
           {/* Action Buttons */}
           <div className="flex flex-wrap gap-3">
+            {topic&&<ContactDialog topic={topic[0]}><Button>{topic[1]} <ArrowRight/></Button></ContactDialog>}
+            {slug==="easydrive-ecosystem"&&<Button asChild variant="outline"><Link to="#compare">Compare two listings</Link></Button>}
+            {slug==="synergize-business-group"&&<Button asChild variant="outline"><Link to="#ledger">Try a credit adjustment</Link></Button>}
+            {caseStudyBody&&<Button asChild variant="outline"><Link to="#case-study">Read case study</Link></Button>}
             {project.slug === "zazasync" && (
               <Button asChild><Link to="/automation">Try the inventory walkthrough <ArrowRight /></Link></Button>
             )}
@@ -255,7 +317,7 @@ export default function ProjectDetailPage() {
             )}
             {["leadflow-ai", "onboardnow"].includes(project.slug) && (
               <Button size="lg" variant="outline" asChild>
-                <Link to="/projects/leadflow-onboardnow">See the integration <ArrowRight /></Link>
+                <Link to="/projects/leadflow-onboardnow">See the move-in handoff <ArrowRight /></Link>
               </Button>
             )}
             {project.demo_video_url && !inlineDemo && (
@@ -275,6 +337,8 @@ export default function ProjectDetailPage() {
 
       )}
 
+      {slug==="easydrive-ecosystem"&&<div className="portfolio" id="compare"><div className="study inline9" data-panel="demo"><InventoryExample inline><Link className="text" to="#inventory-matching">Read about inventory matching <ArrowRight/></Link></InventoryExample></div></div>}
+      {slug==="synergize-business-group"&&<div id="ledger" className="grid lg:grid-cols-2 gap-6 items-center"><div><h2 className="text-3xl font-bold mb-3">One adjustment, even after a retry</h2><p>I built the member marketplace and its private credit ledger. If a response goes missing, repeating the same adjustment must leave one traceable entry. Try it with an illustrative account.</p></div><Lab ledger/></div>}
       {inlineDemo ? (
         <Walkthrough
           key={inlineDemo}
@@ -304,13 +368,6 @@ export default function ProjectDetailPage() {
         </ScrollReveal>
       )}
 
-      {isCanopy && (
-        <>
-          <SourceLab jump={playDemo} />
-          <LearningTrace />
-        </>
-      )}
-
       {/* Tech Stack */}
       <ScrollReveal delay={0.3}>
         <div className="glass rounded-xl p-6">
@@ -336,8 +393,11 @@ export default function ProjectDetailPage() {
       </ScrollReveal>
 
       {/* Tabs */}
-      <ScrollReveal delay={0.4}>
-        <Tabs defaultValue="overview" className="w-full">
+      <div>
+        <Tabs id="reader9" value={active} onValueChange={v=>{
+          const next=v==="case-study"?"#case-study":"#tab-"+v;
+          if(window.location.hash!==next)navigate(next);
+        }} className="w-full">
           <div className="w-full overflow-x-auto pb-1">
           <TabsList className="min-w-max justify-start glass p-1">
             <TabsTrigger value="overview" className="data-[state=active]:bg-background/50">Overview</TabsTrigger>
@@ -533,26 +593,24 @@ export default function ProjectDetailPage() {
                           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
                             {caseStudyToc.map((item) => (
                               <li key={item.id} className={item.level === 3 ? "pl-4" : ""}>
-                                <a className="hover:text-primary transition-colors" href={`#${item.id}`}>
+                                <Link className="hover:text-primary transition-colors" to={"#"+item.id}>
                                   {item.text}
-                                </a>
+                                </Link>
                               </li>
                             ))}
                           </ul>
                         </details>
                       )}
 
-                      <div className={`relative ${caseStudyExpanded ? "" : "max-h-[560px] overflow-hidden"}`}>
-                        {!caseStudyExpanded && (
-                          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-background via-background/90 to-transparent" />
-                        )}
+                      <div>
                         <div className="space-y-6 max-w-3xl mx-auto">
-                          {caseStudySections.map((section) => {
+                          {(caseStudyExpanded ? caseStudySections : caseStudySections.slice(0, 1)).map((section) => {
                             return (
-                              <section id={section.id} key={section.id} className="scroll-mt-24 rounded-xl border border-border/60 bg-background/40 p-5">
+                              <section id={section.id} key={section.id} className="rounded-xl border border-border/60 bg-background/40 p-5">
                                 <h2 className="text-lg font-semibold text-foreground">
                                   {section.title}
                                 </h2>
+                                <SectionLink id={section.id}/>
                                 <div className="mt-4 prose prose-slate dark:prose-invert md:prose-lg max-w-none
                                   prose-h3:text-lg prose-h3:mb-3 prose-h3:mt-6 prose-h3:font-medium
                                   prose-p:leading-7 prose-p:text-muted-foreground prose-p:text-base prose-p:mb-5
@@ -584,13 +642,13 @@ export default function ProjectDetailPage() {
 
                       <div className="mt-6 flex flex-wrap gap-3 justify-center">
                         <Button
-                          variant={caseStudyExpanded ? "outline" : "default"}
-                          onClick={() => setCaseStudyExpanded((prev) => !prev)}
+                          aria-expanded={caseStudyExpanded} variant={caseStudyExpanded ? "outline" : "default"}
+                          onClick={() => {setExpanded(!caseStudyExpanded);if(caseStudyExpanded)navigate("#case-study")}}
                         >
                           {caseStudyExpanded ? "Collapse document" : "View full document"}
                         </Button>
                         <Button variant="ghost" asChild>
-                          <a href="#top">Back to top</a>
+                          <Link to={"/projects/"+project.slug}>Back to top</Link>
                         </Button>
                       </div>
                     </CardContent>
@@ -605,9 +663,9 @@ export default function ProjectDetailPage() {
                         <ul className="space-y-2 text-sm text-muted-foreground">
                           {caseStudyToc.map((item) => (
                             <li key={item.id} className={item.level === 3 ? "pl-4" : ""}>
-                              <a className="hover:text-primary transition-colors" href={`#${item.id}`}>
+                              <Link className="hover:text-primary transition-colors" to={"#"+item.id}>
                                 {item.text}
-                              </a>
+                              </Link>
                             </li>
                           ))}
                         </ul>
@@ -672,7 +730,7 @@ export default function ProjectDetailPage() {
             </TabsContent>
           )}
         </Tabs>
-      </ScrollReveal>
+      </div>
 
       {(navLinks.prev || navLinks.next) && (
         <ScrollReveal delay={0.2}>

@@ -29,7 +29,7 @@ export function InquiryProvider({ children }: { children: ReactNode }) {
 function ContactOptions({ initial }: { initial: Topic }) {
   const { pathname } = useLocation();
   const context = useContext(InquiryContext);
-  const [selected, setSelected] = useState(initial);
+  const [selected, setSelected] = useState(context?.[0]?.topic ?? initial);
   const [preview, setPreview] = useState(false);
   const [feedback, setFeedback] = useState("");
   const address = useRef<HTMLSpanElement>(null);
@@ -46,7 +46,11 @@ function ContactOptions({ initial }: { initial: Topic }) {
 
   if (!context) throw new Error("ContactOptions requires InquiryProvider");
   const [draft, setDraft] = context;
-  const { topic, message } = draft ?? { topic: selected, message: "" };
+  const starter = (key: Topic) => (key.includes(" · ") ? messages[key][1] : "");
+  const { topic, message } = draft ?? {
+    topic: selected,
+    message: starter(selected),
+  };
   const [prompt, template] = messages[topic];
   const body = "Hi Elijah,\n\n" + (message.trim() || template);
   const href =
@@ -82,9 +86,23 @@ function ContactOptions({ initial }: { initial: Topic }) {
       <div className="label">Remote roles &amp; freelance work</div>
       <Dialog.Title>Let’s talk</Dialog.Title>
       <p className="contact-tip">
-        Write here, then open your email app or copy the message. Only you can
-        send it.
+        {starter(topic)
+          ? "For fixes, I’ll reproduce the issue, share an estimate and give you a preview before release. "
+          : ""}
+        Send from your email app or copy the draft.
       </p>
+      {topic !== initial && starter(initial) && (
+        <button
+          className="text"
+          onClick={() => {
+            setSelected(initial);
+            setDraft({ topic: initial, message: starter(initial) });
+            changeView(false);
+          }}
+        >
+          Replace draft with {initial}
+        </button>
+      )}
       {preview ? (
         <div className="message-preview">
           <div className="row">
@@ -127,7 +145,13 @@ function ContactOptions({ initial }: { initial: Topic }) {
               onChange={(event) => {
                 const topic = event.target.value as Topic;
                 setSelected(topic);
-                if (message) setDraft({ topic, message });
+                setDraft({
+                  topic,
+                  message:
+                    message === starter(selected) || !message
+                      ? starter(topic)
+                      : message,
+                });
                 setFeedback("");
               }}
             >
@@ -151,11 +175,7 @@ function ContactOptions({ initial }: { initial: Topic }) {
             onChange={(event) => {
               event.target.setCustomValidity("");
               setSelected(topic);
-              setDraft(
-                event.target.value
-                  ? { topic, message: event.target.value }
-                  : null,
-              );
+              setDraft({ topic, message: event.target.value });
               setFeedback("");
             }}
           />
@@ -182,8 +202,12 @@ function ContactOptions({ initial }: { initial: Topic }) {
         {feedback || (preview && "Draft ready. Nothing has been sent.")}
       </div>
       {pathname !== "/contact" && (
-        <Link to="/contact" className="text">
-          Use the contact form <ArrowRight aria-hidden="true" />
+        <Link
+          to="/contact"
+          className="text"
+          onClick={() => setDraft({ topic, message })}
+        >
+          Add details to email <ArrowRight aria-hidden="true" />
         </Link>
       )}
     </>

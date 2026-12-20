@@ -80,6 +80,13 @@ describe("project presentation", () => {
     });
   });
 
+  it("matches the booking workflow and typed plural across both search surfaces",()=>{
+    const booking={...baseProject,slug:"stadiops"};
+    for(const term of ["booking", "bookings", "checkout", "participant", "Booking checkout"]) {
+      expect(matchesProject(booking,term,"All")).toBe(true);
+    }
+    expect(matchesProject(booking,"booking unrelated","All")).toBe(false);
+  });
   it("matches category and free-text evidence", () => {
     expect(matchesProject(baseProject, "supabase", "Business Systems")).toBe(true);
     expect(matchesProject(baseProject, "dealer", "All")).toBe(true);

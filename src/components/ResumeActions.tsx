@@ -42,7 +42,7 @@ export function ResumeActions({
 
   if (compact === "view") {
     return (
-      <a className="btn blue" href={resumeUrl} aria-label="View resume PDF in a new tab"
+      <a className={viewClassName || "btn blue"} href={resumeUrl} aria-label="View resume PDF in a new tab"
         target="_blank" rel="noreferrer" onClick={() => trackResumeAction("resume_view")}>
         View résumé <ArrowUpRight aria-hidden="true" />
       </a>

@@ -1,34 +1,31 @@
+import pageMeta from "@/data/pageMeta.json";
 import { useLayoutEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Code,
-  Workflow,
-  Layers,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, Code, Workflow, Layers } from "lucide-react";
+import { testURL } from "@/lib/canopy";
 import { ProjectStories } from "@/components/ProjectStories";
 import { UniqueHero } from "@/components/UniqueHero";
 import { ArchiveDialog, WorkDialog } from "@/components/WorkDialog";
 import { ContactDialog } from "@/components/ContactDialog";
 import { ResumeActions } from "@/components/ResumeActions";
 import { SEO } from "@/components/SEO";
-import { canopy, synergy, studies, leadFlow } from "@/lib/featuredWork";
+import { canopy, synergy, studies, leadFlow, easy } from "@/lib/featuredWork";
 
 export default function UniqueHomePage() {
   const { hash, key } = useLocation();
   useLayoutEffect(() => {
     if (!hash) return;
-    const target = document.getElementById(hash.slice(1));
+    const target = document.getElementById(
+      hash === "#work" ? "selected-work" : hash.slice(1),
+    );
     target?.focus({ preventScroll: true });
     target?.scrollIntoView?.();
   }, [hash, key]);
   return (
     <div className="portfolio">
-      <SEO description="Full-stack developer building learning platforms, AI tools and reliable booking workflows with React, TypeScript, Next.js and PostgreSQL." />
+      <SEO {...pageMeta["/"]} />
       <div className="wrap">
         <UniqueHero />
-        <ProjectStories />
         <section
           id="selected-work"
           tabIndex={-1}
@@ -46,21 +43,49 @@ export default function UniqueHomePage() {
             </h2>
             <ArchiveDialog />
           </div>
-          <div className="cards">
-            <article>
-              <Link className="visual mint" to="/projects/canopy" aria-label="Open the Canopy AI demo">
-                <img src={canopy.cover_image_url} alt={canopy.cover_alt} width="1280" height="720" />
-              </Link>
+          <article className="flagship">
+            <div className="flag-main">
               <div className="label">{canopy.delivery_label}</div>
-              <h3><Link to="/projects/canopy">Canopy</Link></h3>
+              <h3>
+                <Link to="/projects/canopy">
+                  Canopy
+                  <ArrowUpRight aria-hidden />
+                </Link>
+              </h3>
               <p>
-                An AI report said 60% attended. The worksheet showed four out of
-                ten. Try the check I built to catch the error before anyone acts on it.
+                I built course publishing and progress tracking on a learning
+                platform team. I created Canopy independently to show how I
+                protect learner data and recover interrupted work.
               </p>
-              <Link className="text" to="/projects/canopy">
-                Explore the learning platform <ArrowRight aria-hidden="true" />
+              <Link className="flag-tech" to="/projects/canopy#architecture">
+                React · Node.js · PostgreSQL · WebRTC{" "}
+                <ArrowUpRight aria-hidden />
               </Link>
-            </article>
+              <div className="flag-links">
+                <Link to="/projects/canopy#knowledge">
+                  Explore the learning platform <ArrowRight aria-hidden />
+                </Link>
+                <a href={testURL} target="_blank" rel="noreferrer">
+                  Read the retry test <ArrowUpRight aria-hidden />
+                </a>
+              </div>
+            </div>
+            <div className="flag-menu">
+              <Link
+                className="flag-art"
+                to="/projects/canopy"
+                aria-label="Open the Canopy case study"
+              >
+                <img
+                  src={canopy.cover_image_url}
+                  alt={canopy.cover_alt}
+                  width="1280"
+                  height="720"
+                />
+              </Link>
+            </div>
+          </article>
+          <div className="cards">
             <article>
               <WorkDialog study="synergy">
                 <button
@@ -86,33 +111,92 @@ export default function UniqueHomePage() {
                 built. Retrying the same adjustment leaves the balance
                 unchanged.
               </p>
-              <WorkDialog study="synergy">
-                <button className="text">
-                  Explore the ledger <ArrowRight aria-hidden="true" />
-                </button>
-              </WorkDialog>
+              <Link
+                className="text"
+                to="/projects/synergize-business-group#ledger"
+              >
+                Try a credit adjustment <ArrowRight aria-hidden />
+              </Link>
+              <Link
+                className="text"
+                to="/projects/synergize-business-group#reliability-and-security"
+              >
+                Read the case study <ArrowRight aria-hidden />
+              </Link>
             </article>
             <article>
-              <Link className="visual violet" to="/projects/leadflow-ai" aria-label="Open the LeadFlow walkthrough">
-                <img src={leadFlow.cover_image_url} alt={leadFlow.cover_alt} width="1280" height="720" />
+              <Link
+                className="visual violet"
+                to="/projects/leadflow-ai"
+                aria-label="Open the LeadFlow walkthrough"
+              >
+                <img
+                  src={leadFlow.cover_image_url}
+                  alt={leadFlow.cover_alt}
+                  width="1280"
+                  height="720"
+                />
               </Link>
               <div className="label">Independent demo · AI automation</div>
-              <h3><Link to="/projects/leadflow-ai">LeadFlow / RentalOps</Link></h3>
+              <h3>
+                <Link to="/projects/leadflow-ai">LeadFlow / RentalOps</Link>
+              </h3>
               <p>
                 If the CRM goes offline, the dashboard saves each rental inquiry
-                for retry. I built nine n8n workflows, from lead intake to tenant onboarding.
+                for retry. I built nine n8n workflows, from lead intake to
+                tenant onboarding.
               </p>
+              <Link className="text" to="/projects/leadflow-onboardnow">
+                See the move-in handoff <ArrowRight aria-hidden />
+              </Link>
               <div className="linkrow">
                 <Link className="text" to="/projects/leadflow-ai">
                   See the workflow <ArrowRight aria-hidden="true" />
                 </Link>
-                <a href={leadFlow.repo_url} target="_blank" rel="noopener noreferrer">
+                <a
+                  href={leadFlow.repo_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   GitHub <ArrowUpRight aria-hidden="true" />
                 </a>
               </div>
             </article>
+            <article>
+              <Link
+                className="visual mint"
+                to="/projects/easydrive-ecosystem"
+                aria-label="Open EasyDrive Canada"
+              >
+                <img
+                  src={easy.cover_image_url}
+                  alt="EasyDrive Canada marketplace"
+                  width="1274"
+                  height="717"
+                />
+              </Link>
+              <div className="label">Client work · Inventory sync</div>
+              <h3>
+                <Link to="/projects/easydrive-ecosystem">EasyDrive Canada</Link>
+              </h3>
+              <p>
+                Two cars can share a stock number. I added checks to keep one
+                listing from overwriting another and wrote browser tests for
+                dealer bookings.
+              </p>
+              <Link className="text" to="/projects/easydrive-ecosystem#compare">
+                Compare two listings <ArrowRight aria-hidden />
+              </Link>
+              <Link
+                className="text"
+                to="/projects/easydrive-ecosystem#inventory-matching"
+              >
+                Inventory matching <ArrowRight aria-hidden />
+              </Link>
+            </article>
           </div>
         </section>
+        <ProjectStories />
         <section className="section career" id="experience" tabIndex={-1}>
           <div className="row">
             <h2>
@@ -150,7 +234,11 @@ export default function UniqueHomePage() {
           <div className="job">
             <div>Apr – Sep 2026</div>
             <div>
-              <h3>Stadiops</h3>
+              <h3>
+                <Link to="/projects/stadiops">
+                  Stadiops <ArrowUpRight aria-hidden />
+                </Link>
+              </h3>
               <small>Software developer · Contract</small>
             </div>
             <p>
@@ -222,6 +310,32 @@ export default function UniqueHomePage() {
                 </button>
               </ContactDialog>
             </article>
+          </div>
+          <div className="process9">
+            <h3>What happens after you reach out?</h3>
+            <ol>
+              {[
+                [
+                  "Reproduce the issue",
+                  "Tell me what went wrong and what you expected. I’ll trace where the workflow breaks.",
+                ],
+                [
+                  "Agree on the scope",
+                  "I’ll share a proposed fix and an estimate so you can decide what to approve.",
+                ],
+                [
+                  "Try it before release",
+                  "You’ll get a preview, the test steps and a chance to approve the fix before it goes live.",
+                ],
+              ].map(([title, copy], i) => (
+                <li key={title}>
+                  <strong>
+                    0{i + 1} &nbsp; {title}
+                  </strong>
+                  <p>{copy}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
         {hash === "#notes" && (

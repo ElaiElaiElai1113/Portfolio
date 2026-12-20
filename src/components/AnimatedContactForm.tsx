@@ -49,7 +49,7 @@ export function AnimatedContactForm() {
       <CardHeader>
         <h2 className="flex items-center gap-2 text-2xl font-semibold leading-none tracking-tight">
           <Mail className="h-5 w-5" />
-          Send Me a Message
+          Add details to your email
         </h2>
         <CardDescription>
           Complete the details and I’ll open a ready-to-send email in your mail app.
