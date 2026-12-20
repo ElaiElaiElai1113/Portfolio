@@ -1,10 +1,13 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Mail, ChevronDown, Sun, Moon } from "lucide-react";
+import { ArrowUpRight, Menu, X, Sun, Moon } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";
 import { KeyboardShortcutsModal } from "@/components/KeyboardShortcutsModal";
-import { CONTACT_EMAIL, GITHUB_URL } from "@/lib/site";
+import { GITHUB_URL } from "@/lib/site";
+
+import { ContactDialog } from "./ContactDialog";
+import { useWorkAnchor } from "@/hooks/useWorkAnchor";
 
 interface NavItem {
   name: string;
@@ -23,6 +26,7 @@ const navigation: NavItem[] = [
 ];
 
 export function UniqueNavigation() {
+  const work = useWorkAnchor();
   const { theme, setTheme } = useTheme();
   const location = useLocation();
   const navigate = useNavigate();
@@ -96,12 +100,14 @@ export function UniqueNavigation() {
       const bottom =
         window.scrollY + innerHeight >=
         document.documentElement.scrollHeight - 2;
-      const visible = ["work", "experience", "notes"].filter((id) => {
-        const el = document.getElementById(id);
-        return (
-          el && (el.getBoundingClientRect().top <= innerHeight / 3 || bottom)
-        );
-      });
+      const visible = [work.slice(2), "experience", "services", "notes"].filter(
+        (id) => {
+          const el = document.getElementById(id);
+          return (
+            el && (el.getBoundingClientRect().top <= innerHeight / 3 || bottom)
+          );
+        },
+      );
       setActive(visible[visible.length - 1] ?? "");
     };
     const observer =
@@ -115,13 +121,13 @@ export function UniqueNavigation() {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
-  }, [location.pathname, location.hash]);
+  }, [location.pathname, location.hash, work]);
 
   const sections = (
     <>
       <Link
-        to="/#work"
-        aria-current={active === "work" ? "location" : undefined}
+        to={work}
+        aria-current={active === work.slice(2) ? "location" : undefined}
       >
         Work
       </Link>
@@ -131,7 +137,13 @@ export function UniqueNavigation() {
       >
         Experience
       </Link>
-      <a href={GITHUB_URL}>
+      <Link
+        to="/#services"
+        aria-current={active === "services" ? "location" : undefined}
+      >
+        Services
+      </Link>
+      <a href={GITHUB_URL} target="_blank" rel="noopener">
         GitHub <ArrowUpRight aria-hidden="true" />
       </a>
     </>
@@ -140,14 +152,13 @@ export function UniqueNavigation() {
   return (
     <>
       <div className="portfolio mast">
-        <header className="wrap">
+        <header className="wrap bar">
           <Link
             to="/"
-            className="person"
+            className="brand"
             aria-label="Elijah De Los Santos, home"
           >
-            <img src="/assets/v3/elijah.webp" width="49" height="49" alt="" />
-            Elijah De Los Santos
+            eds<span>.</span>
           </Link>
           <nav aria-label="Main" className="navlinks">
             {sections}
@@ -162,14 +173,11 @@ export function UniqueNavigation() {
             >
               {dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
             </button>
-            <a
-              className="button contact"
-              aria-label="Email me"
-              href={"mailto:" + CONTACT_EMAIL}
-            >
-              <Mail aria-hidden="true" />
-              <span>Email me</span>
-            </a>
+            <ContactDialog>
+              <button className="btn contrast">
+                Let’s talk <ArrowUpRight aria-hidden="true" />
+              </button>
+            </ContactDialog>
             <div className="directory" ref={directory}>
               <button
                 ref={trigger}
@@ -179,11 +187,7 @@ export function UniqueNavigation() {
                 aria-expanded={open}
                 onClick={() => setOpen(!open)}
               >
-                <i />
-                <i />
-                <span>
-                  More <ChevronDown aria-hidden="true" />
-                </span>
+                {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
               </button>
               <nav
                 aria-label="More pages"

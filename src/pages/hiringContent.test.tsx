@@ -2,6 +2,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
+import { UniqueFooter } from "@/components/UniqueFooter";
 import ExperiencePage from "@/pages/ExperiencePage";
 import AutomationPage from "@/pages/AutomationPage";
 import CertificationsPage from "@/pages/CertificationsPage";
@@ -21,22 +22,22 @@ function renderWithProviders(ui: React.ReactNode) {
 }
 
 describe("hiring-focused portfolio content", () => {
-  it("links V5 to the archive, featured studies and both résumé actions", () => {
+  it("links V6 to the archive, featured studies and both résumé actions", () => {
     const { container } = renderWithProviders(<UniqueHomePage />);
     const hrefs = Array.from(container.querySelectorAll("a"), (a) =>
       a.getAttribute("href"),
     );
     for (const slug of [
+      "synergize-business-group",
       "draft-recovery",
       "easydrive-ecosystem",
       "company-watch",
     ]) {
       expect(hrefs).toContain("/projects/" + slug);
     }
-    expect(screen.getByText("Project archive")).toHaveAttribute(
-      "href",
-      "/projects",
-    );
+    expect(
+      screen.getByRole("link", { name: /open project archive/ }),
+    ).toHaveAttribute("href", "/projects");
     expect(
       screen.getByLabelText("View resume PDF in a new tab"),
     ).toHaveAttribute("target", "_blank");
@@ -52,16 +53,15 @@ describe("hiring-focused portfolio content", () => {
     fireEvent.click(trigger);
     const modal = within(await screen.findByRole("dialog"));
     expect(modal.getByText(/Sample data/)).toBeVisible();
-    expect(modal.getAllByText("A-1042")).toHaveLength(2);
+    expect(modal.getByText("A-1042")).toBeVisible();
+    expect(modal.getByLabelText("Stock number")).toHaveValue("A-1042");
     expect(modal.getByText("/cars/248")).toBeVisible();
-    expect(modal.getByText("/cars/591")).toBeVisible();
+    expect(modal.getByDisplayValue("/cars/591")).toBeVisible();
     fireEvent.click(modal.getByRole("button", { name: "Check listings" }));
-    expect(modal.getByRole("status")).toHaveTextContent("Stock numbers match");
+    expect(modal.getByRole("status")).toHaveTextContent("Keep both listings");
     fireEvent.click(modal.getByRole("button", { name: "Close" }));
     fireEvent.click(trigger);
-    expect(screen.getByRole("status")).toHaveTextContent(
-      "Two listings to compare",
-    );
+    expect(screen.getByRole("status")).toHaveTextContent("Ready to compare");
     fireEvent.click(
       within(screen.getByRole("dialog")).getByRole("button", {
         name: "Case study",
@@ -71,6 +71,78 @@ describe("hiring-focused portfolio content", () => {
       "href",
       "/projects/easydrive-ecosystem",
     );
+  });
+
+  it("validates edits, flags duplicates and clears stale inventory results", () => {
+    renderWithProviders(<UniqueHomePage />);
+    fireEvent.click(screen.getByText("Try inventory check"));
+    const modal = within(screen.getByRole("dialog"));
+    const check = (expected: string) => {
+      fireEvent.click(modal.getByText("Check listings"));
+      expect(modal.getByRole("status")).toHaveTextContent(expected);
+    };
+    fireEvent.click(modal.getByText("Same listing"));
+    check("Possible duplicate");
+    fireEvent.change(modal.getByLabelText("Stock number"), {
+      target: { value: "A-1043" },
+    });
+    expect(modal.getByRole("status")).toHaveTextContent("Ready to compare");
+    check("Hold for review");
+    fireEvent.change(modal.getByLabelText("Source path"), {
+      target: { value: "bad" },
+    });
+    check("Check the format");
+    fireEvent.click(modal.getByText("Missing path"));
+    check("required");
+    fireEvent.click(modal.getByText("Reset"));
+    check("Keep both listings");
+  });
+
+  it("filters the project picker and opens an interactive ledger", () => {
+    renderWithProviders(<UniqueHomePage />);
+    fireEvent.click(screen.getByText("All 18 projects"));
+    const filter = screen.getByRole("searchbox");
+    fireEvent.change(filter, { target: { value: "unmatched-query-xyz" } });
+    expect(screen.getByText(/No matching projects/)).toBeVisible();
+    fireEvent.click(screen.getByText("Clear search"));
+    expect(screen.getByRole("status")).toHaveTextContent("18 of 18");
+    fireEvent.change(filter, { target: { value: "Synergize" } });
+    fireEvent.click(
+      screen.getByRole("button", { name: /Synergize Business Group/ }),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Ledger" }));
+    expect(screen.getByRole("status")).toHaveTextContent(/first success/);
+    expect(screen.getByText("Full project")).toHaveAttribute(
+      "href",
+      "/projects/synergize-business-group",
+    );
+  });
+
+  it("builds an editable email draft for the selected service", () => {
+    renderWithProviders(<UniqueHomePage />);
+    fireEvent.click(screen.getByText("Discuss a workflow"));
+    const draft = screen.getByText("Open email draft");
+    expect(draft).toHaveAttribute(
+      "href",
+      expect.stringMatching(/^mailto:.*Automation/),
+    );
+    fireEvent.change(screen.getByRole("combobox"), {
+      target: { value: "Hiring" },
+    });
+    expect(draft).toHaveAttribute(
+      "href",
+      expect.stringMatching(/^mailto:.*Hiring/),
+    );
+  });
+
+  it("dismisses the persistent footer dialog when navigating to the contact form", async () => {
+    renderWithProviders(<UniqueFooter />);
+    fireEvent.click(screen.getByRole("button", { name: "Let’s talk" }));
+    fireEvent.click(screen.getByRole("link", { name: "Use the contact form" }));
+    expect(
+      await screen.findByRole("button", { name: "Let’s talk" }),
+    ).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 
   it("keeps the legacy engineering notes link and both studies", () => {

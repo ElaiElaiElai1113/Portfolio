@@ -1,27 +1,23 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowUpRight, ArrowRight, Check } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Code,
+  Workflow,
+  Layers,
+} from "lucide-react";
 import { UniqueHero } from "@/components/UniqueHero";
-import { WorkDialog, type Study } from "@/components/WorkDialog";
+import { ArchiveDialog, WorkDialog } from "@/components/WorkDialog";
+import { ContactDialog } from "@/components/ContactDialog";
 import { ResumeActions } from "@/components/ResumeActions";
 import { SEO } from "@/components/SEO";
-import projects from "@/data/projects.json";
-
-const company = projects.find(
-  (project) =>
-    project.status === "published" && project.slug === "company-watch",
-)!;
+import { synergy, watch, studies } from "@/lib/featuredWork";
 
 export default function UniqueHomePage() {
   const { hash, key } = useLocation();
-  const opener = useRef<HTMLElement | null>(null);
-  const [study, setStudy] = useState<Study | null>(null);
-  function openStudy(study: Study, button: HTMLButtonElement) {
-    opener.current = button;
-    setStudy(study);
-  }
   useLayoutEffect(() => {
-    setStudy(null);
     if (!hash) return;
     const target = document.getElementById(hash.slice(1));
     target?.focus({ preventScroll: true });
@@ -31,89 +27,133 @@ export default function UniqueHomePage() {
     <div className="portfolio">
       <SEO description="Full-stack developer building web apps and automating inventory, booking and form workflows with React, TypeScript, Next.js and PostgreSQL." />
       <div className="wrap">
-        <UniqueHero onOpen={openStudy} />
+        <UniqueHero />
         <section
-          className="lower"
+          id="selected-work"
           tabIndex={-1}
-          id="work"
+          className="section projects"
           aria-labelledby="selected"
         >
           <div className="row">
-            <h2 id="selected">Selected work</h2>
-            <Link className="plain" to="/projects">
-              Project archive <ArrowUpRight aria-hidden="true" />
-            </Link>
-          </div>
-          <div className="work-grid">
-            <article>
-              <div
-                className="art draft"
-                aria-label="Illustration of the draft recovery checks"
+            <h2 id="selected">
+              <Link
+                to="/projects"
+                aria-label="Selected work, open project archive"
               >
-                <div className="sheet">
-                  <div className="test-title">
-                    <strong>Draft recovery</strong>
-                    <small>6 checks passed</small>
-                  </div>
-                  <div>
-                    <Check aria-hidden="true" />
-                    Overlapping saves
-                  </div>
-                  <div>
-                    <Check aria-hidden="true" />
-                    Interrupted confirmation
-                  </div>
-                  <div>
-                    <Check aria-hidden="true" />
-                    Account switch during save
-                  </div>
-                </div>
-              </div>
-              <div className="tag">Team project &nbsp; / &nbsp; PostgreSQL</div>
+                Selected work
+              </Link>
+            </h2>
+            <ArchiveDialog />
+          </div>
+          <div className="cards">
+            <article>
+              <WorkDialog study="synergy">
+                <button
+                  className="visual gold"
+                  aria-label="Open the Synergize Business Group case study"
+                >
+                  <img
+                    src={synergy.cover_image_url}
+                    width="1265"
+                    height="712"
+                    alt="Synergize business credit marketplace"
+                  />
+                </button>
+              </WorkDialog>
+              <div className="label">Sole full-stack developer</div>
               <h3>
-                <Link to="/projects/draft-recovery">Setterlun University</Link>
+                <Link to={"/projects/" + studies.synergy.slug}>
+                  Synergize Business Group
+                </Link>
               </h3>
               <p>
-                I helped build draft recovery for interrupted saves and tested
-                what happens when a member switches accounts.
+                I built a private marketplace where businesses trade services
+                for credit. Retrying a request can’t charge a member twice.
               </p>
-              <button
-                className="text-action"
-                onClick={(e) => openStudy("drafts", e.currentTarget)}
-              >
-                Read case study <ArrowRight aria-hidden="true" />
-              </button>
+              <WorkDialog study="synergy">
+                <button className="text">
+                  Explore the ledger <ArrowRight aria-hidden="true" />
+                </button>
+              </WorkDialog>
             </article>
             <article>
-              <div className="art watch">
-                <img
-                  src={company.cover_image_url}
-                  loading="lazy"
-                  width="1180"
-                  height="648"
-                  alt="Comparing two versions of a company announcement in Company Watch"
-                />
-              </div>
-              <div className="tag">
-                Open source &nbsp; / &nbsp; React, TypeScript
-              </div>
+              <WorkDialog study="draft">
+                <button
+                  className="visual violet"
+                  aria-label="Explore the Setterlun University case study"
+                >
+                  <span className="sheet">
+                    <span className="testhead">
+                      Draft recovery <small>6 passed</small>
+                    </span>
+                    <span>
+                      <Check aria-hidden="true" /> Overlapping saves
+                    </span>
+                    <span>
+                      <Check aria-hidden="true" /> Interrupted confirmation
+                    </span>
+                    <span>
+                      <Check aria-hidden="true" /> Account switch during save
+                    </span>
+                  </span>
+                </button>
+              </WorkDialog>
+              <div className="label">Team project · Contract</div>
               <h3>
-                <Link to="/projects/company-watch">Company Watch</Link>
+                <Link to={"/projects/" + studies.draft.slug}>
+                  Setterlun University
+                </Link>
               </h3>
               <p>
-                I built a research inbox that keeps previous announcements so
-                you can compare what changed between revisions.
+                I helped recover unsaved edits after a lost connection. Six
+                local database checks passed, including a switch between
+                accounts.
               </p>
-              <a className="text-action" href={company.live_url}>
-                Try the demo <ArrowUpRight aria-hidden="true" />
-              </a>
-              <a className="plain repo" href={company.repo_url}>
-                View source <ArrowUpRight aria-hidden="true" />
-              </a>
+              <WorkDialog study="draft">
+                <button className="text">
+                  See the recovery flow <ArrowRight aria-hidden="true" />
+                </button>
+              </WorkDialog>
+            </article>
+            <article>
+              <WorkDialog study="watch">
+                <button
+                  className="visual mint"
+                  aria-label="Open Company Watch engineering notes"
+                >
+                  <img
+                    src={watch.cover_image_url}
+                    width="1180"
+                    height="648"
+                    alt="Comparing two versions of an announcement"
+                  />
+                </button>
+              </WorkDialog>
+              <div className="label">Open source · Independent</div>
+              <h3>
+                <Link to={"/projects/" + studies.watch.slug}>
+                  Company Watch
+                </Link>
+              </h3>
+              <p>
+                I built a feed reader that tracks revisions. If a publisher
+                restores an earlier version, the change still appears in the
+                history.
+              </p>
+              <div className="linkrow">
+                <WorkDialog study="watch">
+                  <button className="text">
+                    How it works <ArrowRight aria-hidden="true" />
+                  </button>
+                </WorkDialog>
+                <a href={watch.repo_url} target="_blank" rel="noopener">
+                  Source <ArrowUpRight aria-hidden="true" />
+                </a>
+              </div>
             </article>
           </div>
         </section>
-        <section className="lower" tabIndex={-1} id="experience">
+        <section className="section career" id="experience" tabIndex={-1}>
           <div className="row">
             <h2>
               <Link to="/experience">Experience</Link>
@@ -121,41 +161,103 @@ export default function UniqueHomePage() {
             <ResumeActions compact="download" />
           </div>
           <div className="job">
-            <span>Mar 2026 – Present</span>
+            <div>Mar 2026 – Present</div>
             <div>
-              <h3>Independent client work</h3>Full-stack developer
+              <h3>Independent client work</h3>
+              <small>Full-stack developer · Freelance</small>
             </div>
             <p>
-              Built inventory checks for EasyDrive and automated form
-              submissions with session recovery for pvDOCS.
+              I’ve been the sole full-stack developer on most of my client
+              projects, from designing the database to deploying and maintaining
+              the app.
             </p>
           </div>
           <div className="job">
-            <span>Jun – Dec 2026</span>
+            <div>Jun – Dec 2026</div>
             <div>
-              <h3>Setterlun University</h3>Full-stack developer
+              <h3>
+                <Link to={"/projects/" + studies.draft.slug}>
+                  Setterlun University
+                </Link>
+              </h3>
+              <small>Full-stack developer · Contract</small>
             </div>
             <p>
-              Built course publishing and lesson progress tools. Helped release
-              18 database migrations and checked content counts.
+              I built course publishing and lesson progress tools, helped ship
+              18 database migrations and checked that content counts stayed
+              intact.
             </p>
           </div>
           <div className="job">
-            <span>Apr – Sep 2026</span>
+            <div>Apr – Sep 2026</div>
             <div>
-              <h3>Stadiops</h3>Software developer
+              <h3>Stadiops</h3>
+              <small>Software developer · Contract</small>
             </div>
             <p>
-              Built participant selection and checkout features. Added a
-              regression test for people with matching numeric IDs.
+              On a three-developer team, I built booking and checkout features
+              and fixed a bug that selected the wrong participant when two IDs
+              matched.
             </p>
+          </div>
+          <div className="endrow">
+            <span>BS Information Systems · Cum Laude · 2026</span>
+            <Link className="plain" to="/experience">
+              Full experience <ArrowRight aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+        <section className="section" id="services" tabIndex={-1}>
+          <div className="row">
+            <h2>How I can help</h2>
+          </div>
+          <div className="cards">
+            <article>
+              <Layers aria-hidden="true" />
+              <h3>Full-stack applications</h3>
+              <p>
+                Give customers a portal to manage bookings, or build a private
+                workspace for your operations team.
+              </p>
+              <ContactDialog topic="Web application">
+                <button className="text">
+                  Discuss an app <ArrowRight aria-hidden="true" />
+                </button>
+              </ContactDialog>
+            </article>
+            <article>
+              <Workflow aria-hidden="true" />
+              <h3>Workflow automation</h3>
+              <p>
+                Connect business tools, validate form submissions and resume
+                interrupted work without submitting it twice.
+              </p>
+              <ContactDialog topic="Automation">
+                <button className="text">
+                  Discuss a workflow <ArrowRight aria-hidden="true" />
+                </button>
+              </ContactDialog>
+            </article>
+            <article>
+              <Code aria-hidden="true" />
+              <h3>Existing systems</h3>
+              <p>
+                Trace a recurring bug, repair a data issue and add regression
+                tests so the next release is easier to trust.
+              </p>
+              <ContactDialog topic="Existing system">
+                <button className="text">
+                  Discuss a fix <ArrowRight aria-hidden="true" />
+                </button>
+              </ContactDialog>
+            </article>
           </div>
         </section>
         {hash === "#notes" && (
           <section
             id="notes"
             tabIndex={-1}
-            className="lower"
+            className="section"
             aria-labelledby="writing"
           >
             <div className="row">
@@ -163,7 +265,7 @@ export default function UniqueHomePage() {
             </div>
             <details>
               <summary>
-                <span className="tag">Stadiops</span>
+                <span className="label">Stadiops</span>
                 <span>When two people have the same ID</span>
               </summary>
               <div className="story">
@@ -182,14 +284,14 @@ export default function UniqueHomePage() {
                   regression test. The key to reproducing the bug was giving
                   both participants the same number in the test data.
                 </p>
-                <Link className="text-action" to="/projects/stadiops">
+                <Link className="text" to="/projects/stadiops">
                   Stadiops case study ↗
                 </Link>
               </div>
             </details>
             <details>
               <summary>
-                <span className="tag">AI evaluation</span>
+                <span className="label">AI evaluation</span>
                 <span>Does the script actually fill the time?</span>
               </summary>
               <div className="story">
@@ -208,7 +310,7 @@ export default function UniqueHomePage() {
                   This gave us a quick way to flag short drafts. We still needed
                   a human review for accuracy, tone and pacing.
                 </p>
-                <Link className="text-action" to="/projects/ai-evaluation">
+                <Link className="text" to="/projects/ai-evaluation">
                   AI evaluation case study ↗
                 </Link>
               </div>
@@ -216,11 +318,6 @@ export default function UniqueHomePage() {
           </section>
         )}
       </div>
-      <WorkDialog
-        study={study}
-        onChange={setStudy}
-        restoreFocus={() => opener.current?.focus({ preventScroll: true })}
-      />
     </div>
   );
 }

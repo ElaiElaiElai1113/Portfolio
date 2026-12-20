@@ -1,84 +1,109 @@
 import { Link } from "react-router-dom";
-import { ArrowDown, ArrowRight, CirclePlay } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Play } from "lucide-react";
 import { ResumeActions } from "./ResumeActions";
-import type { Study } from "./WorkDialog";
-import projects from "@/data/projects.json";
-const easyDrive = projects.find(
-  (project) =>
-    project.slug === "easydrive-ecosystem" && project.status === "published",
-)!;
+import { WorkDialog } from "./WorkDialog";
+import { easy } from "@/lib/featuredWork";
+import { useWorkAnchor } from "@/hooks/useWorkAnchor";
 
-export function UniqueHero({
-  onOpen,
-}: {
-  onOpen: (study: Study, button: HTMLButtonElement) => void;
-}) {
+export function UniqueHero() {
+  const work = useWorkAnchor();
   return (
-    <section className="intro">
+    <section className="hero" aria-label="Introduction and featured project">
       <div className="bio">
-        <div className="open">Open to remote roles and freelance work</div>
+        <div className="profile">
+          <img src="/assets/v3/elijah.webp" width="65" height="65" alt="" />
+          <div>
+            <div className="name">Elijah De Los Santos</div>
+            <div className="availability">
+              <i />
+              Open to remote roles &amp; freelance work
+            </div>
+          </div>
+        </div>
         <h1>
-          Full-stack{" "}
-          <br />
+          Full-stack <br />
           developer<span>.</span>
         </h1>
         <p>
-          I build web apps and automate workflows for inventory, bookings and
-          forms.
+          I build web apps and automate business workflows. For most clients, I
+          handle everything from database design to deployment.
         </p>
         <div className="actions">
           <ResumeActions compact="view" />
-          <Link className="plain" to="/#work">
+          <Link id="explore" className="plain" to={work}>
             Explore work <ArrowDown aria-hidden="true" />
           </Link>
         </div>
         <div className="stack" aria-label="Core technologies">
-          React <i></i> TypeScript <i></i> Next.js <i></i> PostgreSQL
+          React <i /> TypeScript <i /> Next.js <i /> PostgreSQL
         </div>
       </div>
-      <article className="featured" aria-labelledby="edc">
-        <div className="screen">
-          <div className="browser">
-            <div className="bar">
-              <b></b>
-              <b></b>
-              <b></b>
+      <article id="work" tabIndex={-1} aria-labelledby="edc">
+        <div className="stage">
+          <svg
+            className="ripple"
+            viewBox="0 0 650 390"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <path
+                id="wave"
+                d="M-90 210C50 -90 210 410 410 140S705 -175 815 80"
+              />
+            </defs>
+            {Array.from({ length: 34 }, (_, i) => (
+              <use key={i} href="#wave" y={i * 9 - 46} />
+            ))}
+          </svg>
+          <a
+            className="browser"
+            href={easy.live_url}
+            target="_blank"
+            rel="noopener"
+            aria-label="Visit EasyDrive Canada in a new tab"
+          >
+            <div className="chrome">
+              <i />
+              <i />
+              <i />
               <span>easydrivecanada.com</span>
+              <ArrowUpRight aria-hidden="true" />
             </div>
             <img
-              src={easyDrive.cover_image_url}
-              fetchPriority="high"
+              src={easy.cover_image_url}
+              alt="EasyDrive Canada marketplace"
               width="1274"
               height="717"
-              alt="EasyDrive Canada's public car marketplace"
+              fetchPriority="high"
             />
-          </div>
-        </div>
-        <div className="feature-info">
-          <div className="tag">Featured client work</div>
-          <h2 id="edc">
-            <Link to="/projects/easydrive-ecosystem">EasyDrive Canada</Link>
-          </h2>
-          <p>
-            I added checks for duplicate vehicle listings and wrote automated
-            tests for dealer appointments.
-          </p>
-          <div className="feature-links">
-            <button
-              className="try"
-              onClick={(e) => onOpen("demo", e.currentTarget)}
-            >
-              <CirclePlay aria-hidden="true" />
+          </a>
+          <WorkDialog study="demo">
+            <button className="launch">
+              <span>
+                <Play fill="currentColor" aria-hidden="true" />
+              </span>
               Try inventory check
             </button>
-            <button
-              className="plain"
-              onClick={(e) => onOpen("inventory", e.currentTarget)}
-            >
+          </WorkDialog>
+        </div>
+        <div className="case-title">
+          <div>
+            <div className="label">Featured client work</div>
+            <h2 id="edc">
+              <Link to={"/projects/" + easy.slug}>EasyDrive Canada</Link>
+            </h2>
+          </div>
+          <WorkDialog study="easy">
+            <button className="plain">
               Case study <ArrowRight aria-hidden="true" />
             </button>
-          </div>
+          </WorkDialog>
         </div>
+        <p>
+          I added checks to keep vehicle listings separate when stock numbers
+          overlap. I also wrote browser tests for dealer appointments.
+        </p>
       </article>
     </section>
   );

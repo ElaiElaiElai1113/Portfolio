@@ -1,294 +1,224 @@
 import * as Dialog from "@radix-ui/react-dialog";
+import { Fragment, useState, type ReactElement } from "react";
 import { Link } from "react-router-dom";
-import { useEffect, useRef, useLayoutEffect, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
-  ArrowLeftRight,
-  RotateCcw,
-  ShieldCheck,
-  Mail,
-  X,
+  Play,
+  Search,
+  LayoutGrid,
 } from "lucide-react";
-import { CONTACT_EMAIL } from "@/lib/site";
-import projects from "@/data/projects.json";
+import { published, studies, type Study } from "@/lib/featuredWork";
+import { PortfolioDialog } from "./PortfolioDialog";
+import { InventoryExample } from "./InventoryExample";
 
-export type Study = "demo" | "inventory" | "drafts";
-const easyDrive = projects.find(
-  (project) =>
-    project.slug === "easydrive-ecosystem" && project.status === "published",
-)!;
+type View = Study | "demo";
 
-const steps = {
-  ready: [
-    "Two listings to compare",
-    "Check the stock numbers and source paths.",
-  ],
-  stock: ["Stock numbers match", "Both vehicles have stock number A-1042."],
-  path: ["Source paths differ", "Each vehicle has its own listing URL."],
-  done: ["Keep both listings", "Same stock number, different source paths."],
-};
-
-// An illustrative walkthrough of one fixed regression case. No dealer data is used.
-function InventoryExample({ onRead }: { onRead: () => void }) {
-  const [step, setStep] = useState<keyof typeof steps>("ready");
-  const busy = step === "stock" || step === "path";
-  const done = step === "done";
-  useEffect(() => {
-    if (!busy) return;
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (media.matches) {
-      setStep("done");
-      return;
-    }
-    const finish = () => setStep("done");
-    const timer = window.setTimeout(
-      () => setStep(step === "stock" ? "path" : "done"),
-      step === "stock" ? 750 : 850,
-    );
-    media.addEventListener("change", finish);
-    return () => {
-      window.clearTimeout(timer);
-      media.removeEventListener("change", finish);
-    };
-  }, [busy, step]);
-  const StatusIcon = done ? ShieldCheck : ArrowLeftRight;
-  const RunIcon = done ? RotateCcw : ArrowRight;
+function CaseStudy({ study, back }: { study: Study; back: boolean }) {
+  const [step, setStep] = useState(0);
+  const data = studies[study];
+  const demo = (
+    <button className="text">
+      <Play aria-hidden="true" />
+      Try inventory check
+    </button>
+  );
   return (
-    <div id="demo" data-step={step}>
-      <div className="tag">EasyDrive Canada &nbsp; / &nbsp; Sample data</div>
-      <Dialog.Title>Should these listings merge?</Dialog.Title>
-      <p>
-        Matching on stock number alone could overwrite the wrong vehicle. Try
-        the check below.
-      </p>
-      <div className="vehicles">
-        <div className="vehicle">
-          <svg className="car" aria-hidden="true" viewBox="0 0 168 58">
-            <ellipse
-              cx="84"
-              cy="51"
-              rx="77"
-              ry="3"
-              fill="currentColor"
-              opacity=".12"
-              stroke="none"
-            />
-            <path
-              fill="currentColor"
-              fillOpacity=".09"
-              d="M6 42 8 22l18-2Q53 5 75 6h14q14 1 35 15l25 4q13 3 13 15l-3 4H7Z"
-            />
-            <path d="M40 21Q58 9 76 10h12q12 0 29 11ZM81 11v10M48 22l-2 9" />
-            <path d="M57 39h56M91 23v16m6-11h7m-34 0h6M8 28l9 2 3 4H9m149-6-13 3-4 4h20" />
-            <g fill="var(--panel)" strokeWidth="3.5">
-              <circle cx="37" cy="42" r="9" />
-              <circle cx="131" cy="42" r="9" />
-            </g>
-            <g fill="currentColor">
-              <circle cx="37" cy="42" r="2" />
-              <circle cx="131" cy="42" r="2" />
-            </g>
-          </svg>
-          <h3>Honda Civic</h3>
-          <dl>
-            <dt>Stock number</dt>
-            <dd className="stock">A-1042</dd>
-            <dt>Source path</dt>
-            <dd className="path">/cars/248</dd>
-          </dl>
+    <>
+      <div className="label">{data.label}</div>
+      <Dialog.Title>{data.title}</Dialog.Title>
+      <p>{data.intro}</p>
+      <div className="diagram">
+        <div className="row">
+          <strong>{data.name}</strong>
+          <span id="progress">
+            {step + 1} / {data.steps.length}
+          </span>
         </div>
-        <div className="vehicle">
-          <svg className="car" aria-hidden="true" viewBox="0 0 168 58">
-            <ellipse
-              cx="84"
-              cy="51"
-              rx="77"
-              ry="3"
-              fill="currentColor"
-              opacity=".12"
-              stroke="none"
-            />
-            <path
-              fill="currentColor"
-              fillOpacity=".09"
-              d="M5 39 9 20h23L55 8q5-3 29-3 14 0 22 5l18 12 27 4q10 2 12 16l-9 2H7Z"
-            />
-            <path d="M44 20 60 10q22-4 38 0l18 11ZM85 9v11M53 20l-3 13" />
-            <path d="M57 39h56M91 23v16m6-11h7m-34 0h6M8 28l9 2 3 4H9m149-6-13 3-4 4h20" />
-            <g fill="var(--panel)" strokeWidth="3.5">
-              <circle cx="37" cy="42" r="9" />
-              <circle cx="131" cy="42" r="9" />
-            </g>
-            <g fill="currentColor">
-              <circle cx="37" cy="42" r="2" />
-              <circle cx="131" cy="42" r="2" />
-            </g>
-          </svg>
-          <h3>Toyota Corolla</h3>
-          <dl>
-            <dt>Stock number</dt>
-            <dd className="stock">A-1042</dd>
-            <dt>Source path</dt>
-            <dd className="path">/cars/591</dd>
-          </dl>
+        <div className="steps" role="group" aria-label="Workflow steps">
+          {data.steps.map(([Icon, title], i) => (
+            <Fragment key={title}>
+              {i > 0 && <ArrowRight aria-hidden="true" />}
+              <button
+                data-index={i + 1}
+                aria-pressed={i === step}
+                aria-controls="explain"
+                onClick={() => setStep(i)}
+              >
+                <Icon aria-hidden="true" />
+                {title}
+              </button>
+            </Fragment>
+          ))}
         </div>
+        <p id="explain" role="status">
+          {data.steps[step][2]}
+        </p>
       </div>
-
-      <div className="feedback" role="status" aria-atomic="true">
-        <StatusIcon aria-hidden="true" />
-        <div>
-          <strong>{steps[step][0]}</strong>
-          <p>{steps[step][1]}</p>
-        </div>
+      <div className="evidence">
+        <strong>{data.takeaway}</strong>
+        <p>{data.proof}</p>
       </div>
-      <div className="demo-actions">
-        <button
-          className="button primary"
-          id="run"
-          aria-disabled={busy}
-          onClick={() => {
-            if (!busy)
-              setStep(
-                window.matchMedia("(prefers-reduced-motion: reduce)").matches
-                  ? "done"
-                  : "stock",
-              );
-          }}
-        >
-          {busy ? "Checking…" : done ? "Run again" : "Check listings"}{" "}
-          <RunIcon aria-hidden="true" />
-        </button>
-        <button className="plain" id="read-more" onClick={onRead}>
-          Case study <ArrowRight aria-hidden="true" />
-        </button>
+      <div className="linkrow">
+        {study === "easy" &&
+          (back ? (
+            <Dialog.Close asChild>{demo}</Dialog.Close>
+          ) : (
+            <WorkDialog study="demo" back>
+              {demo}
+            </WorkDialog>
+          ))}
+        {data.links.map(([label, url]) =>
+          url.startsWith("/") ? (
+            <Link key={label} className="text" to={url}>
+              {label}
+              <ArrowRight aria-hidden="true" />
+            </Link>
+          ) : (
+            <a
+              key={label}
+              className="text"
+              href={url}
+              target="_blank"
+              rel="noopener"
+            >
+              {label}
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+          ),
+        )}
+        <Link className="text" to={"/projects/" + data.slug}>
+          Full project <ArrowRight aria-hidden="true" />
+        </Link>
       </div>
-    </div>
+    </>
   );
 }
 
+// Opening the related panel preserves the caller's inputs, step and keyboard focus.
 export function WorkDialog({
   study,
-  onChange,
-  restoreFocus,
+  children,
+  back = false,
 }: {
-  study: Study | null;
-  onChange: (study: Study | null) => void;
-  restoreFocus: () => void;
+  study: View;
+  children: ReactElement;
+  back?: boolean;
 }) {
-  const panel = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    if (study === "inventory" && panel.current) {
-      panel.current.scrollTop = 0;
-      panel.current.querySelector("button")?.focus({ preventScroll: true });
-    }
-  }, [study]);
+  const read = (
+    <button type="button" className="plain">
+      Case study <ArrowRight aria-hidden="true" />
+    </button>
+  );
   return (
-    <Dialog.Root
-      open={study !== null}
-      onOpenChange={(open) => {
-        if (!open) onChange(null);
-      }}
+    <PortfolioDialog
+      type={study === "demo" ? "demo" : "study"}
+      trigger={children}
     >
-      <Dialog.Portal>
-        <Dialog.Overlay className="portfolio study-overlay">
-          <Dialog.Content
-            ref={panel}
-            onCloseAutoFocus={(event) => {
-              event.preventDefault();
-              restoreFocus();
-            }}
-            className="study"
-            data-study={study}
-            aria-describedby={undefined}
-            onOpenAutoFocus={(event) => {
-              if (study === "demo") {
-                event.preventDefault();
-                document.getElementById("run")?.focus({ preventScroll: true });
-              }
-            }}
-          >
-            <Dialog.Close className="close" aria-label="Close">
-              <X aria-hidden="true" />
-            </Dialog.Close>
-            {study === "demo" ? (
-              <InventoryExample onRead={() => onChange("inventory")} />
-            ) : study === "inventory" ? (
-              <>
-                <div className="tag">
-                  EasyDrive Canada &nbsp; / &nbsp; Client work
-                </div>
-                <Dialog.Title>Two listings, one stock number</Dialog.Title>
-                <p>
-                  If two vehicles share a stock number, an inventory update
-                  could overwrite the wrong listing.
-                </p>
-                <h3>My contribution</h3>
-                <p>
-                  I added checks for duplicates and missing data during
-                  inventory sync. I also tested appointment management in the
-                  browser with Playwright.
-                </p>
-                <h3>How I checked the fix</h3>
-                <p>
-                  I used two listings with the same stock number and different
-                  source URLs. The regression test verifies that the stock
-                  number alone cannot trigger a match.
-                </p>
-                <Link
-                  className="text-action"
-                  to="/projects/easydrive-ecosystem"
-                >
-                  Full project <ArrowRight aria-hidden="true" />
-                </Link>
-                <a className="text-action" href={easyDrive.live_url}>
-                  Visit EasyDrive <ArrowUpRight aria-hidden="true" />
-                </a>
-                <a className="button contact" href={"mailto:" + CONTACT_EMAIL}>
-                  Discuss a project <ArrowRight aria-hidden="true" />
-                </a>
-              </>
-            ) : (
-              <>
-                <div className="tag">
-                  Setterlun University &nbsp; / &nbsp; Team project
-                </div>
-                <Dialog.Title>Did the draft survive?</Dialog.Title>
-                <p>
-                  When a connection drops during a save, the database may
-                  already have accepted the write. Trying again can create
-                  conflicting edits.
-                </p>
-                <h3>My contribution</h3>
-                <p>
-                  I helped the team recover interrupted edits and tested saves
-                  that overlap, missing confirmations and account changes during
-                  a save.
-                </p>
-                <h3>What we verified</h3>
-                <p>
-                  Six local PostgreSQL checks passed. The team merged the change
-                  into development.
-                </p>
-                <Link className="text-action" to="/projects/draft-recovery">
-                  Full project <ArrowRight aria-hidden="true" />
-                </Link>
-                <a
-                  className="text-action"
-                  href="/elijah-de-los-santos-resume.pdf"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  View résumé <ArrowUpRight aria-hidden="true" />
-                </a>
-                <a className="button contact" href={"mailto:" + CONTACT_EMAIL}>
-                  Email me <Mail aria-hidden="true" />
-                </a>
-              </>
-            )}
-          </Dialog.Content>
-        </Dialog.Overlay>
-      </Dialog.Portal>
-    </Dialog.Root>
+      {study === "demo" ? (
+        <InventoryExample>
+          {back ? (
+            <Dialog.Close asChild>{read}</Dialog.Close>
+          ) : (
+            <WorkDialog study="easy" back>
+              {read}
+            </WorkDialog>
+          )}
+        </InventoryExample>
+      ) : (
+        <CaseStudy study={study} back={back} />
+      )}
+    </PortfolioDialog>
+  );
+}
+
+function ProjectSearch() {
+  const [query, setQuery] = useState("");
+  const term = query.trim().toLowerCase();
+  const matches = published.filter((p) =>
+    [p.title, p.slug, p.role, p.category, ...p.stack, ...p.tags]
+      .join(" ")
+      .toLowerCase()
+      .includes(term),
+  );
+  return (
+    <>
+      <div className="label">Portfolio · {published.length} projects</div>
+      <Dialog.Title>Project archive</Dialog.Title>
+      <label className="search">
+        <Search aria-hidden="true" />
+        <input
+          id="filter"
+          type="search"
+          aria-label="Search projects"
+          placeholder="Search projects, roles or tools"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+      </label>
+      <div className="row count">
+        <span role="status">
+          {matches.length} of {published.length} projects
+        </span>
+        <button
+          className="text"
+          id="clear"
+          onClick={() => {
+            setQuery("");
+            document.getElementById("filter")?.focus();
+          }}
+        >
+          Clear search
+        </button>
+      </div>
+      <div id="entries">
+        {matches.length === 0 &&
+          "No matching projects. Try a different name or tool."}
+        {matches.map((p) => {
+          const study = (Object.keys(studies) as Study[]).find(
+            (key) => studies[key].slug === p.slug,
+          );
+          const summary = (
+            <>
+              <span>
+                {p.title}
+                <small>
+                  {p.category} · {p.role}
+                </small>
+              </span>
+              <ArrowRight aria-hidden="true" />
+            </>
+          );
+          return study ? (
+            <WorkDialog key={p.slug} study={study}>
+              <button>{summary}</button>
+            </WorkDialog>
+          ) : (
+            <Link key={p.slug} to={"/projects/" + p.slug}>
+              {summary}
+            </Link>
+          );
+        })}
+      </div>
+      <Link className="text" to="/projects">
+        Browse all project pages <ArrowRight aria-hidden="true" />
+      </Link>
+    </>
+  );
+}
+
+export function ArchiveDialog() {
+  return (
+    <PortfolioDialog
+      type="archive"
+      trigger={
+        <button className="plain">
+          <LayoutGrid aria-hidden="true" />
+          All {published.length} projects <ArrowRight aria-hidden="true" />
+        </button>
+      }
+    >
+      <ProjectSearch />
+    </PortfolioDialog>
   );
 }
