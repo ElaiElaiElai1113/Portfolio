@@ -236,7 +236,7 @@ html.dark {
   grid-template-columns: 0.94fr 1.06fr;
   gap: 6%;
   align-items: center;
-  padding: clamp(46px, 4.6vw, 72px) 0;
+  padding: clamp(34px, 3.2vw, 49px) 0;
 }
 .portfolio .profile {
   gap: 15px;
@@ -261,6 +261,11 @@ html.dark {
   margin-top: 4px;
   font-weight: 500;
 }
+.portfolio .availability span {
+  padding-left: 10px;
+  border-left: 1px solid var(--line);
+  margin-left: 2px;
+}
 .portfolio .availability i {
   width: 8px;
   height: 8px;
@@ -270,28 +275,28 @@ html.dark {
   margin-left: 3px;
 }
 .portfolio h1 {
-  font-size: min(7.38vw, 103px);
+  font-size: min(7vw, 97px);
   line-height: 0.96;
   letter-spacing: -0.022em;
   font-weight: 645;
-  margin: 24px 0 21px;
+  margin: 20px 0 18px;
 }
 .portfolio .bio p {
   font-size: clamp(18px, 1.5vw, 22px);
   line-height: 1.46;
   letter-spacing: -0.023em;
-  max-width: 465px;
+  max-width: 510px;
 }
 .portfolio .actions {
   gap: 28px;
   font-size: 17px;
-  margin-top: 26px;
+  margin-top: 22px;
 }
 .portfolio .actions .btn {
   padding: 15px 21px;
 }
 .portfolio .stack {
-  margin-top: 24px;
+  margin-top: 18px;
   gap: 12px;
   color: var(--portfolio-muted);
   font-size: 15px;
@@ -317,7 +322,7 @@ html.dark {
   border-radius: 19px;
 }
 .portfolio .stage {
-  aspect-ratio: 1.57;
+  aspect-ratio: 1.65;
   background: linear-gradient(
     134deg,
     #d8edff -10%,
@@ -459,6 +464,176 @@ html.dark {
   max-width: 57ch;
   line-height: 1.48;
 }
+.portfolio #stories {
+  position: relative;
+  isolation: isolate;
+  --pad: clamp(26px, 3vw, 44px);
+  padding: var(--pad) var(--pad) calc(var(--pad) - 10px);
+  background: linear-gradient(105deg, var(--soft), var(--wash));
+  border-radius: 20px;
+  touch-action: pan-y pinch-zoom;
+}
+.portfolio #stories:before {
+  content: "";
+  position: absolute;
+  inset: var(--pad) auto var(--pad) 26%;
+  width: 1px;
+  background: color-mix(in srgb, var(--blue) 17%, transparent);
+}
+.portfolio .story-icon {
+  position: absolute;
+  left: var(--pad);
+  top: var(--pad);
+  width: 46px;
+  height: 36px;
+  color: var(--blue);
+  stroke-width: 2.4;
+}
+.portfolio .stories {
+  display: grid;
+}
+.portfolio .stories article {
+  grid-area: 1/1;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 28% 1fr;
+  grid-template-rows: auto 44px;
+  align-items: start;
+  row-gap: 14px;
+}
+.portfolio .stories article[inert] {
+  visibility: hidden;
+  pointer-events: none;
+}
+.portfolio .stories p {
+  color: var(--ink);
+  font-size: clamp(19px, 1.73vw, 25px);
+  font-weight: 530;
+  line-height: 1.36;
+  letter-spacing: -0.027em;
+  grid-column: 2;
+  margin: 0;
+  max-width: 34em;
+  text-wrap: pretty;
+}
+.portfolio .stories h2 {
+  grid-column: 1;
+  grid-row: 1/3;
+  align-self: end;
+  padding: 52px 18% 10px 0;
+  display: block;
+  font-size: clamp(16px, 1.35vw, 21px);
+  letter-spacing: -0.028em;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+.portfolio .stories h2 span {
+  display: block;
+  font-size: 14px;
+  color: var(--portfolio-muted);
+  margin-top: 5px;
+  letter-spacing: -0.01em;
+  font-weight: 470;
+}
+.portfolio .stories .text {
+  justify-self: start;
+}
+.portfolio .story-nav {
+  position: absolute;
+  right: var(--pad);
+  bottom: calc(var(--pad) - 10px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 1;
+}
+.portfolio .story-nav button {
+  width: 44px;
+  border-radius: 50%;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  font-size: 18px;
+}
+.portfolio .story-nav button:hover {
+  background: var(--brand);
+  color: white;
+  border-color: transparent;
+}
+
+.portfolio .story-nav span {
+  font-size: 14px;
+  color: var(--portfolio-muted);
+  font-weight: 580;
+  letter-spacing: 0.05em;
+  margin-right: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 850px) {
+  .portfolio #stories {
+    --pad: 24px;
+    padding-top: 84px;
+    border-radius: 16px;
+  }
+  .portfolio #stories:before {
+    display: none;
+  }
+  .portfolio .story-icon {
+    width: 40px;
+  }
+  .portfolio .story-nav {
+    top: 20px;
+    bottom: auto;
+  }
+  .portfolio .stories article {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 0;
+  }
+  .portfolio .stories p {
+    order: -1;
+    font-size: clamp(19px, 3.8vw, 23px);
+    line-height: 1.4;
+    margin-bottom: 21px;
+  }
+  .portfolio .stories h2 {
+    margin-top: auto;
+    align-self: start;
+    padding: 0 0 6px;
+    font-size: 17px;
+  }
+  .portfolio .stories h2 span {
+    margin-top: 3px;
+  }
+  .portfolio #selected-work {
+    padding-top: 38px;
+  }
+}
+@media (max-width: 375px) {
+  .portfolio #stories {
+    --pad: 18px;
+    padding-top: 76px;
+  }
+  .portfolio .stories p {
+    font-size: 18px;
+  }
+  .portfolio .story-nav {
+    top: 15px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio .stories article:not([inert]) {
+    animation: story-in 0.23s ease-out;
+  }
+  @keyframes story-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+}
+
 .portfolio .section,
 .portfolio footer {
   padding: 44px 0 60px;
@@ -467,7 +642,14 @@ html.dark {
 .portfolio .section .row {
   margin-bottom: 30px;
 }
+.portfolio .projects .linkrow {
+  gap: 6px 17px;
+  flex-wrap: wrap;
+  font-size: 15px;
+}
 .portfolio .projects {
+  border-top: none;
+  padding-top: 56px;
   scroll-margin-top: -12px;
 }
 .portfolio .row .plain,
@@ -897,7 +1079,7 @@ html.dark {
 .portfolio .topic {
   display: block;
   font-weight: 580;
-  margin-top: 22px;
+  margin-top: 14px;
 }
 .portfolio .topic select {
   width: 100%;
@@ -905,12 +1087,48 @@ html.dark {
   margin: 8px 0 16px;
   font-weight: 460;
 }
+.portfolio [data-panel="talk"] .btn,
 .portfolio #draft {
   width: 100%;
 }
+.portfolio #draft {
+  color: var(--blue);
+  margin-top: 8px;
+}
+.portfolio .study .contact-tip {
+  font-size: 15px;
+}
+.portfolio #prompt {
+  margin: 4px 0 9px;
+  font-size: 14px;
+}
+.portfolio #note {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font: inherit;
+  color: inherit;
+  background: var(--panel);
+  padding: 10px 12px;
+  margin-bottom: 15px;
+}
+.portfolio .letter {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--wash);
+  padding: 14px;
+  border-radius: 10px;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+.portfolio .study .hint:empty {
+  display: none;
+}
 .portfolio .copybox {
   justify-content: space-between;
-  margin-top: 18px;
+  margin-top: 8px;
 }
 @media (max-width: 1060px) {
   .portfolio .wrap {
@@ -918,10 +1136,25 @@ html.dark {
   }
   .portfolio .hero {
     gap: 4%;
-    padding-block: 43px;
+    padding-block: 34px;
+  }
+  .portfolio .availability {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .portfolio .profile {
+    gap: 11px;
+  }
+  .portfolio .profile img {
+    width: 55px;
+    height: 55px;
+  }
+  .portfolio .availability span {
+    padding-left: 7px;
   }
   .portfolio .navlinks {
-    gap: 23px;
+    gap: 16px;
+    font-size: 15px;
   }
   .portfolio #theme {
     margin-inline: 13px;
@@ -936,9 +1169,6 @@ html.dark {
   }
   .portfolio .actions .btn {
     padding: 13px 18px;
-  }
-  .portfolio .stage {
-    aspect-ratio: 1.43;
   }
   .portfolio .launch {
     font-size: 14px;
@@ -1000,12 +1230,6 @@ html.dark {
   .portfolio h1 {
     font-size: clamp(53px, 14.5vw, 92px);
     margin: 18px 0;
-  }
-  .portfolio .bio p {
-    max-width: 510px;
-  }
-  .portfolio .stage {
-    aspect-ratio: 1.65;
   }
   .portfolio .launch {
     font-size: 16px;
@@ -1208,8 +1432,8 @@ html.dark {
     font-size: 20px;
   }
   .portfolio .availability {
-    font-size: 12.5px;
-    gap: 8px;
+    font-size: 11.7px;
+    gap: 6px;
     margin-top: 3px;
   }
   .portfolio h1 {
@@ -1377,6 +1601,19 @@ html.dark {
   }
   .portfolio .copybox {
     font-size: 12px;
+  }
+}
+@media (max-width: 360px) {
+  .portfolio .availability {
+    font-size: 10.9px;
+    gap: 5px;
+  }
+  .portfolio .availability span {
+    padding-left: 4px;
+    margin: 0;
+  }
+  .portfolio .profile {
+    gap: 7px;
   }
 }
 @media (max-height: 620px) {

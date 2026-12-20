@@ -2,6 +2,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
+import { InquiryProvider } from "@/components/ContactDialog";
 import { UniqueFooter } from "@/components/UniqueFooter";
 import ExperiencePage from "@/pages/ExperiencePage";
 import AutomationPage from "@/pages/AutomationPage";
@@ -16,13 +17,15 @@ function renderWithProviders(ui: React.ReactNode) {
 
   return render(
     <QueryClientProvider client={queryClient}>
-      <MemoryRouter>{ui}</MemoryRouter>
+      <MemoryRouter>
+        <InquiryProvider>{ui}</InquiryProvider>
+      </MemoryRouter>
     </QueryClientProvider>,
   );
 }
 
 describe("hiring-focused portfolio content", () => {
-  it("links V6 to the archive, featured studies and both résumé actions", () => {
+  it("links V7 to the archive, featured studies and both résumé actions", () => {
     const { container } = renderWithProviders(<UniqueHomePage />);
     const hrefs = Array.from(container.querySelectorAll("a"), (a) =>
       a.getAttribute("href"),
@@ -49,7 +52,9 @@ describe("hiring-focused portfolio content", () => {
 
   it("compares the sample listings, resets after dismissal and opens the full project", async () => {
     renderWithProviders(<UniqueHomePage />);
-    const trigger = screen.getByRole("button", { name: "Try inventory check" });
+    const trigger = screen.getByRole("button", {
+      name: "Compare two listings",
+    });
     fireEvent.click(trigger);
     const modal = within(await screen.findByRole("dialog"));
     expect(modal.getByText(/Sample data/)).toBeVisible();
@@ -75,7 +80,9 @@ describe("hiring-focused portfolio content", () => {
 
   it("validates edits, flags duplicates and clears stale inventory results", () => {
     renderWithProviders(<UniqueHomePage />);
-    fireEvent.click(screen.getByText("Try inventory check"));
+    fireEvent.click(
+      screen.getByRole("button", { name: "Compare two listings" }),
+    );
     const modal = within(screen.getByRole("dialog"));
     const check = (expected: string) => {
       fireEvent.click(modal.getByText("Check listings"));
@@ -96,6 +103,90 @@ describe("hiring-focused portfolio content", () => {
     check("required");
     fireEvent.click(modal.getByText("Reset"));
     check("Keep both listings");
+  });
+
+  it("cycles project stories and links directly to the regression test", () => {
+    renderWithProviders(<UniqueHomePage />);
+    const stories = within(
+      screen.getByRole("region", { name: "Project stories" }),
+    );
+    const next = stories.getByRole("button", { name: "Next story" });
+    expect(stories.getByRole("article")).toHaveTextContent("Synergize");
+    fireEvent.click(next);
+    expect(stories.getByRole("article")).toHaveTextContent("EasyDrive");
+    fireEvent.keyDown(next, { key: "ArrowRight" });
+    expect(stories.getByRole("article")).toHaveTextContent("Setterlun");
+    fireEvent.click(next);
+    expect(stories.getByRole("article")).toHaveTextContent("Synergize");
+    expect(
+      screen.getByRole("link", { name: "Regression test" }),
+    ).toHaveAttribute(
+      "href",
+      expect.stringMatching(/tests\/worker\.test\.ts#L185$/),
+    );
+  });
+
+  it("keeps dialog keystrokes and swipes inside the active story", () => {
+    renderWithProviders(<UniqueHomePage />);
+    const stories = within(
+      screen.getByRole("region", { name: "Project stories" }),
+    );
+    fireEvent.click(stories.getByRole("button", { name: "Next story" }));
+    fireEvent.click(
+      stories.getByRole("button", { name: "Compare two listings" }),
+    );
+    const stock = screen.getByLabelText("Stock number");
+    expect(fireEvent.keyDown(stock, { key: "ArrowLeft" })).toBe(true);
+    const touches = [{ clientX: 220, clientY: 150 }];
+    fireEvent.touchStart(stock, { touches, changedTouches: touches });
+    fireEvent.touchEnd(stock, {
+      changedTouches: [{ clientX: 50, clientY: 150 }],
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    expect(stories.getByRole("article")).toHaveTextContent("EasyDrive");
+  });
+
+  it("avoids a redundant form handoff when already on the contact page", () => {
+    render(
+      <MemoryRouter initialEntries={["/contact"]}>
+        <InquiryProvider>
+          <UniqueFooter />
+        </InquiryProvider>
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByText("Let’s talk"));
+    expect(screen.queryByText("Use the contact form")).toBeNull();
+    expect(screen.getByText("Open email draft")).toBeVisible();
+  });
+
+  it("previews an encoded message and keeps it across contact triggers", () => {
+    renderWithProviders(
+      <>
+        <UniqueHomePage />
+        <UniqueFooter />
+      </>,
+    );
+    fireEvent.click(screen.getByText("Discuss a workflow"));
+    const input = screen.getByRole("textbox", { name: "Message" });
+    fireEvent.change(input, { target: { value: "  " } });
+    fireEvent.click(screen.getByText("Preview message"));
+    expect(input).toBeInvalid();
+    const text = "Can we discuss bookings & fees? #team";
+    fireEvent.change(input, { target: { value: text } });
+    fireEvent.click(screen.getByText("Preview message"));
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Nothing has been sent",
+    );
+    const url = new URL(
+      screen.getByText("Open email draft").getAttribute("href")!,
+    );
+    expect(url.searchParams.get("body")).toBe("Hi Elijah,\n\n" + text);
+    fireEvent.click(screen.getByText("Edit"));
+    expect(screen.getByLabelText("Message")).toHaveFocus();
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    fireEvent.click(screen.getByText("Let’s talk"));
+    expect(screen.getByLabelText("Message")).toHaveValue(text);
+    expect(screen.getByRole("combobox")).toHaveValue("Automation");
   });
 
   it("filters the project picker and opens an interactive ledger", () => {

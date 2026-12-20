@@ -1,3 +1,5 @@
+import { useContext } from 'react';
+import { InquiryContext } from '@/lib/inquiry';
 import { motion } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -27,13 +29,14 @@ const formSchema = z.object({
 type FormValues = z.infer<typeof formSchema>;
 
 export function AnimatedContactForm() {
+  const draft = useContext(InquiryContext)?.[0];
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: '',
       email: '',
-      subject: '',
-      message: '',
+      subject: draft?.topic ?? '',
+      message: draft?.message ?? '',
     },
   });
 

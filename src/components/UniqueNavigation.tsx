@@ -100,14 +100,19 @@ export function UniqueNavigation() {
       const bottom =
         window.scrollY + innerHeight >=
         document.documentElement.scrollHeight - 2;
-      const visible = [work.slice(2), "experience", "services", "notes"].filter(
-        (id) => {
-          const el = document.getElementById(id);
-          return (
-            el && (el.getBoundingClientRect().top <= innerHeight / 3 || bottom)
-          );
-        },
-      );
+      const visible = [
+        "work",
+        "stories",
+        "selected-work",
+        "experience",
+        "services",
+        "notes",
+      ].filter((id) => {
+        const el = document.getElementById(id);
+        return (
+          el && (el.getBoundingClientRect().top <= innerHeight / 3 || bottom)
+        );
+      });
       setActive(visible[visible.length - 1] ?? "");
     };
     const observer =
@@ -127,9 +132,19 @@ export function UniqueNavigation() {
     <>
       <Link
         to={work}
-        aria-current={active === work.slice(2) ? "location" : undefined}
+        aria-current={
+          active === "selected-work" || (active === "work" && work === "/#work")
+            ? "location"
+            : undefined
+        }
       >
         Work
+      </Link>
+      <Link
+        to="/#stories"
+        aria-current={active === "stories" ? "location" : undefined}
+      >
+        Stories
       </Link>
       <Link
         to="/#experience"

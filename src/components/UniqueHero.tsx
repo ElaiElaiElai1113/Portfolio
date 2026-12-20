@@ -16,7 +16,7 @@ export function UniqueHero() {
             <div className="name">Elijah De Los Santos</div>
             <div className="availability">
               <i />
-              Open to remote roles &amp; freelance work
+              Open to remote work <span>Philippines · UTC+8</span>
             </div>
           </div>
         </div>
@@ -25,8 +25,8 @@ export function UniqueHero() {
           developer<span>.</span>
         </h1>
         <p>
-          I build web apps and automate business workflows. For most clients, I
-          handle everything from database design to deployment.
+          I build booking systems, marketplaces and internal tools that handle
+          lost connections, duplicate records and repeated requests.
         </p>
         <div className="actions">
           <ResumeActions compact="view" />
@@ -83,7 +83,7 @@ export function UniqueHero() {
               <span>
                 <Play fill="currentColor" aria-hidden="true" />
               </span>
-              Try inventory check
+              Compare two listings
             </button>
           </WorkDialog>
         </div>
@@ -101,8 +101,9 @@ export function UniqueHero() {
           </WorkDialog>
         </div>
         <p>
-          I added checks to keep vehicle listings separate when stock numbers
-          overlap. I also wrote browser tests for dealer appointments.
+          Two cars can share a stock number. I added checks to keep one listing
+          from overwriting the other and wrote browser tests for dealer
+          bookings.
         </p>
       </article>
     </section>

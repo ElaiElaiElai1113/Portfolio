@@ -1,95 +1,191 @@
-import { useRef, useState, type ReactElement } from "react";
-import { Link } from "react-router-dom";
+import {
+  useContext,
+  useRef,
+  useState,
+  useLayoutEffect,
+  type ReactElement,
+  type ReactNode,
+} from "react";
+import { Link, useLocation } from "react-router-dom";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowUpRight, ArrowRight, Mail, Copy } from "lucide-react";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { PortfolioDialog } from "./PortfolioDialog";
 
-const messages = {
-  "General inquiry": [
-    "Tell me a little about the role or project and what you’d like to accomplish.",
-    "I’d like to talk about ",
-  ],
-  Hiring: [
-    "Share the role, the team and how you work remotely.",
-    "We’re hiring for a role on our team.\nRole: \nTeam and time zone: \nJob link: ",
-  ],
-  "Web application": [
-    "What should your customers or staff be able to do? A short description is enough to start.",
-    "We’re planning an application.\nWho will use it: \nMain workflow: \nTimeline: ",
-  ],
-  Automation: [
-    "Tell me which tools you use and where work gets repetitive or slows down.",
-    "We’d like to automate a workflow.\nCurrent steps: \nTools: \nMain bottleneck: ",
-  ],
-  "Existing system": [
-    "Tell me what should happen, what goes wrong and which tools your team uses.",
-    "We need help with an existing system.\nExpected behavior: \nCurrent issue: \nTechnology: ",
-  ],
-};
+import {
+  InquiryContext,
+  messages,
+  type Inquiry,
+  type Topic,
+} from "@/lib/inquiry";
 
-type Topic = keyof typeof messages;
+export function InquiryProvider({ children }: { children: ReactNode }) {
+  const draft = useState<Inquiry | null>(null);
+  return (
+    <InquiryContext.Provider value={draft}>{children}</InquiryContext.Provider>
+  );
+}
 
 function ContactOptions({ initial }: { initial: Topic }) {
-  const [topic, setTopic] = useState(initial);
+  const { pathname } = useLocation();
+  const context = useContext(InquiryContext);
+  const [selected, setSelected] = useState(initial);
+  const [preview, setPreview] = useState(false);
   const [feedback, setFeedback] = useState("");
   const address = useRef<HTMLSpanElement>(null);
-  const [prompt, body] = messages[topic];
-  const draft =
+  const letter = useRef<HTMLParagraphElement>(null);
+  const editor = useRef<HTMLTextAreaElement>(null);
+  const edit = useRef<HTMLButtonElement>(null);
+  const restoreFocus = useRef(false);
+  useLayoutEffect(() => {
+    if (restoreFocus.current) {
+      (preview ? edit : editor).current?.focus();
+      restoreFocus.current = false;
+    }
+  }, [preview]);
+
+  if (!context) throw new Error("ContactOptions requires InquiryProvider");
+  const [draft, setDraft] = context;
+  const { topic, message } = draft ?? { topic: selected, message: "" };
+  const [prompt, template] = messages[topic];
+  const body = "Hi Elijah,\n\n" + (message.trim() || template);
+  const href =
     "mailto:" +
     CONTACT_EMAIL +
     "?subject=" +
     encodeURIComponent("Portfolio inquiry — " + topic) +
     "&body=" +
-    encodeURIComponent("Hi Elijah,\n\n" + body);
-  async function copy() {
+    encodeURIComponent(body);
+  function changeView(show: boolean) {
+    restoreFocus.current = true;
+    setFeedback("");
+    setPreview(show);
+  }
+  async function copy(target: HTMLElement | null, label: string) {
+    if (!target) return;
     try {
-      await navigator.clipboard.writeText(CONTACT_EMAIL);
-      setFeedback("Email address copied.");
+      await navigator.clipboard.writeText(target.textContent ?? "");
+      setFeedback(label + " copied.");
     } catch {
-      const selection = window.getSelection();
-      if (address.current && selection)
-        selection.selectAllChildren(address.current);
-      setFeedback("Copy the email address above to use it in your mail app.");
+      if (!target.isConnected) return;
+      window.getSelection()?.selectAllChildren(target);
+      setFeedback(
+        "Copy the " +
+          label.toLowerCase() +
+          " highlighted above to use it in your mail app.",
+      );
     }
   }
+
   return (
     <>
       <div className="label">Remote roles &amp; freelance work</div>
       <Dialog.Title>Let’s talk</Dialog.Title>
-      <p>{prompt}</p>
-      <label className="topic">
-        What would you like to discuss?
-        <select
-          id="topic"
-          value={topic}
-          onChange={(e) => {
-            setTopic(e.target.value as Topic);
-            setFeedback("");
+      <p className="contact-tip">
+        Write here, then open your email app or copy the message. Only you can
+        send it.
+      </p>
+      {preview ? (
+        <div className="message-preview">
+          <div className="row">
+            <strong>{topic}</strong>
+            <button
+              ref={edit}
+              className="text"
+              onClick={() => changeView(false)}
+            >
+              Edit
+            </button>
+          </div>
+          <p ref={letter} className="letter">
+            {body}
+          </p>
+          <button
+            className="btn blue"
+            onClick={() => copy(letter.current, "Message")}
+          >
+            Copy message <Copy aria-hidden="true" />
+          </button>
+        </div>
+      ) : (
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (!message.trim()) {
+              editor.current?.setCustomValidity("Write a message first.");
+              editor.current?.reportValidity();
+              return;
+            }
+            changeView(true);
           }}
         >
-          {Object.keys(messages).map((t) => (
-            <option key={t}>{t}</option>
-          ))}
-        </select>
-      </label>
-      <a id="draft" className="btn blue" href={draft}>
-        <Mail aria-hidden="true" />
-        Open email draft
+          <label className="topic">
+            What would you like to discuss?
+            <select
+              id="topic"
+              value={topic}
+              onChange={(event) => {
+                const topic = event.target.value as Topic;
+                setSelected(topic);
+                if (message) setDraft({ topic, message });
+                setFeedback("");
+              }}
+            >
+              {Object.keys(messages).map((t) => (
+                <option key={t}>{t}</option>
+              ))}
+            </select>
+          </label>
+          <label className="topic" htmlFor="note">
+            Message
+          </label>
+          <p id="prompt">{prompt}</p>
+          <textarea
+            ref={editor}
+            id="note"
+            rows={4}
+            required
+            maxLength={1200}
+            aria-describedby="prompt"
+            value={message}
+            onChange={(event) => {
+              event.target.setCustomValidity("");
+              setSelected(topic);
+              setDraft(
+                event.target.value
+                  ? { topic, message: event.target.value }
+                  : null,
+              );
+              setFeedback("");
+            }}
+          />
+          <button className="btn blue" type="submit">
+            Preview message <ArrowRight aria-hidden="true" />
+          </button>
+        </form>
+      )}
+      <a id="draft" className="plain" href={href}>
+        <Mail aria-hidden="true" /> Open email draft{" "}
         <ArrowUpRight aria-hidden="true" />
       </a>
       <div className="copybox">
         <span ref={address}>{CONTACT_EMAIL}</span>
-        <button id="copy" aria-label="Copy email address" onClick={copy}>
+        <button
+          id="copy"
+          aria-label="Copy email address"
+          onClick={() => copy(address.current, "Email address")}
+        >
           <Copy aria-hidden="true" />
         </button>
       </div>
       <div role="status" className="hint">
-        {feedback || "Your mail app opens a draft for you to review."}
+        {feedback || (preview && "Draft ready. Nothing has been sent.")}
       </div>
-      <Link to="/contact" className="text">
-        Use the contact form <ArrowRight aria-hidden="true" />
-      </Link>
+      {pathname !== "/contact" && (
+        <Link to="/contact" className="text">
+          Use the contact form <ArrowRight aria-hidden="true" />
+        </Link>
+      )}
     </>
   );
 }

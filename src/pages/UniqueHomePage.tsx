@@ -8,12 +8,13 @@ import {
   Workflow,
   Layers,
 } from "lucide-react";
+import { ProjectStories } from "@/components/ProjectStories";
 import { UniqueHero } from "@/components/UniqueHero";
 import { ArchiveDialog, WorkDialog } from "@/components/WorkDialog";
 import { ContactDialog } from "@/components/ContactDialog";
 import { ResumeActions } from "@/components/ResumeActions";
 import { SEO } from "@/components/SEO";
-import { synergy, watch, studies } from "@/lib/featuredWork";
+import { synergy, watch, studies, regressionTestUrl } from "@/lib/featuredWork";
 
 export default function UniqueHomePage() {
   const { hash, key } = useLocation();
@@ -28,6 +29,7 @@ export default function UniqueHomePage() {
       <SEO description="Full-stack developer building web apps and automating inventory, booking and form workflows with React, TypeScript, Next.js and PostgreSQL." />
       <div className="wrap">
         <UniqueHero />
+        <ProjectStories />
         <section
           id="selected-work"
           tabIndex={-1}
@@ -67,8 +69,9 @@ export default function UniqueHomePage() {
                 </Link>
               </h3>
               <p>
-                I built a private marketplace where businesses trade services
-                for credit. Retrying a request can’t charge a member twice.
+                Admins can trace every balance change in the marketplace I
+                built. Retrying the same adjustment leaves the balance
+                unchanged.
               </p>
               <WorkDialog study="synergy">
                 <button className="text">
@@ -146,8 +149,8 @@ export default function UniqueHomePage() {
                     How it works <ArrowRight aria-hidden="true" />
                   </button>
                 </WorkDialog>
-                <a href={watch.repo_url} target="_blank" rel="noopener">
-                  Source <ArrowUpRight aria-hidden="true" />
+                <a href={regressionTestUrl} target="_blank" rel="noopener">
+                  Regression test <ArrowUpRight aria-hidden="true" />
                 </a>
               </div>
             </article>
