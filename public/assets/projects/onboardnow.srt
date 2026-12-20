@@ -1,0 +1,74 @@
+1
+00:00:00,000 --> 00:00:03,960
+From first brief to kickoff
+See how Forma Studio onboards Kiln & Pine, a fictional ceramics shop.
+
+2
+00:00:04,000 --> 00:00:09,680
+Prevent duplicate templates
+The name “Store launch” is taken. A second checklist cannot use the same name.
+
+3
+00:00:09,720 --> 00:00:14,680
+Use the existing store launch plan
+Nina gets a client portal. Lea manages the project.
+
+4
+00:00:14,720 --> 00:00:19,280
+Share the project brief
+Nina describes the tableware launch and who she wants to reach.
+
+5
+00:00:19,320 --> 00:00:23,960
+Upload assets and report access
+Nina uploads brand notes and marks Shopify as shared.
+
+6
+00:00:24,000 --> 00:00:29,360
+Review the AI draft
+Lea adds a detail to the Qwen brief and approves the welcome email.
+
+7
+00:00:29,400 --> 00:00:32,800
+Set up the workspace
+Approval creates three folders, three calendar tasks and two local emails.
+
+8
+00:00:32,840 --> 00:00:36,720
+Follow up on missing access
+Lea verifies Shopify. Two permissions remain.
+
+9
+00:00:36,760 --> 00:00:41,040
+Check the captured reminder
+The receipt matches this email. Only Meta Ads and Google Analytics are listed.
+
+10
+00:00:41,080 --> 00:00:44,240
+Update the portal
+Nina marks both accounts as shared.
+
+11
+00:00:44,280 --> 00:00:51,520
+Verify access and complete the checklist
+Lea confirms both permissions. Each completed task updates the calendar.
+
+12
+00:00:51,560 --> 00:00:54,680
+Simulate a calendar outage
+The sync fails three times. Kickoff waits.
+
+13
+00:00:54,720 --> 00:00:58,520
+Retry the failed sync
+Calendar recovery unlocks handoff without repeating setup.
+
+14
+00:00:58,560 --> 00:01:03,200
+Ready for kickoff
+n8n prepares a handoff notice for the team’s local inbox.
+
+15
+00:01:03,240 --> 00:01:08,040
+Five local services powered this demo
+PostgreSQL, n8n, Qwen, Radicale and Mailpit ran locally. Cloud connections stayed off.

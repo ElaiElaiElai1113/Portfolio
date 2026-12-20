@@ -1,5 +1,130 @@
 [
   {
+    "id": "onboardnow",
+    "slug": "onboardnow",
+    "title": "OnboardNow",
+    "category": "Automation",
+    "summary": "I built a client portal and agency dashboard that turn a brief into a kickoff checklist and follow up only on missing items.",
+    "role": "Full-stack developer",
+    "delivery_label": "Local demo · Synthetic data",
+    "problem": "A client can send a brief and files while the agency still lacks access to key accounts. Generic follow-ups ask for the same things twice.",
+    "solution": "I built a shared checklist that separates what the client says they shared from what the agency has verified. A worker prepares reminders and waits for calendar updates before handoff.",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "n8n",
+      "Qwen",
+      "CalDAV",
+      "Mailpit",
+      "Playwright"
+    ],
+    "tags": [
+      "Client onboarding",
+      "Agency",
+      "AI",
+      "Workflow automation",
+      "Reminders",
+      "Project management"
+    ],
+    "project_state": "demo",
+    "year": 2026,
+    "client_work": false,
+    "featured": false,
+    "featured_order": 9,
+    "status": "published",
+    "cover_image_url": "/assets/projects/onboardnow.png",
+    "cover_alt": "Forma Studio dashboard showing onboarding stages, progress and pending approvals",
+    "repo_url": "https://github.com/ElaiElaiElai1113/onboardnow",
+    "demo_video_url": "/assets/projects/onboardnow.mp4",
+    "demo_chapters": [
+      {
+        "seconds": 0,
+        "label": "From first brief to kickoff",
+        "text": "See how Forma Studio onboards Kiln & Pine, a fictional ceramics shop."
+      },
+      {
+        "seconds": 4,
+        "label": "Prevent duplicate templates",
+        "text": "The name “Store launch” is taken. A second checklist cannot use the same name."
+      },
+      {
+        "seconds": 10,
+        "label": "Use the existing store launch plan",
+        "text": "Nina gets a client portal. Lea manages the project."
+      },
+      {
+        "seconds": 15,
+        "label": "Share the project brief",
+        "text": "Nina describes the tableware launch and who she wants to reach."
+      },
+      {
+        "seconds": 19,
+        "label": "Upload assets and report access",
+        "text": "Nina uploads brand notes and marks Shopify as shared."
+      },
+      {
+        "seconds": 24,
+        "label": "Review the AI draft",
+        "text": "Lea adds a detail to the Qwen brief and approves the welcome email."
+      },
+      {
+        "seconds": 29,
+        "label": "Set up the workspace",
+        "text": "Approval creates three folders, three calendar tasks and two local emails."
+      },
+      {
+        "seconds": 33,
+        "label": "Follow up on missing access",
+        "text": "Lea verifies Shopify. Two permissions remain."
+      },
+      {
+        "seconds": 37,
+        "label": "Check the captured reminder",
+        "text": "The receipt matches this email. Only Meta Ads and Google Analytics are listed."
+      },
+      {
+        "seconds": 41,
+        "label": "Update the portal",
+        "text": "Nina marks both accounts as shared."
+      },
+      {
+        "seconds": 44,
+        "label": "Verify access and complete the checklist",
+        "text": "Lea confirms both permissions. Each completed task updates the calendar."
+      },
+      {
+        "seconds": 52,
+        "label": "Simulate a calendar outage",
+        "text": "The sync fails three times. Kickoff waits."
+      },
+      {
+        "seconds": 55,
+        "label": "Retry the failed sync",
+        "text": "Calendar recovery unlocks handoff without repeating setup."
+      },
+      {
+        "seconds": 59,
+        "label": "Ready for kickoff",
+        "text": "n8n prepares a handoff notice for the team’s local inbox."
+      },
+      {
+        "seconds": 63,
+        "label": "Five local services powered this demo",
+        "text": "PostgreSQL, n8n, Qwen, Radicale and Mailpit ran locally. Cloud connections stayed off."
+      }
+    ],
+    "case_study_why": "A project is ready for kickoff when the team has the files, permissions and plan it needs to start work.",
+    "case_study_contributions": [
+      "Built separate client and agency screens for intake, file uploads and access checks.",
+      "Connected three n8n workflows to PostgreSQL, a local Qwen model, a CalDAV calendar and Mailpit.",
+      "Tested concurrent updates, duplicate submissions and recovery from a failed calendar sync."
+    ],
+    "case_study_md": "## What was still missing?\n\nNina at Kiln & Pine wants to launch a ceramics store. She uploads brand notes and marks Shopify access as shared. Lea, the agency lead, checks the permission herself. The next reminder asks only for Meta Ads and Google Analytics.\n\n## From brief to checklist\n\nI gave each service a reusable onboarding template. OnboardNow catches duplicate names so the team can pick the right checklist. Qwen drafts the brief locally. Lea adds a detail about the six-piece launch collection and approves the welcome email. The worker creates three project folders, syncs three calendar tasks and captures two messages in Mailpit.\n\n## When a client replies mid-reminder\n\nThe worker checks the outstanding items again after n8n drafts a reminder. If a client has just shared access, it discards the outdated text and prepares a new message for any remaining items. The receipt shows the email Mailpit actually captured.\n\n## What happens when the calendar fails?\n\nThe video shows a simulated outage. After three failed attempts, kickoff stays locked. Lea retries just the failed sync. Once all three calendar entries show completion, she can hand the project to the team without sending another welcome email.\n\n## Demo scope\n\nI tested the workflow locally with fictional data. PostgreSQL, n8n, Qwen, Radicale and Mailpit ran locally. Google Drive, ClickUp and Slack adapters were tested with simulated responses. Account access is verified manually. No customer received an email."
+  },
+  {
     "id": "leadflow-ai",
     "slug": "leadflow-ai",
     "title": "LeadFlow AI",
