@@ -18,7 +18,7 @@ const stories = [
     study: "demo",
   },
   {
-    project: "Setterlun University",
+    project: "Canopy · Learning platform",
     context: "Draft recovery",
     text: "Two people share a phone. The first signs out, the second starts typing, and only then does the first save finish. I helped test that a late response can’t replace the next person’s draft.",
     action: "See the recovery flow",

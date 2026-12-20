@@ -25,8 +25,8 @@ export function UniqueHero() {
           developer<span>.</span>
         </h1>
         <p>
-          I build booking systems, marketplaces and internal tools that handle
-          lost connections, duplicate records and repeated requests.
+          I build learning platforms, marketplaces and booking systems. I work on
+          AI retrieval, data access and reliable saves when connections fail.
         </p>
         <div className="actions">
           <ResumeActions compact="view" />

@@ -3,7 +3,6 @@ import { Link, useLocation } from "react-router-dom";
 import {
   ArrowRight,
   ArrowUpRight,
-  Check,
   Code,
   Workflow,
   Layers,
@@ -26,7 +25,7 @@ export default function UniqueHomePage() {
   }, [hash, key]);
   return (
     <div className="portfolio">
-      <SEO description="Full-stack developer building web apps and automating inventory, booking and form workflows with React, TypeScript, Next.js and PostgreSQL." />
+      <SEO description="Full-stack developer building learning platforms, AI tools and reliable booking workflows with React, TypeScript, Next.js and PostgreSQL." />
       <div className="wrap">
         <UniqueHero />
         <ProjectStories />
@@ -80,43 +79,22 @@ export default function UniqueHomePage() {
               </WorkDialog>
             </article>
             <article>
-              <WorkDialog study="draft">
-                <button
-                  className="visual violet"
-                  aria-label="Explore the Setterlun University case study"
-                >
-                  <span className="sheet">
-                    <span className="testhead">
-                      Draft recovery <small>6 passed</small>
-                    </span>
-                    <span>
-                      <Check aria-hidden="true" /> Overlapping saves
-                    </span>
-                    <span>
-                      <Check aria-hidden="true" /> Interrupted confirmation
-                    </span>
-                    <span>
-                      <Check aria-hidden="true" /> Account switch during save
-                    </span>
-                  </span>
-                </button>
-              </WorkDialog>
-              <div className="label">Team project · Contract</div>
+              <Link className="visual mint" to={"/projects/" + studies.draft.slug}
+                aria-label="Watch the fictional Canopy demo">
+                <img src="/assets/projects/canopy.jpg" alt="Canopy field school walkthrough" />
+              </Link>
+              <div className="label">Team contract · Fictional demo</div>
               <h3>
                 <Link to={"/projects/" + studies.draft.slug}>
-                  Setterlun University
+                  Canopy · Reliable AI workflows
                 </Link>
               </h3>
               <p>
-                I helped recover unsaved edits after a lost connection. Six
-                local database checks passed, including a switch between
-                accounts.
+                I built permission-aware search and AI tools on a learning platform. In my independent demo, watch a model misread a worksheet and see the check that caught it.
               </p>
-              <WorkDialog study="draft">
-                <button className="text">
-                  See the recovery flow <ArrowRight aria-hidden="true" />
-                </button>
-              </WorkDialog>
+              <Link className="text" to={"/projects/" + studies.draft.slug}>
+                Explore the learning platform <ArrowRight aria-hidden="true" />
+              </Link>
             </article>
             <article>
               <WorkDialog study="watch">
@@ -180,15 +158,14 @@ export default function UniqueHomePage() {
             <div>
               <h3>
                 <Link to={"/projects/" + studies.draft.slug}>
-                  Setterlun University
+                  Learning platform · Team contract
                 </Link>
               </h3>
               <small>Full-stack developer · Contract</small>
             </div>
             <p>
               I built course publishing and lesson progress tools, helped ship
-              18 database migrations and checked that content counts stayed
-              intact.
+              database migrations and checked that content counts stayed intact.
             </p>
           </div>
           <div className="job">

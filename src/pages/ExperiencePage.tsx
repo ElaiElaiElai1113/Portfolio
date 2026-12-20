@@ -45,7 +45,7 @@ export default function ExperiencePage() {
     <>
       <SEO
         title="Experience"
-        description="Full-stack development at Setterlun University (Skool), Stadiops and independent clients. Explore course publishing, AI evaluation and release work."
+        description="Full-stack development for a learning platform, Stadiops and independent clients. Explore course publishing, AI evaluation and release work."
       />
 
       <div className="max-w-4xl mx-auto px-6 space-y-12">
@@ -60,13 +60,13 @@ export default function ExperiencePage() {
           </div>
         </ScrollReveal>
 
-        <section aria-labelledby="setterlun" className="border-y border-border py-8 sm:py-10">
+        <section aria-labelledby="learning-platform" className="border-y border-border py-8 sm:py-10">
           <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm font-medium text-primary">
             <p>Full-Stack Developer</p>
             <p>June – December 2026</p>
           </div>
-          <h2 id="setterlun" className="mt-3 font-serif text-3xl font-semibold sm:text-5xl">
-            Setterlun University (Skool)
+          <h2 id="learning-platform" className="mt-3 font-serif text-3xl font-semibold sm:text-5xl">
+            Learning platform · Team contract
           </h2>
           <p className="mt-5 max-w-3xl text-lg leading-relaxed">
             I built Supabase tools for administrators to organize courses, modules and
@@ -75,17 +75,34 @@ export default function ExperiencePage() {
           </p>
           <dl className="mt-8 grid gap-x-10 gap-y-7 sm:grid-cols-2">
             <div>
+              <dt className="font-semibold">Lesson search</dt>
+              <dd className="mt-2 leading-relaxed text-muted-foreground">
+                I precomputed search data whenever a lesson changed. In a hosted
+                comparison, searches returned the same results faster and kept
+                each learner’s access rules intact.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold">AI and automation</dt>
+              <dd className="mt-2 leading-relaxed text-muted-foreground">
+                I built an earlier retrieval workflow with reviewed sources and
+                citations. I also implemented weekly coaching schedules and
+                duplicate protection for reminders. I verified parts of the
+                coaching flow in development and testing.
+              </dd>
+            </div>
+            <div>
               <dt className="font-semibold">Team releases</dt>
               <dd className="mt-2 leading-relaxed text-muted-foreground">
-                I set up a shared Git workflow for three developers. I also helped
-                ship 18 database migrations and verified that the content counts
+                I set up a shared Git workflow for the team. I helped release
+                database migrations and verified that the content counts
                 matched before and after the release.
               </dd>
             </div>
             <div>
               <dt className="font-semibold">Partner portal</dt>
               <dd className="mt-2 leading-relaxed text-muted-foreground">
-                I reviewed 26 pages across 12 viewport sizes and fixed tablet
+                I reviewed the portal across phone, tablet and desktop sizes and fixed tablet
                 navigation, form validation and recovery after failed saves.
               </dd>
             </div>
@@ -105,10 +122,26 @@ export default function ExperiencePage() {
                 seven prompts.
               </dd>
             </div>
+            <div>
+              <dt className="font-semibold">AI reporting and recovery</dt>
+              <dd className="mt-2 leading-relaxed text-muted-foreground">
+                I tied reports to saved counts and added recovery for interrupted agent runs.
+                I tested a real model with synthetic worksheets, including missing records
+                and a target that disagreed with measured results.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold">Voice and media</dt>
+              <dd className="mt-2 leading-relaxed text-muted-foreground">
+                I implemented usage holds and settlement for voice sessions and tested
+                competing requests in PostgreSQL locally. Separately, I fixed audio
+                recovery in shared rooms and tested playback after a browser refusal.
+              </dd>
+            </div>
           </dl>
-          <nav aria-label="Setterlun case studies" className="mt-8 flex flex-wrap gap-x-6 gap-y-4">
+          <nav aria-label="Learning platform case studies" className="mt-8 flex flex-wrap gap-x-6 gap-y-4">
             {[
-              ["draft-recovery", "Recovering unsaved work"],
+              ["draft-recovery", "Platform architecture and demo"],
               ["ai-onboarding", "Conversational onboarding"],
               ["ai-evaluation", "Testing AI scripts"],
             ].map(([slug, title]) => (

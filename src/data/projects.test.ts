@@ -37,6 +37,25 @@ describe("project content", () => {
     expect(new Set(projects.map((project) => project.slug)).size).toBe(projects.length);
   });
 
+  it("keeps the old recovery URL and separates client work from the original lab", async () => {
+    const study = await getProjectBySlug("draft-recovery");
+    expect(study?.title).toContain("Canopy");
+    expect(study?.delivery_label).toMatch(/independent demo/i);
+    expect(study?.repo_url).toBe("https://github.com/ElaiElaiElai1113/canopy-learning-lab");
+    expect(study?.case_study_md).toMatch(/retrieval/i);
+    expect(study?.demo_chapters?.[0].seconds).toBe(0);
+    const chapters = study?.demo_chapters ?? [];
+    expect(chapters[chapters.length - 1]?.seconds).toBe(225);
+    expect(chapters.find(item => item.seconds === 30)?.label).toMatch(/traceable answer/i);
+    expect(chapters).toHaveLength(46);
+    expect(chapters.find(item => item.seconds === 70)?.label).toMatch(/wrong answer/i);
+    expect(chapters.find(item => item.seconds === 200)?.label).toMatch(/hold wins/i);
+    expect(chapters.map(item => item.seconds)).toEqual([...new Set(chapters.map(item => item.seconds))].sort((a,b) => a-b));
+    for (const asset of [study?.demo_video_url, study?.cover_image_url]) {
+      expect(asset && existsSync(path.join("public", asset))).toBe(true);
+    }
+  });
+
   it("links the captioned LeadFlow video and its ordered chapters", async () => {
     const demo = await getProjectBySlug("leadflow-ai");
     expect(getProjectActions(demo!)).toEqual([
@@ -133,9 +152,9 @@ describe("project content", () => {
     ]);
   });
 
-  it("finds the same three studies under either name on the resume", async () => {
+  it("finds the same three studies under the public demo and platform labels", async () => {
     const published = await getPublishedProjects();
-    for (const query of ["Setterlun", "Skool"]) {
+    for (const query of ["Canopy", "Learning platform"]) {
       expect(published.filter(p => matchesProject(p, query, "All")).map(p => p.slug).sort())
         .toEqual(["ai-evaluation", "ai-onboarding", "draft-recovery"]);
     }

@@ -11,6 +11,8 @@ import ReactMarkdown from "react-markdown";
 import { motion } from "framer-motion";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { SourceLab } from "@/components/SourceLab";
+import { LearningTrace } from "@/components/LearningTrace";
 import { ProjectVisual } from "@/components/ProjectVisual";
 import {
   getProjectActions,
@@ -219,7 +221,7 @@ export default function ProjectDetailPage() {
                   ) : (
                     <Github className="mr-2 h-5 w-5 transition-transform group-hover:rotate-12" />
                   )}
-                  {action.label}
+                  {project.slug === "draft-recovery" && action.kind === "source" ? "View independent demo code" : action.label}
                 </a>
               </Button>
             ))}
@@ -297,6 +299,13 @@ export default function ProjectDetailPage() {
             ))}
           </ol>
         </details>
+      )}
+
+      {project.slug === "draft-recovery" && (
+        <>
+          <SourceLab jump={playDemo} />
+          <LearningTrace />
+        </>
       )}
 
       {/* Tech Stack */}

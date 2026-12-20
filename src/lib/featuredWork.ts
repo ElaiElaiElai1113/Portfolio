@@ -59,7 +59,7 @@ export const studies = {
     links: [["Visit Synergize", synergy.live_url!]],
   },
   draft: {
-    label: "Setterlun University · Team contribution",
+    label: "Learning platform · Team contribution",
     title: "Recovering an interrupted save",
     intro:
       "A learner loses connection right after saving a draft. I helped the team handle overlapping edits, delayed responses and changes of account.",

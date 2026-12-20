@@ -66,7 +66,7 @@ export default function UniqueAboutPage() {
                   </p>
                   <p>
                     At EasyDrive, I added checks for duplicate vehicle listings and wrote tests for appointment management.
-                    At <Link to="/experience" className="text-primary underline underline-offset-4">Setterlun University (Skool)</Link>,
+                    On <Link to="/experience" className="text-primary underline underline-offset-4">a learning platform team</Link>,
                     I built tools for publishing courses and tracking lesson progress.
                     I also helped the team release database changes and evaluate AI workflows.
                   </p>
@@ -117,7 +117,7 @@ export default function UniqueAboutPage() {
                 icon: Code,
                 title: "Build Full-Stack Applications",
                 description:
-                  "At Setterlun, I connected course publishing tools to the member classroom. Learners could open published lessons and track which ones they had finished.",
+                  "For a learning platform, I connected course publishing tools to the member classroom. Learners could open published lessons and track which ones they had finished.",
                 color: "text-terracotta",
               },
               {

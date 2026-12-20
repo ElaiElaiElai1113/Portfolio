@@ -25,7 +25,7 @@ function renderWithProviders(ui: React.ReactNode) {
 }
 
 describe("hiring-focused portfolio content", () => {
-  it("links V7 to the archive, featured studies and both résumé actions", () => {
+  it("links V8 to the archive, featured studies and both résumé actions", () => {
     const { container } = renderWithProviders(<UniqueHomePage />);
     const hrefs = Array.from(container.querySelectorAll("a"), (a) =>
       a.getAttribute("href"),
@@ -107,6 +107,13 @@ describe("hiring-focused portfolio content", () => {
     check("Keep both listings");
   });
 
+  it("makes platform engineering and the separate reconstruction visible from home", () => {
+    renderWithProviders(<UniqueHomePage />);
+    expect(screen.getByRole("link", { name: /Explore the learning platform/i })).toHaveAttribute("href", "/projects/draft-recovery");
+    expect(screen.getByText(/permission-aware search/i)).toBeVisible();
+    expect(screen.getByText(/fictional demo/i)).toBeVisible();
+  });
+
   it("cycles project stories and links directly to the regression test", () => {
     renderWithProviders(<UniqueHomePage />);
     const stories = within(
@@ -117,7 +124,7 @@ describe("hiring-focused portfolio content", () => {
     fireEvent.click(next);
     expect(stories.getByRole("article")).toHaveTextContent("EasyDrive");
     fireEvent.keyDown(next, { key: "ArrowRight" });
-    expect(stories.getByRole("article")).toHaveTextContent("Setterlun");
+    expect(stories.getByRole("article")).toHaveTextContent("Canopy");
     fireEvent.click(next);
     expect(stories.getByRole("article")).toHaveTextContent("Synergize");
     expect(
@@ -261,10 +268,10 @@ describe("hiring-focused portfolio content", () => {
     expect(await screen.findAllByText("October 2025")).toHaveLength(2);
   });
 
-  it("connects the dated Setterlun role to the three engineering studies", () => {
+  it("connects the dated learning platform role to the three engineering studies", () => {
     renderWithProviders(<ExperiencePage />);
     expect(
-      screen.getByRole("heading", { name: "Setterlun University (Skool)" }),
+      screen.getByRole("heading", { name: "Learning platform · Team contract" }),
     ).toBeVisible();
     expect(screen.getByText(/June – December 2026/)).toBeVisible();
     for (const slug of ["draft-recovery", "ai-onboarding", "ai-evaluation"]) {
