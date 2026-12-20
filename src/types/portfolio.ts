@@ -40,6 +40,7 @@ export interface Project {
   featured?: boolean;
   featured_order?: number;
   repo_url?: string;
+  source_links?: { label: string; url: string }[];
   live_url?: string;
   demo_video_url?: string;
   demo_chapters?: { seconds: number; label: string; text: string }[];

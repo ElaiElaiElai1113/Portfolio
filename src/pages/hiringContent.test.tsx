@@ -34,6 +34,8 @@ describe("hiring-focused portfolio content", () => {
       "synergize-business-group",
       "canopy",
       "easydrive-ecosystem",
+      "company-watch",
+      "leadflow-onboardnow",
       "leadflow-ai",
       "onboardnow",
     ]) {
@@ -111,7 +113,7 @@ describe("hiring-focused portfolio content", () => {
     expect(screen.getByRole("link", { name: /Explore the learning platform/i })).toHaveAttribute("href", "/projects/canopy");
     const featured = within(screen.getByRole("region", { name: /Selected work/i }));
     expect(featured.getAllByRole("heading", { level: 3 }).map(el => el.textContent))
-      .toEqual(["Canopy", "Synergize Business Group", "LeadFlow AI / RentalOps AI"]);
+      .toEqual(["Canopy", "Synergize Business Group", "LeadFlow / RentalOps"]);
     expect(featured.getByText(/team contribution · independent demo/i)).toBeVisible();
   });
 
@@ -128,7 +130,7 @@ describe("hiring-focused portfolio content", () => {
     expect(stories.getByRole("article")).toHaveTextContent("Canopy");
     fireEvent.click(next);
     expect(stories.getByRole("article")).toHaveTextContent("Synergize");
-    fireEvent.click(screen.getByRole("button", { name: /All 20 projects/i }));
+    fireEvent.click(screen.getByRole("button", { name: /All 21 projects/i }));
     fireEvent.click(screen.getByRole("button", { name: /Company Watch/i }));
     expect(
       screen.getByRole("link", { name: "Regression test" }),
@@ -203,12 +205,12 @@ describe("hiring-focused portfolio content", () => {
 
   it("filters the project picker and opens an interactive ledger", () => {
     renderWithProviders(<UniqueHomePage />);
-    fireEvent.click(screen.getByText("All 20 projects"));
+    fireEvent.click(screen.getByText("All 21 projects"));
     const filter = screen.getByRole("searchbox");
     fireEvent.change(filter, { target: { value: "unmatched-query-xyz" } });
     expect(screen.getByText(/No matching projects/)).toBeVisible();
     fireEvent.click(screen.getByText("Clear search"));
-    expect(screen.getByRole("status")).toHaveTextContent("20 of 20");
+    expect(screen.getByRole("status")).toHaveTextContent("21 of 21");
     fireEvent.change(filter, { target: { value: "Synergize" } });
     fireEvent.click(
       screen.getByRole("button", { name: /Synergize Business Group/ }),

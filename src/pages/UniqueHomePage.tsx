@@ -93,14 +93,14 @@ export default function UniqueHomePage() {
               </WorkDialog>
             </article>
             <article>
-              <Link className="visual violet" to="/projects/leadflow-ai" aria-label="Open the LeadFlow AI walkthrough">
+              <Link className="visual violet" to="/projects/leadflow-ai" aria-label="Open the LeadFlow walkthrough">
                 <img src={leadFlow.cover_image_url} alt={leadFlow.cover_alt} width="1280" height="720" />
               </Link>
-              <div className="label">Independent demo · Automation</div>
-              <h3><Link to="/projects/leadflow-ai">LeadFlow AI / RentalOps AI</Link></h3>
+              <div className="label">Independent demo · AI automation</div>
+              <h3><Link to="/projects/leadflow-ai">LeadFlow / RentalOps</Link></h3>
               <p>
                 If the CRM goes offline, the dashboard saves each rental inquiry
-                for retry. I built eight n8n workflows to handle intake and follow-up.
+                for retry. I built nine n8n workflows, from lead intake to tenant onboarding.
               </p>
               <div className="linkrow">
                 <Link className="text" to="/projects/leadflow-ai">
@@ -191,11 +191,14 @@ export default function UniqueHomePage() {
                 Connect business tools, validate form submissions and resume
                 interrupted work without submitting it twice.
               </p>
+              <Link className="text" to="/projects/leadflow-onboardnow">
+                Watch LeadFlow + OnboardNow <ArrowRight aria-hidden="true" />
+              </Link>
               <Link className="text" to="/projects/onboardnow">
                 Watch OnboardNow <ArrowRight aria-hidden="true" />
               </Link>
               <Link className="text" to="/projects/leadflow-ai">
-                Watch LeadFlow AI <ArrowRight aria-hidden="true" />
+                Watch LeadFlow <ArrowRight aria-hidden="true" />
               </Link>
               <ContactDialog topic="Automation">
                 <button className="text">
