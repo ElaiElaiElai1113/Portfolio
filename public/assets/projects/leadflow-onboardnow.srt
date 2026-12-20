@@ -1,0 +1,44 @@
+1
+00:00:00,000 --> 00:00:04,320
+From application to Won
+The agent moves Kai Lee’s approved application to Won.
+
+2
+00:00:04,360 --> 00:00:08,200
+OnboardNow creates the portal
+Mailpit captures the invitation locally. No external email is sent.
+
+3
+00:00:08,240 --> 00:00:12,240
+The details carry over
+Kai, Acacia Residences and Luis Reyes are already linked.
+
+4
+00:00:12,280 --> 00:00:17,320
+Kai picks a time
+Kai requests a Saturday walkthrough and key pickup.
+
+5
+00:00:17,360 --> 00:00:22,400
+Confirm the arrangements
+Kai uploads sample notes and confirms both items for Luis to verify.
+
+6
+00:00:22,440 --> 00:00:26,240
+Luis reviews the plan
+Approving the draft starts folder and calendar setup.
+
+7
+00:00:26,280 --> 00:00:32,240
+Verify the lease and key collection
+Luis checks both arrangements and completes three tasks on the local calendar.
+
+8
+00:00:32,280 --> 00:00:38,960
+Hand off to the leasing team
+Once the calendar is current, Luis can finish onboarding and notify the team locally.
+
+9
+00:00:39,000 --> 00:00:43,920
+Ready for move-in
+All three tasks are complete. The result appears on Kai’s original inquiry.

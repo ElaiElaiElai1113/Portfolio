@@ -235,11 +235,14 @@ export default function UniqueHomePage() {
                 Connect business tools, validate form submissions and resume
                 interrupted work without submitting it twice.
               </p>
+              <Link className="text" to="/projects/leadflow-onboardnow">
+                Watch LeadFlow + OnboardNow <ArrowRight aria-hidden="true" />
+              </Link>
               <Link className="text" to="/projects/onboardnow">
                 Watch OnboardNow <ArrowRight aria-hidden="true" />
               </Link>
               <Link className="text" to="/projects/leadflow-ai">
-                Watch LeadFlow AI <ArrowRight aria-hidden="true" />
+                Watch LeadFlow <ArrowRight aria-hidden="true" />
               </Link>
               <ContactDialog topic="Automation">
                 <button className="text">

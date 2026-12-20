@@ -228,6 +228,11 @@ export default function ProjectDetailPage() {
                 <Play className="h-4 w-4" /> Watch walkthrough
               </Button>
             )}
+            {["leadflow-ai", "onboardnow"].includes(project.slug) && (
+              <Button size="lg" variant="outline" asChild>
+                <Link to="/projects/leadflow-onboardnow">See the integration <ArrowRight /></Link>
+              </Button>
+            )}
             {project.demo_video_url && !inlineDemo && (
               <Button size="lg" variant="outline" asChild className="group hover-lift">
                 <a

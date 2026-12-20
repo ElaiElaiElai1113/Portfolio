@@ -1,5 +1,111 @@
 [
   {
+    "id": "leadflow-onboardnow",
+    "slug": "leadflow-onboardnow",
+    "title": "LeadFlow + OnboardNow",
+    "category": "Automation",
+    "summary": "When an agent marks a rental application as Won, OnboardNow creates a tenant portal and queues an invitation. The agent tracks move-in progress in LeadFlow.",
+    "role": "Full-stack developer",
+    "delivery_label": "Local demo · Synthetic data",
+    "problem": "The leasing agent already has the renter’s details. Copying them into a second system slows down onboarding, and a failed connection can leave the agent unsure whether an invitation went out.",
+    "solution": "I connected the apps through a PostgreSQL job queue and n8n. OnboardNow uses the lead reference to recognize retries, and LeadFlow shows the status of the original project.",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "n8n",
+      "React",
+      "TypeScript",
+      "Qwen",
+      "CalDAV",
+      "Mailpit",
+      "Playwright"
+    ],
+    "tags": [
+      "Tenant onboarding",
+      "Client onboarding",
+      "CRM integration",
+      "Workflow automation",
+      "Webhooks",
+      "Real estate",
+      "Move-in",
+      "RentalOps"
+    ],
+    "project_state": "demo",
+    "year": 2026,
+    "client_work": false,
+    "featured": false,
+    "featured_order": 9,
+    "status": "published",
+    "cover_image_url": "/assets/projects/leadflow-onboardnow.png",
+    "cover_alt": "LeadFlow pipeline with Kai Lee’s application for Acacia Residences beside the Won column",
+    "source_links": [
+      {
+        "label": "LeadFlow source",
+        "url": "https://github.com/ElaiElaiElai1113/leadflow-rentalops-ai"
+      },
+      {
+        "label": "OnboardNow source",
+        "url": "https://github.com/ElaiElaiElai1113/onboardnow"
+      }
+    ],
+    "demo_video_url": "/assets/projects/leadflow-onboardnow.mp4",
+    "demo_chapters": [
+      {
+        "seconds": 0,
+        "label": "From application to Won",
+        "text": "The agent moves Kai Lee’s approved application to Won."
+      },
+      {
+        "seconds": 4,
+        "label": "OnboardNow creates the portal",
+        "text": "Mailpit captures the invitation locally. No external email is sent."
+      },
+      {
+        "seconds": 8,
+        "label": "The details carry over",
+        "text": "Kai, Acacia Residences and Luis Reyes are already linked."
+      },
+      {
+        "seconds": 12,
+        "label": "Kai picks a time",
+        "text": "Kai requests a Saturday walkthrough and key pickup."
+      },
+      {
+        "seconds": 17,
+        "label": "Confirm the arrangements",
+        "text": "Kai uploads sample notes and confirms both items for Luis to verify."
+      },
+      {
+        "seconds": 22,
+        "label": "Luis reviews the plan",
+        "text": "Approving the draft starts folder and calendar setup."
+      },
+      {
+        "seconds": 26,
+        "label": "Verify the lease and key collection",
+        "text": "Luis checks both arrangements and completes three tasks on the local calendar."
+      },
+      {
+        "seconds": 32,
+        "label": "Hand off to the leasing team",
+        "text": "Once the calendar is current, Luis can finish onboarding and notify the team locally."
+      },
+      {
+        "seconds": 39,
+        "label": "Ready for move-in",
+        "text": "All three tasks are complete. The result appears on Kai’s original inquiry."
+      }
+    ],
+    "case_study_why": "A successful application should start the tenant’s next step without asking either person to repeat information.",
+    "case_study_contributions": [
+      "Connected the Won stage to a tenant portal, an invitation and a move-in checklist.",
+      "Built a progress view that keeps the tenant’s private link out of LeadFlow.",
+      "Tested concurrent requests and replayed a failed conversion after restarting OnboardNow."
+    ],
+    "case_study_md": "## One less form to fill in\n\nLuis Reyes already knows who applied for Acacia Residences. When he moves Kai Lee’s application to Won, the tenant, home and assigned agent carry over to OnboardNow. Kai can start with the first unanswered question — when would a walkthrough and key pickup work?\n\n## What happens after Won?\n\nI made LeadFlow save the stage change and queue the onboarding job in one PostgreSQL transaction. A worker checks the details returned by n8n and sends them to OnboardNow. The receiving app creates one project per lead reference and queues the invitation in the same transaction. Closed inquiries stay closed.\n\n## Where the agent steps in\n\nKai requests a Saturday walkthrough and uploads sample notes. A local Qwen model drafts a brief. Luis checks the plan and welcome email before the system creates folders and calendar tasks. He verifies the lease and key arrangements, completes three tasks and waits for the calendar to sync. LeadFlow then shows the result on Kai’s original inquiry.\n\n## What if the connection fails?\n\nI stopped OnboardNow during a conversion. LeadFlow kept the lead Won through three failed delivery attempts. After I restarted the service, replaying the same job produced one project and one invitation. In a separate test, five simultaneous requests for the same lead also produced one project and one invitation job.\n\n## Demo scope\n\nI tested both apps locally with fictional tenant data. Mailpit captured all email, and Radicale stored the calendar tasks. No external email was sent. The demo does not sign leases, change property availability or host a public tenant portal."
+  },
+  {
     "id": "onboardnow",
     "slug": "onboardnow",
     "title": "OnboardNow",
@@ -122,14 +228,14 @@
       "Connected three n8n workflows to PostgreSQL, a local Qwen model, a CalDAV calendar and Mailpit.",
       "Tested concurrent updates, duplicate submissions and recovery from a failed calendar sync."
     ],
-    "case_study_md": "## What was still missing?\n\nNina at Kiln & Pine wants to launch a ceramics store. She uploads brand notes and marks Shopify access as shared. Lea, the agency lead, checks the permission herself. The next reminder asks only for Meta Ads and Google Analytics.\n\n## From brief to checklist\n\nI gave each service a reusable onboarding template. OnboardNow catches duplicate names so the team can pick the right checklist. Qwen drafts the brief locally. Lea adds a detail about the six-piece launch collection and approves the welcome email. The worker creates three project folders, syncs three calendar tasks and captures two messages in Mailpit.\n\n## When a client replies mid-reminder\n\nThe worker checks the outstanding items again after n8n drafts a reminder. If a client has just shared access, it discards the outdated text and prepares a new message for any remaining items. The receipt shows the email Mailpit actually captured.\n\n## What happens when the calendar fails?\n\nThe video shows a simulated outage. After three failed attempts, kickoff stays locked. Lea retries just the failed sync. Once all three calendar entries show completion, she can hand the project to the team without sending another welcome email.\n\n## Demo scope\n\nI tested the workflow locally with fictional data. PostgreSQL, n8n, Qwen, Radicale and Mailpit ran locally. Google Drive, ClickUp and Slack adapters were tested with simulated responses. Account access is verified manually. No customer received an email."
+    "case_study_md": "## What was still missing?\n\nNina at Kiln & Pine wants to launch a ceramics store. She uploads brand notes and marks Shopify access as shared. Lea, the agency lead, checks the permission herself. The next reminder asks only for Meta Ads and Google Analytics.\n\n## From brief to checklist\n\nI gave each service a reusable onboarding template. OnboardNow catches duplicate names so the team can pick the right checklist. Qwen drafts the brief locally. Lea adds a detail about the six-piece launch collection and approves the welcome email. The worker creates three project folders, syncs three calendar tasks and captures two messages in Mailpit.\n\n## When a client replies mid-reminder\n\nThe worker checks the outstanding items again after n8n drafts a reminder. If a client has just shared access, it discards the outdated text and prepares a new message for any remaining items. The receipt shows the email Mailpit actually captured.\n\n## What happens when the calendar fails?\n\nThe video shows a simulated outage. After three failed attempts, kickoff stays locked. Lea retries just the failed sync. Once all three calendar entries show completion, she can hand the project to the team without sending another welcome email.\n\n## A second use for the portal\n\nI added a leasing workspace that receives Won applications from LeadFlow. Each tenant gets a move-in checklist, and the original agent can follow progress in LeadFlow.\n\n## Demo scope\n\nI tested the workflow locally with fictional data. PostgreSQL, n8n, Qwen, Radicale and Mailpit ran locally. Google Drive, ClickUp and Slack adapters were tested with simulated responses. Account access is verified manually. No customer received an email."
   },
   {
     "id": "leadflow-ai",
     "slug": "leadflow-ai",
-    "title": "LeadFlow AI",
+    "title": "LeadFlow",
     "category": "Automation",
-    "summary": "I connected RentalOps AI to a leasing dashboard with eight n8n workflows. A renter can save an inquiry even when the CRM is offline.",
+    "summary": "I connected RentalOps to a leasing dashboard. A renter can save an inquiry during a CRM outage, and agents can start onboarding when an application succeeds.",
     "role": "Full-stack developer",
     "delivery_label": "Local demo · Synthetic data",
     "problem": "A leasing agent needs the property, renter preferences and viewing request in one place. Repeated submissions or a failed sync can leave duplicate records or missing follow-ups.",
@@ -217,11 +323,11 @@
     ],
     "case_study_why": "A renter should only have to register once, even if an integration fails while an agent is arranging a viewing.",
     "case_study_contributions": [
-      "Connected confirmed RentalOps inquiries to eight local n8n workflows.",
+      "Built nine local n8n workflows, including a handoff from LeadFlow to OnboardNow.",
       "Built a leasing dashboard for reply review, viewing reservations and failed runs.",
       "Tested duplicate submissions, competing reservations and replay after an outage."
     ],
-    "case_study_md": "## From a search to a viewing\n\nA renter asks RentalOps for a pet-friendly home with parking. After they confirm interest, the leasing agent sees the property, search preferences and request together. A local Qwen model summarizes the selected request. The draft uses rent and lease terms from the listing. An agent reviews it before it enters the local outbox.\n\n## What happens when the CRM goes offline?\n\nThe inquiry and pending job commit together in PostgreSQL. A worker sends the event to n8n. If the sync fails three times, the dashboard offers a replay. It reuses the inquiry reference and reads the latest stage, so retrying a sync cannot overwrite a newer viewing with an older status.\n\n## How I tested it\n\nFour simultaneous confirmations produced one inquiry and one intake job. Two requests for the same viewing slot produced one reservation. The video shows a simulated CRM outage, the retry history and the recovered deal.\n\n## Demo boundaries\n\nThe application runs locally with fictional Davao listings and contacts. The model, PostgreSQL database and n8n executions are real. CRM records, calendar entries and messages stay in the demo. No email goes to a tenant."
+    "case_study_md": "## From a search to a viewing\n\nA renter asks RentalOps for a pet-friendly home with parking. After they confirm interest, the leasing agent sees the property, search preferences and request together. A local Qwen model summarizes the selected request. The draft uses rent and lease terms from the listing. An agent reviews it before it enters the local outbox.\n\n## What happens when the CRM goes offline?\n\nThe inquiry and pending job commit together in PostgreSQL. A worker sends the event to n8n. If the sync fails three times, the dashboard offers a replay. It reuses the inquiry reference and reads the latest stage, so retrying a sync cannot overwrite a newer viewing with an older status.\n\n## How I tested it\n\nFour simultaneous confirmations produced one inquiry and one intake job. Two requests for the same viewing slot produced one reservation. The video shows a simulated CRM outage, the retry history and the recovered deal.\n\n## From viewing to move-in\n\nThe original walkthrough covers inquiry and viewing management. I added a ninth workflow that starts tenant onboarding when the agent marks an application as Won.\n\n## Demo boundaries\n\nThe application runs locally with fictional Davao listings and contacts. The model, PostgreSQL database and n8n executions are real. CRM records, calendar entries and messages stay in the demo. No email goes to a tenant."
   },
   {
     "id": "easydrive-ecosystem",

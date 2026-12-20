@@ -30,8 +30,8 @@ describe("project content", () => {
     expect(getProjectActions(rewards!)).toEqual([]);
   });
 
-  it("contains the twenty projects with unique IDs and slugs", () => {
-    expect(projects).toHaveLength(20);
+  it("contains the twenty-one projects with unique IDs and slugs", () => {
+    expect(projects).toHaveLength(21);
     expect(projects.map((project) => project.slug)).not.toContain("issuepilot");
     expect(new Set(projects.map((project) => project.id)).size).toBe(projects.length);
     expect(new Set(projects.map((project) => project.slug)).size).toBe(projects.length);
@@ -58,6 +58,20 @@ describe("project content", () => {
       [0, 4, 10, 15, 19, 24, 29, 33, 37, 41, 44, 52, 55, 59, 63],
     );
     expect(demo?.case_study_md).toContain("Kiln & Pine");
+  });
+
+  it("connects the move-in walkthrough to both original projects", async () => {
+    const demo = await getProjectBySlug("leadflow-onboardnow");
+    const lead = await getProjectBySlug("leadflow-ai");
+    const onboarding = await getProjectBySlug("onboardnow");
+    expect(getProjectActions(demo!)).toEqual([
+      { kind: "source", label: "LeadFlow source", url: lead!.repo_url },
+      { kind: "source", label: "OnboardNow source", url: onboarding!.repo_url },
+    ]);
+    expect(demo?.demo_video_url).toBe("/assets/projects/leadflow-onboardnow.mp4");
+    expect(demo?.demo_chapters?.map(c => c.seconds)).toEqual([0, 4, 8, 12, 17, 22, 26, 32, 39]);
+    expect(demo?.case_study_md).toContain("three failed delivery attempts");
+    expect(matchesProject(demo!, "tenant onboarding", "Automation")).toBe(true);
   });
 
   it("contains complete hiring-focused metadata", () => {
@@ -105,7 +119,7 @@ describe("project content", () => {
   });
 
   it("keeps every approved project in the published archive", async () => {
-    expect(await getPublishedProjects()).toHaveLength(20);
+    expect(await getPublishedProjects()).toHaveLength(21);
   });
 
   it("keeps the previous catalog and makes the automation examples discoverable", async () => {
@@ -114,7 +128,7 @@ describe("project content", () => {
       "rewardme", "synergize-business-group", "innerfire-co", "medellin-rewards", "stadiops",
     ]));
     expect(published.filter(p => p.category === "Automation").map(p => p.slug).sort())
-      .toEqual(["company-watch", "developer-outreach-skills", "leadflow-ai", "onboardnow", "pvdocs", "zazasync"]);
+      .toEqual(["company-watch", "developer-outreach-skills", "leadflow-ai", "leadflow-onboardnow", "onboardnow", "pvdocs", "zazasync"]);
   });
 
   it("links both open-source tools and offers the public demo only for Company Watch", async () => {

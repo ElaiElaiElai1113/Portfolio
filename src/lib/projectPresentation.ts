@@ -51,6 +51,9 @@ export function getProjectActions(project: Project): ProjectAction[] {
   if (project.repo_url) {
     actions.push({ kind: "source", label: "View Source", url: project.repo_url });
   }
+  for (const link of project.source_links ?? []) {
+    actions.push({ kind: "source", ...link });
+  }
   return actions;
 }
 

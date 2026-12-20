@@ -35,6 +35,7 @@ describe("hiring-focused portfolio content", () => {
       "draft-recovery",
       "easydrive-ecosystem",
       "company-watch",
+      "leadflow-onboardnow",
       "leadflow-ai",
       "onboardnow",
     ]) {
@@ -193,12 +194,12 @@ describe("hiring-focused portfolio content", () => {
 
   it("filters the project picker and opens an interactive ledger", () => {
     renderWithProviders(<UniqueHomePage />);
-    fireEvent.click(screen.getByText("All 20 projects"));
+    fireEvent.click(screen.getByText("All 21 projects"));
     const filter = screen.getByRole("searchbox");
     fireEvent.change(filter, { target: { value: "unmatched-query-xyz" } });
     expect(screen.getByText(/No matching projects/)).toBeVisible();
     fireEvent.click(screen.getByText("Clear search"));
-    expect(screen.getByRole("status")).toHaveTextContent("20 of 20");
+    expect(screen.getByRole("status")).toHaveTextContent("21 of 21");
     fireEvent.change(filter, { target: { value: "Synergize" } });
     fireEvent.click(
       screen.getByRole("button", { name: /Synergize Business Group/ }),
