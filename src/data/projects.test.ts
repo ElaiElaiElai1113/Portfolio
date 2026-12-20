@@ -30,11 +30,22 @@ describe("project content", () => {
     expect(getProjectActions(rewards!)).toEqual([]);
   });
 
-  it("contains the eighteen approved projects with unique IDs and slugs", () => {
-    expect(projects).toHaveLength(18);
+  it("contains the nineteen projects with unique IDs and slugs", () => {
+    expect(projects).toHaveLength(19);
     expect(projects.map((project) => project.slug)).not.toContain("issuepilot");
     expect(new Set(projects.map((project) => project.id)).size).toBe(projects.length);
     expect(new Set(projects.map((project) => project.slug)).size).toBe(projects.length);
+  });
+
+  it("links the captioned LeadFlow video and its ordered chapters", async () => {
+    const demo = await getProjectBySlug("leadflow-ai");
+    expect(getProjectActions(demo!)).toEqual([
+      { kind: "source", label: "View Source", url: "https://github.com/ElaiElaiElai1113/leadflow-rentalops-ai" },
+    ]);
+    expect(demo?.demo_video_url).toBe("/assets/projects/leadflow-ai.mp4");
+    expect(demo?.demo_chapters).toHaveLength(10);
+    const times = demo!.demo_chapters!.map(chapter => chapter.seconds);
+    expect(times).toEqual([...new Set(times)].sort((a, b) => a - b));
   });
 
   it("contains complete hiring-focused metadata", () => {
@@ -59,7 +70,7 @@ describe("project content", () => {
 
   it("references local media files that exist", () => {
     for (const project of projects) {
-      const urls = [project.cover_image_url, ...(project.media ?? []).map((item) => item.url)];
+      const urls = [project.cover_image_url, project.demo_video_url, ...(project.media ?? []).map((item) => item.url)];
       for (const url of urls.filter(Boolean)) {
         expect(url).toMatch(/^\/assets\//);
         expect(existsSync(path.join(process.cwd(), "public", url!.slice(1)))).toBe(true);
@@ -82,7 +93,7 @@ describe("project content", () => {
   });
 
   it("keeps every approved project in the published archive", async () => {
-    expect(await getPublishedProjects()).toHaveLength(18);
+    expect(await getPublishedProjects()).toHaveLength(19);
   });
 
   it("keeps the previous catalog and makes the automation examples discoverable", async () => {
@@ -91,7 +102,7 @@ describe("project content", () => {
       "rewardme", "synergize-business-group", "innerfire-co", "medellin-rewards", "stadiops",
     ]));
     expect(published.filter(p => p.category === "Automation").map(p => p.slug).sort())
-      .toEqual(["company-watch", "developer-outreach-skills", "pvdocs", "zazasync"]);
+      .toEqual(["company-watch", "developer-outreach-skills", "leadflow-ai", "pvdocs", "zazasync"]);
   });
 
   it("links both open-source tools and offers the public demo only for Company Watch", async () => {

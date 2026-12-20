@@ -40,6 +40,7 @@ export interface Project {
   repo_url?: string;
   live_url?: string;
   demo_video_url?: string;
+  demo_chapters?: { seconds: number; label: string; text: string }[];
   cover_image_url?: string;
   case_study_meta?: { label: string; value: string }[];
   case_study_takeaways?: string[];

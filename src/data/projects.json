@@ -1,5 +1,104 @@
 [
   {
+    "id": "leadflow-ai",
+    "slug": "leadflow-ai",
+    "title": "LeadFlow AI",
+    "category": "Automation",
+    "summary": "I connected RentalOps AI to a leasing dashboard with eight n8n workflows. A renter can save an inquiry even when the CRM is offline.",
+    "role": "Full-stack developer",
+    "delivery_label": "Local demo · Synthetic data",
+    "problem": "A leasing agent needs the property, renter preferences and viewing request in one place. Repeated submissions or a failed sync can leave duplicate records or missing follow-ups.",
+    "solution": "I save each confirmed inquiry and its pending automation in one PostgreSQL transaction. A Python worker calls n8n and records the result so an agent can inspect or retry it.",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "n8n",
+      "PostgreSQL",
+      "React",
+      "TypeScript",
+      "Qwen",
+      "Docker",
+      "Playwright"
+    ],
+    "tags": [
+      "RentalOps",
+      "CRM",
+      "webhooks",
+      "AI",
+      "workflow automation",
+      "real estate"
+    ],
+    "project_state": "demo",
+    "year": 2026,
+    "client_work": false,
+    "featured": false,
+    "featured_order": 9,
+    "status": "published",
+    "cover_image_url": "/assets/projects/leadflow-ai.jpg",
+    "cover_alt": "LeadFlow pipeline showing rental inquiries grouped by stage",
+    "repo_url": "https://github.com/ElaiElaiElai1113/leadflow-rentalops-ai",
+    "demo_video_url": "/assets/projects/leadflow-ai.mp4",
+    "demo_chapters": [
+      {
+        "seconds": 4,
+        "label": "Search",
+        "text": "A renter needs parking and a pet-friendly home under ₱20,000 a month."
+      },
+      {
+        "seconds": 11,
+        "label": "Consent",
+        "text": "The renter chooses Palma Studio and reviews the inquiry before saving."
+      },
+      {
+        "seconds": 14,
+        "label": "Intake",
+        "text": "One database transaction saves the inquiry and queues the automation."
+      },
+      {
+        "seconds": 17,
+        "label": "Handoff",
+        "text": "Qwen summarizes the request. n8n routes it to an agent and prepares a draft."
+      },
+      {
+        "seconds": 23,
+        "label": "Approval",
+        "text": "The agent checks the reply and approves a local preview. No email leaves the demo."
+      },
+      {
+        "seconds": 29,
+        "label": "Calendar",
+        "text": "A reservation holds the home and the agent for the same time slot."
+      },
+      {
+        "seconds": 37,
+        "label": "Pipeline",
+        "text": "The inquiry moves to Viewing. Each card links back to its history."
+      },
+      {
+        "seconds": 41,
+        "label": "Reliability",
+        "text": "What happens if a CRM sync fails? This test interrupts three consecutive attempts. Retries wait progressively longer. An unresolved failure goes to an operator."
+      },
+      {
+        "seconds": 55,
+        "label": "Recovery",
+        "text": "Replay reuses the same event and updates the existing deal. The completed run shows its n8n execution number and the matching lead reference."
+      },
+      {
+        "seconds": 66,
+        "label": "Verified",
+        "text": "One inquiry, one viewing and a record of each attempt. All data is fictional."
+      }
+    ],
+    "case_study_why": "A renter should only have to register once, even if an integration fails while an agent is arranging a viewing.",
+    "case_study_contributions": [
+      "Connected confirmed RentalOps inquiries to eight local n8n workflows.",
+      "Built a leasing dashboard for reply review, viewing reservations and failed runs.",
+      "Tested duplicate submissions, competing reservations and replay after an outage."
+    ],
+    "case_study_md": "## From a search to a viewing\n\nA renter asks RentalOps for a pet-friendly home with parking. After they confirm interest, the leasing agent sees the property, search preferences and request together. A local Qwen model summarizes the selected request. The draft uses rent and lease terms from the listing. An agent reviews it before it enters the local outbox.\n\n## What happens when the CRM goes offline?\n\nThe inquiry and pending job commit together in PostgreSQL. A worker sends the event to n8n. If the sync fails three times, the dashboard offers a replay. It reuses the inquiry reference and reads the latest stage, so retrying a sync cannot overwrite a newer viewing with an older status.\n\n## How I tested it\n\nFour simultaneous confirmations produced one inquiry and one intake job. Two requests for the same viewing slot produced one reservation. The video shows a simulated CRM outage, the retry history and the recovered deal.\n\n## Demo boundaries\n\nThe application runs locally with fictional Davao listings and contacts. The model, PostgreSQL database and n8n executions are real. CRM records, calendar entries and messages stay in the demo. No email goes to a tenant."
+  },
+  {
     "id": "easydrive-ecosystem",
     "title": "EasyDrive Ecosystem",
     "slug": "easydrive-ecosystem",

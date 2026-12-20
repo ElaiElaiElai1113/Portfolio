@@ -120,6 +120,15 @@ export default function ProjectDetailPage() {
   }
 
   const projectActions = getProjectActions(project);
+  const inlineDemo = project.demo_video_url?.startsWith("/assets/") ? project.demo_video_url : undefined;
+  const playDemo = (seconds?: number) => {
+    const video = document.querySelector<HTMLVideoElement>("#project-walkthrough");
+    if (!video) return;
+    if (seconds !== undefined) video.currentTime = seconds;
+    video.scrollIntoView({ block: "center" });
+    video.focus({ preventScroll: true });
+    void video.play().catch(() => video.focus());
+  };
   const delivery = project.delivery_label ?? (project.client_work ? "Client work" : "Independent build");
   const caseStudyMeta = [
     { label: "Role", value: project.role ?? "Full-Stack Developer" },
@@ -214,7 +223,12 @@ export default function ProjectDetailPage() {
                 </a>
               </Button>
             ))}
-            {project.demo_video_url && (
+            {inlineDemo && (
+              <Button size="lg" className="gap-2" onClick={() => playDemo()}>
+                <Play className="h-4 w-4" /> Watch walkthrough
+              </Button>
+            )}
+            {project.demo_video_url && !inlineDemo && (
               <Button size="lg" variant="outline" asChild className="group hover-lift">
                 <a
                   href={project.demo_video_url}
@@ -238,14 +252,52 @@ export default function ProjectDetailPage() {
           transition={{ duration: 0.5 }}
           className="aspect-video w-full glass-strong rounded-2xl overflow-hidden shadow-glow"
         >
-          <ProjectVisual
-            src={project.cover_image_url}
-            alt={project.cover_alt ?? `${project.title} product preview`}
-            className="h-full w-full object-cover object-top"
-            loading="eager"
-          />
+          {inlineDemo ? (
+            <video
+              id="project-walkthrough"
+              controls
+              playsInline
+              preload="metadata"
+              aria-label={project.title + " walkthrough with on-screen captions"}
+              className="block h-full w-full bg-black"
+              poster={project.cover_image_url}
+              src={inlineDemo}
+            >
+              <a href={inlineDemo}>Open walkthrough</a>
+            </video>
+          ) : (
+            <ProjectVisual
+              src={project.cover_image_url}
+              alt={project.cover_alt ?? `${project.title} product preview`}
+              className="h-full w-full object-cover object-top"
+              loading="eager"
+            />
+          )}
         </motion.div>
       </ScrollReveal>
+
+      {inlineDemo && (
+        <p className="text-sm text-muted-foreground">
+          Silent walkthrough with on-screen captions.{" "}
+          <a className="underline" href={inlineDemo}>Open video separately</a>
+        </p>
+      )}
+
+      {inlineDemo && project.demo_chapters && (
+        <details className="rounded-xl border p-4">
+          <summary className="cursor-pointer font-semibold">Transcript and chapters</summary>
+          <ol className="mt-4 space-y-4">
+            {project.demo_chapters.map(({ seconds, label, text }) => (
+              <li key={seconds}>
+                <button className="font-semibold text-primary underline" onClick={() => playDemo(seconds)}>
+                  {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")} · {label}
+                </button>
+                <p className="mt-1 text-sm text-muted-foreground">{text}</p>
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
 
       {/* Tech Stack */}
       <ScrollReveal delay={0.3}>
