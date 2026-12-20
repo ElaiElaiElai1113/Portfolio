@@ -12,17 +12,21 @@ import { motion } from "framer-motion";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SourceLab } from "@/components/SourceLab";
+import { ModelCheck } from "@/components/ModelCheck";
+import { Walkthrough, type WalkthroughHandle } from "@/components/Walkthrough";
 import { LearningTrace } from "@/components/LearningTrace";
 import { ProjectVisual } from "@/components/ProjectVisual";
 import {
   getProjectActions,
   getProjectBadges,
   getProjectStateLabel,
+  projectCategoriesFor,
 } from "@/lib/projectPresentation";
 import { SEO } from "@/components/SEO";
 import { parseCaseStudy } from "@/lib/caseStudy";
 
 export default function ProjectDetailPage() {
+  const walkthrough = useRef<WalkthroughHandle>(null);
   const { slug } = useParams<{ slug: string }>();
   const [caseStudyExpanded, setCaseStudyExpanded] = useState(false);
   const h3IndexRef = useRef(0);
@@ -121,16 +125,10 @@ export default function ProjectDetailPage() {
     );
   }
 
+  const isCanopy = project.slug === "canopy";
   const projectActions = getProjectActions(project);
   const inlineDemo = project.demo_video_url?.startsWith("/assets/") ? project.demo_video_url : undefined;
-  const playDemo = (seconds?: number) => {
-    const video = document.querySelector<HTMLVideoElement>("#project-walkthrough");
-    if (!video) return;
-    if (seconds !== undefined) video.currentTime = seconds;
-    video.scrollIntoView({ block: "center" });
-    video.focus({ preventScroll: true });
-    void video.play().catch(() => video.focus());
-  };
+  const playDemo = (seconds?: number) => walkthrough.current?.play(seconds);
   const delivery = project.delivery_label ?? (project.client_work ? "Client work" : "Independent build");
   const caseStudyMeta = [
     { label: "Role", value: project.role ?? "Full-Stack Developer" },
@@ -158,11 +156,36 @@ export default function ProjectDetailPage() {
       </ScrollReveal>
 
       {/* Hero */}
+      {isCanopy ? (
+        <div className="grid items-center gap-7 lg:grid-cols-[0.85fr_1.15fr] lg:gap-10">
+          <div>
+            <p className="text-sm font-semibold text-primary">{delivery}</p>
+            <h1 className="mb-4 mt-2 text-5xl tracking-tight sm:text-7xl">{project.title}</h1>
+            <p className="mb-4 text-base leading-relaxed sm:text-lg">{project.summary}</p>
+            <p className="text-sm text-muted-foreground">
+              {project.role} · {projectCategoriesFor(project).join(" · ")} · {project.year}
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2 sm:gap-3">
+              <Button onClick={() => playDemo()} className="h-11 px-3 sm:px-4">
+                <Play aria-hidden /> Watch walkthrough
+              </Button>
+              {projectActions.map(action => (
+                <Button key={action.kind} asChild variant="outline" className="h-11 px-3 sm:px-4">
+                  <a href={action.url} target="_blank" rel="noopener noreferrer">
+                    <Github aria-hidden /> {action.label}
+                  </a>
+                </Button>
+              ))}
+            </div>
+          </div>
+          <ModelCheck jump={playDemo} />
+        </div>
+      ) : (
       <ScrollReveal delay={0.1}>
         <div className="space-y-6">
           <div>
             <p className="mb-4 text-xs uppercase tracking-[0.28em] text-muted-foreground">
-              {project.category} <span aria-hidden="true">·</span> {project.date_label ?? project.year}
+              {projectCategoriesFor(project).join(" · ")} <span aria-hidden="true">·</span> {project.date_label ?? project.year}
             </p>
             <div className="mb-4 flex flex-wrap items-center gap-3">
               {getProjectBadges(project).map((label, index) =>
@@ -221,7 +244,7 @@ export default function ProjectDetailPage() {
                   ) : (
                     <Github className="mr-2 h-5 w-5 transition-transform group-hover:rotate-12" />
                   )}
-                  {project.slug === "draft-recovery" && action.kind === "source" ? "View independent demo code" : action.label}
+                  {action.label}
                 </a>
               </Button>
             ))}
@@ -245,63 +268,38 @@ export default function ProjectDetailPage() {
         </div>
       </ScrollReveal>
 
-      {/* Cover Image */}
-      <ScrollReveal delay={0.2}>
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="aspect-video w-full glass-strong rounded-2xl overflow-hidden shadow-glow"
-        >
-          {inlineDemo ? (
-            <video
-              id="project-walkthrough"
-              controls
-              playsInline
-              preload="metadata"
-              aria-label={project.title + " walkthrough with on-screen captions"}
-              className="block h-full w-full bg-black"
-              poster={project.cover_image_url}
-              src={inlineDemo}
-            >
-              <a href={inlineDemo}>Open walkthrough</a>
-            </video>
-          ) : (
+      )}
+
+      {inlineDemo ? (
+        <Walkthrough
+          key={inlineDemo}
+          title={project.title}
+          src={inlineDemo}
+          poster={project.cover_image_url}
+          chapters={project.demo_chapters}
+          showReader={isCanopy}
+          ref={walkthrough}
+        />
+      ) : (
+        <ScrollReveal delay={0.2}>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="aspect-video w-full glass-strong rounded-2xl overflow-hidden shadow-glow"
+          >
             <ProjectVisual
               src={project.cover_image_url}
-              alt={project.cover_alt ?? `${project.title} product preview`}
+              alt={project.cover_alt ?? project.title + " product preview"}
               className="h-full w-full object-cover object-top"
               loading="eager"
             />
-          )}
-        </motion.div>
-      </ScrollReveal>
-
-      {inlineDemo && (
-        <p className="text-sm text-muted-foreground">
-          Silent walkthrough with on-screen captions.{" "}
-          <a className="underline" href={inlineDemo}>Open video separately</a>
-        </p>
+          </motion.div>
+        </ScrollReveal>
       )}
 
-      {inlineDemo && project.demo_chapters && (
-        <details className="rounded-xl border p-4">
-          <summary className="cursor-pointer font-semibold">Transcript and chapters</summary>
-          <ol className="mt-4 space-y-4">
-            {project.demo_chapters.map(({ seconds, label, text }) => (
-              <li key={seconds}>
-                <button className="font-semibold text-primary underline" onClick={() => playDemo(seconds)}>
-                  {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")} · {label}
-                </button>
-                <p className="mt-1 text-sm text-muted-foreground">{text}</p>
-              </li>
-            ))}
-          </ol>
-        </details>
-      )}
-
-      {project.slug === "draft-recovery" && (
+      {isCanopy && (
         <>
           <SourceLab jump={playDemo} />
           <LearningTrace />

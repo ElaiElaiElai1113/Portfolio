@@ -1,4 +1,5 @@
-import { Link } from "react-router-dom";
+import { useLayoutEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -17,6 +18,15 @@ import { SEO } from "@/components/SEO";
 import { motion } from "framer-motion";
 
 export default function ExperiencePage() {
+  const { hash, key } = useLocation();
+  // Restore focus after this lazy route has mounted.
+  useLayoutEffect(() => {
+    if (hash !== "#learning-platform") return;
+    const heading = document.getElementById("learning-platform");
+    heading?.focus({ preventScroll: true });
+    heading?.scrollIntoView?.({ block: "start", behavior: "instant" });
+  }, [hash, key]);
+
   const { data: experiences, isLoading } = useQuery({
     queryKey: ["experiences"],
     queryFn: getExperiences,
@@ -65,7 +75,7 @@ export default function ExperiencePage() {
             <p>Full-Stack Developer</p>
             <p>June – December 2026</p>
           </div>
-          <h2 id="learning-platform" className="mt-3 font-serif text-3xl font-semibold sm:text-5xl">
+          <h2 id="learning-platform" tabIndex={-1} className="scroll-mt-20 mt-3 font-serif text-3xl font-semibold sm:text-5xl">
             Learning platform · Team contract
           </h2>
           <p className="mt-5 max-w-3xl text-lg leading-relaxed">
@@ -141,7 +151,7 @@ export default function ExperiencePage() {
           </dl>
           <nav aria-label="Learning platform case studies" className="mt-8 flex flex-wrap gap-x-6 gap-y-4">
             {[
-              ["draft-recovery", "Platform architecture and demo"],
+              ["canopy", "Canopy · Independent demo"],
               ["ai-onboarding", "Conversational onboarding"],
               ["ai-evaluation", "Testing AI scripts"],
             ].map(([slug, title]) => (

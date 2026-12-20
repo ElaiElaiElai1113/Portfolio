@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Routes, Route, Outlet, useLocation } from "react-router-dom";
+import { Routes, Route, Outlet, Navigate, useLocation } from "react-router-dom";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { PageTransition } from "@/components/animations/PageTransition";
 
@@ -50,6 +50,11 @@ function AnimatedOutlet() {
   );
 }
 
+function LegacyRecoveryRedirect() {
+  const { search, hash } = useLocation();
+  return <Navigate replace to={{ pathname: "/projects/canopy", search, hash }} />;
+}
+
 function App() {
   return (
     <ErrorBoundary>
@@ -67,6 +72,7 @@ function App() {
           <Route path="about" element={<UniqueAboutPage />} />
           <Route path="automation" element={<AutomationPage />} />
           <Route path="projects" element={<ProjectsPage />} />
+          <Route path="projects/draft-recovery" element={<LegacyRecoveryRedirect />} />
           <Route path="projects/:slug" element={<ProjectDetailPage />} />
           <Route path="experience" element={<ExperiencePage />} />
           <Route path="certifications" element={<CertificationsPage />} />

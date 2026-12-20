@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
+import { ModelCheck } from "./ModelCheck";
 import { SourceLab } from "./SourceLab";
 
 it("filters the source before ranking and removes the citation on access changes", () => {
@@ -23,9 +24,12 @@ it("filters the source before ranking and removes the citation on access changes
 
 it("distinguishes measured results from targets and holds unsupported advice", () => {
   const jump = vi.fn();
-  render(<SourceLab jump={jump} />);
+  render(<ModelCheck jump={jump} />);
   const click = (name: string) =>
     fireEvent.click(screen.getByRole("button", { name }));
+  expect(screen.getByLabelText("Model review")).toHaveTextContent("60% → 60%");
+  click("Saved data");
+  expect(screen.getByLabelText("Model review")).toHaveTextContent("Use the saved counts");
   click("Conflicting target");
   expect(screen.getByLabelText("Model review")).toHaveTextContent("40% → 60%");
   expect(screen.getByLabelText("Model review")).toHaveTextContent(

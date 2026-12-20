@@ -31,7 +31,14 @@ export function getProjectStateLabel(state: ProjectState) {
   return stateLabels[state];
 }
 
+export function projectCategoriesFor(project: Pick<Project, "category" | "additional_categories">) {
+  return [project.category, ...(project.additional_categories ?? [])];
+}
+
 export function getProjectBadges(project: Project) {
+  if (project.client_work && project.project_state === "demo" && project.delivery_label) {
+    return [project.delivery_label];
+  }
   const badges = [getProjectStateLabel(project.project_state)];
   if (project.client_work && project.project_state !== "client-work") {
     badges.push("Client Work");
@@ -49,7 +56,7 @@ export function getProjectActions(project: Project): ProjectAction[] {
     });
   }
   if (project.repo_url) {
-    actions.push({ kind: "source", label: "View Source", url: project.repo_url });
+    actions.push({ kind: "source", label: project.source_label ?? "View Source", url: project.repo_url });
   }
   return actions;
 }
@@ -59,13 +66,13 @@ export function matchesProject(
   query: string,
   category: ProjectCategoryFilter,
 ) {
-  if (category !== "All" && project.category !== category) return false;
+  if (category !== "All" && !projectCategoriesFor(project).includes(category)) return false;
   const normalized = query.trim().toLowerCase();
   if (!normalized) return true;
   return [
     project.title,
     project.summary,
-    project.category,
+    ...projectCategoriesFor(project),
     ...project.stack,
     ...project.tags,
   ].some((value) => value.toLowerCase().includes(normalized));

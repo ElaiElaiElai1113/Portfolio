@@ -13,7 +13,7 @@ import { ArchiveDialog, WorkDialog } from "@/components/WorkDialog";
 import { ContactDialog } from "@/components/ContactDialog";
 import { ResumeActions } from "@/components/ResumeActions";
 import { SEO } from "@/components/SEO";
-import { synergy, watch, studies, regressionTestUrl } from "@/lib/featuredWork";
+import { canopy, synergy, studies, leadFlow } from "@/lib/featuredWork";
 
 export default function UniqueHomePage() {
   const { hash, key } = useLocation();
@@ -48,6 +48,20 @@ export default function UniqueHomePage() {
           </div>
           <div className="cards">
             <article>
+              <Link className="visual mint" to="/projects/canopy" aria-label="Open the Canopy AI demo">
+                <img src={canopy.cover_image_url} alt={canopy.cover_alt} width="1280" height="720" />
+              </Link>
+              <div className="label">{canopy.delivery_label}</div>
+              <h3><Link to="/projects/canopy">Canopy</Link></h3>
+              <p>
+                An AI report said 60% attended. The worksheet showed four out of
+                ten. Try the check I built to catch the error before anyone acts on it.
+              </p>
+              <Link className="text" to="/projects/canopy">
+                Explore the learning platform <ArrowRight aria-hidden="true" />
+              </Link>
+            </article>
+            <article>
               <WorkDialog study="synergy">
                 <button
                   className="visual gold"
@@ -79,56 +93,21 @@ export default function UniqueHomePage() {
               </WorkDialog>
             </article>
             <article>
-              <Link className="visual mint" to={"/projects/" + studies.draft.slug}
-                aria-label="Watch the fictional Canopy demo">
-                <img src="/assets/projects/canopy.jpg" alt="Canopy field school walkthrough" />
+              <Link className="visual violet" to="/projects/leadflow-ai" aria-label="Open the LeadFlow AI walkthrough">
+                <img src={leadFlow.cover_image_url} alt={leadFlow.cover_alt} width="1280" height="720" />
               </Link>
-              <div className="label">Team contract · Fictional demo</div>
-              <h3>
-                <Link to={"/projects/" + studies.draft.slug}>
-                  Canopy · Reliable AI workflows
-                </Link>
-              </h3>
+              <div className="label">Independent demo · Automation</div>
+              <h3><Link to="/projects/leadflow-ai">LeadFlow AI / RentalOps AI</Link></h3>
               <p>
-                I built permission-aware search and AI tools on a learning platform. In my independent demo, watch a model misread a worksheet and see the check that caught it.
-              </p>
-              <Link className="text" to={"/projects/" + studies.draft.slug}>
-                Explore the learning platform <ArrowRight aria-hidden="true" />
-              </Link>
-            </article>
-            <article>
-              <WorkDialog study="watch">
-                <button
-                  className="visual mint"
-                  aria-label="Open Company Watch engineering notes"
-                >
-                  <img
-                    src={watch.cover_image_url}
-                    width="1180"
-                    height="648"
-                    alt="Comparing two versions of an announcement"
-                  />
-                </button>
-              </WorkDialog>
-              <div className="label">Open source · Independent</div>
-              <h3>
-                <Link to={"/projects/" + studies.watch.slug}>
-                  Company Watch
-                </Link>
-              </h3>
-              <p>
-                I built a feed reader that tracks revisions. If a publisher
-                restores an earlier version, the change still appears in the
-                history.
+                If the CRM goes offline, the dashboard saves each rental inquiry
+                for retry. I built eight n8n workflows to handle intake and follow-up.
               </p>
               <div className="linkrow">
-                <WorkDialog study="watch">
-                  <button className="text">
-                    How it works <ArrowRight aria-hidden="true" />
-                  </button>
-                </WorkDialog>
-                <a href={regressionTestUrl} target="_blank" rel="noopener">
-                  Regression test <ArrowUpRight aria-hidden="true" />
+                <Link className="text" to="/projects/leadflow-ai">
+                  See the workflow <ArrowRight aria-hidden="true" />
+                </Link>
+                <a href={leadFlow.repo_url} target="_blank" rel="noopener noreferrer">
+                  GitHub <ArrowUpRight aria-hidden="true" />
                 </a>
               </div>
             </article>
@@ -157,7 +136,7 @@ export default function UniqueHomePage() {
             <div>Jun – Dec 2026</div>
             <div>
               <h3>
-                <Link to={"/projects/" + studies.draft.slug}>
+                <Link to="/experience#learning-platform">
                   Learning platform · Team contract
                 </Link>
               </h3>
@@ -231,6 +210,9 @@ export default function UniqueHomePage() {
                 Trace a recurring bug, repair a data issue and add regression
                 tests so the next release is easier to trust.
               </p>
+              <Link className="text" to="/projects/company-watch">
+                Explore Company Watch <ArrowRight aria-hidden="true" />
+              </Link>
               <ContactDialog topic="Existing system">
                 <button className="text">
                   Discuss a fix <ArrowRight aria-hidden="true" />

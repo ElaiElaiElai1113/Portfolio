@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, ExternalLink, Github } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ProjectVisual } from "@/components/ProjectVisual";
-import { getProjectActions, getProjectStateLabel } from "@/lib/projectPresentation";
+import { getProjectActions, getProjectBadges, projectCategoriesFor } from "@/lib/projectPresentation";
 import type { Project } from "@/types/portfolio";
 
 interface UniqueProjectCardProps {
@@ -42,14 +42,14 @@ export function UniqueProjectCard({ project, index = 0 }: UniqueProjectCardProps
           />
         </motion.div>
         <div className="absolute inset-0 bg-gradient-to-t from-background/72 via-transparent to-transparent opacity-60 transition-opacity group-hover:opacity-80" />
-        <span className="absolute left-4 top-4 rounded-full border border-white/15 bg-background/75 px-3 py-1 text-[0.68rem] font-medium uppercase tracking-[0.18em] text-foreground backdrop-blur-md">
-          {getProjectStateLabel(project.project_state)}
+        <span className="absolute left-4 top-4 max-w-[calc(100%-2rem)] rounded-full border border-white/15 bg-background/75 px-3 py-1 text-[0.68rem] font-medium uppercase tracking-[0.18em] text-foreground backdrop-blur-md">
+          {getProjectBadges(project)[0]}
         </span>
       </Link>
 
       <div className="flex flex-1 flex-col p-6 sm:p-7">
         <p className="mb-3 text-[0.68rem] font-medium uppercase tracking-[0.24em] text-muted-foreground">
-          {project.category} <span aria-hidden="true">·</span> {project.date_label ?? project.year}
+          {projectCategoriesFor(project).join(" · ")} <span aria-hidden="true">·</span> {project.date_label ?? project.year}
         </p>
 
         <div className="mb-3 flex items-start justify-between gap-4">

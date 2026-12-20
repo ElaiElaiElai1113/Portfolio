@@ -136,7 +136,7 @@ function ProjectSearch() {
   const [query, setQuery] = useState("");
   const term = query.trim().toLowerCase();
   const matches = published.filter((p) =>
-    [p.title, p.slug, p.role, p.category, ...p.stack, ...p.tags]
+    [p.title, p.slug, p.role, p.category, ...(p.additional_categories ?? []), ...p.stack, ...p.tags]
       .join(" ")
       .toLowerCase()
       .includes(term),
@@ -183,13 +183,13 @@ function ProjectSearch() {
               <span>
                 {p.title}
                 <small>
-                  {p.category} · {p.role}
+                  {[p.category, ...(p.additional_categories ?? [])].join(" · ")} · {p.delivery_label ?? p.role}
                 </small>
               </span>
               <ArrowRight aria-hidden="true" />
             </>
           );
-          return study ? (
+          return study && study !== "draft" ? (
             <WorkDialog key={p.slug} study={study}>
               <button>{summary}</button>
             </WorkDialog>

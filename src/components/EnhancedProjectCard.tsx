@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
 import { ProjectVisual } from "@/components/ProjectVisual";
 import { TechStackBadge } from "@/components/TechStackIcon";
-import { getProjectActions, getProjectStateLabel } from "@/lib/projectPresentation";
+import { getProjectActions, getProjectBadges, projectCategoriesFor } from "@/lib/projectPresentation";
 import type { Project } from "@/types/portfolio";
 
 interface EnhancedProjectCardProps {
@@ -46,14 +46,14 @@ export function EnhancedProjectCard({ project, index = 0 }: EnhancedProjectCardP
             />
           </motion.div>
           <div className="absolute inset-0 bg-gradient-to-t from-background/65 via-transparent to-transparent opacity-70 transition-opacity group-hover:opacity-90" />
-          <Badge className="absolute left-4 top-4 border-border bg-background/75 text-foreground backdrop-blur-md hover:bg-background/80">
-            {getProjectStateLabel(project.project_state)}
+          <Badge className="absolute left-4 top-4 max-w-[calc(100%-2rem)] border-border bg-background/75 text-foreground backdrop-blur-md hover:bg-background/80">
+            {getProjectBadges(project)[0]}
           </Badge>
         </Link>
 
         <CardHeader className="space-y-3 p-6 pb-4">
           <p className="text-[0.68rem] font-medium uppercase tracking-[0.22em] text-muted-foreground">
-            {project.category} <span aria-hidden="true">·</span> {project.date_label ?? project.year}
+            {projectCategoriesFor(project).join(" · ")} <span aria-hidden="true">·</span> {project.date_label ?? project.year}
           </p>
           <h2 className="text-2xl font-semibold leading-none tracking-tight transition-colors group-hover:text-primary">
             <Link

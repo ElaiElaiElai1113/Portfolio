@@ -18,6 +18,8 @@ export const easy = published.find((p) => p.slug === "easydrive-ecosystem")!;
 export const synergy = published.find(
   (p) => p.slug === "synergize-business-group",
 )!;
+export const canopy = published.find((p) => p.slug === "canopy")!;
+export const leadFlow = published.find((p) => p.slug === "leadflow-ai")!;
 export const watch = published.find((p) => p.slug === "company-watch")!;
 
 const source =
@@ -89,8 +91,8 @@ export const studies = {
     takeaway: "What we verified",
     proof:
       "Six local PostgreSQL checks passed, including tests for overlapping saves and denied writes. The team merged the change into development.",
-    slug: "draft-recovery",
-    links: [["Team experience", "/experience"]],
+    slug: canopy.slug,
+    links: [["Team experience", "/experience#learning-platform"]],
   },
   watch: {
     label: "Company Watch · Independent open source",

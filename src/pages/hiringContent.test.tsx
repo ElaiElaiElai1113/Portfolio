@@ -25,16 +25,15 @@ function renderWithProviders(ui: React.ReactNode) {
 }
 
 describe("hiring-focused portfolio content", () => {
-  it("links V8 to the archive, featured studies and both résumé actions", () => {
+  it("links V8.1 to the archive, featured studies and both résumé actions", () => {
     const { container } = renderWithProviders(<UniqueHomePage />);
     const hrefs = Array.from(container.querySelectorAll("a"), (a) =>
       a.getAttribute("href"),
     );
     for (const slug of [
       "synergize-business-group",
-      "draft-recovery",
+      "canopy",
       "easydrive-ecosystem",
-      "company-watch",
       "leadflow-ai",
       "onboardnow",
     ]) {
@@ -109,9 +108,11 @@ describe("hiring-focused portfolio content", () => {
 
   it("makes platform engineering and the separate reconstruction visible from home", () => {
     renderWithProviders(<UniqueHomePage />);
-    expect(screen.getByRole("link", { name: /Explore the learning platform/i })).toHaveAttribute("href", "/projects/draft-recovery");
-    expect(screen.getByText(/permission-aware search/i)).toBeVisible();
-    expect(screen.getByText(/fictional demo/i)).toBeVisible();
+    expect(screen.getByRole("link", { name: /Explore the learning platform/i })).toHaveAttribute("href", "/projects/canopy");
+    const featured = within(screen.getByRole("region", { name: /Selected work/i }));
+    expect(featured.getAllByRole("heading", { level: 3 }).map(el => el.textContent))
+      .toEqual(["Canopy", "Synergize Business Group", "LeadFlow AI / RentalOps AI"]);
+    expect(featured.getByText(/team contribution · independent demo/i)).toBeVisible();
   });
 
   it("cycles project stories and links directly to the regression test", () => {
@@ -127,6 +128,8 @@ describe("hiring-focused portfolio content", () => {
     expect(stories.getByRole("article")).toHaveTextContent("Canopy");
     fireEvent.click(next);
     expect(stories.getByRole("article")).toHaveTextContent("Synergize");
+    fireEvent.click(screen.getByRole("button", { name: /All 20 projects/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Company Watch/i }));
     expect(
       screen.getByRole("link", { name: "Regression test" }),
     ).toHaveAttribute(
@@ -268,13 +271,24 @@ describe("hiring-focused portfolio content", () => {
     expect(await screen.findAllByText("October 2025")).toHaveLength(2);
   });
 
+  it("moves keyboard focus to the linked team role after Experience mounts", () => {
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <MemoryRouter initialEntries={["/experience#learning-platform"]}>
+          <ExperiencePage />
+        </MemoryRouter>
+      </QueryClientProvider>,
+    );
+    expect(screen.getByRole("heading", { name: "Learning platform · Team contract" })).toHaveFocus();
+  });
+
   it("connects the dated learning platform role to the three engineering studies", () => {
     renderWithProviders(<ExperiencePage />);
     expect(
       screen.getByRole("heading", { name: "Learning platform · Team contract" }),
     ).toBeVisible();
     expect(screen.getByText(/June – December 2026/)).toBeVisible();
-    for (const slug of ["draft-recovery", "ai-onboarding", "ai-evaluation"]) {
+    for (const slug of ["canopy", "ai-onboarding", "ai-evaluation"]) {
       expect(
         screen.getAllByRole("link").map((link) => link.getAttribute("href")),
       ).toContain("/projects/" + slug);

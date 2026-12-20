@@ -28,6 +28,8 @@ export interface Project {
   stack: string[];
   tags: string[];
   category: ProjectCategory;
+  additional_categories?: ProjectCategory[];
+  source_label?: string;
   project_state: ProjectState;
   year: number;
   date_label?: string;

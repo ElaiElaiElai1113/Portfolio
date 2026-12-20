@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { getProjectActions, matchesProject } from "@/lib/projectPresentation";
+import { getProjectActions, getProjectBadges, matchesProject } from "@/lib/projectPresentation";
 import projectsData from "@/data/projects.json";
 import {
   getFeaturedProjects,
@@ -37,8 +37,10 @@ describe("project content", () => {
     expect(new Set(projects.map((project) => project.slug)).size).toBe(projects.length);
   });
 
-  it("keeps the old recovery URL and separates client work from the original lab", async () => {
-    const study = await getProjectBySlug("draft-recovery");
+  it("separates client work from the original lab", async () => {
+    const study = await getProjectBySlug("canopy");
+    expect(getProjectBadges(study!)).toEqual(["Team contribution · Independent demo"]);
+    expect(getProjectActions(study!)[0].label).toBe("View demo code");
     expect(study?.title).toContain("Canopy");
     expect(study?.delivery_label).toMatch(/independent demo/i);
     expect(study?.repo_url).toBe("https://github.com/ElaiElaiElai1113/canopy-learning-lab");
@@ -54,6 +56,17 @@ describe("project content", () => {
     for (const asset of [study?.demo_video_url, study?.cover_image_url]) {
       expect(asset && existsSync(path.join("public", asset))).toBe(true);
     }
+  });
+
+  it("keeps multi-category projects searchable in each relevant filter", async () => {
+    const published = await getPublishedProjects();
+    for (const [query, category, expected] of [
+      ["Canopy", "AI", "canopy"], ["Canopy", "SaaS", "canopy"],
+      ["RentalOps", "AI", "leadflow-ai"], ["RentalOps", "Automation", "leadflow-ai"],
+    ] as const) {
+      expect(published.filter(p => matchesProject(p, query, category)).map(p => p.slug)).toContain(expected);
+    }
+    expect(published.filter(p => matchesProject(p, "Canopy", "Commerce"))).toHaveLength(0);
   });
 
   it("links the captioned LeadFlow video and its ordered chapters", async () => {
@@ -112,14 +125,9 @@ describe("project content", () => {
   it("returns the approved homepage selection in order", async () => {
     const featured = await getFeaturedProjects();
     expect(featured.map((project) => project.slug)).toEqual([
-      "easydrive-ecosystem",
-      "draft-recovery",
-      "ai-onboarding",
-      "ai-evaluation",
-      "company-watch",
-      "developer-outreach-skills",
-      "zazasync",
-      "pokebuddy",
+      "canopy",
+      "synergize-business-group",
+      "leadflow-ai",
     ]);
   });
 
@@ -156,7 +164,7 @@ describe("project content", () => {
     const published = await getPublishedProjects();
     for (const query of ["Canopy", "Learning platform"]) {
       expect(published.filter(p => matchesProject(p, query, "All")).map(p => p.slug).sort())
-        .toEqual(["ai-evaluation", "ai-onboarding", "draft-recovery"]);
+        .toEqual(["ai-evaluation", "ai-onboarding", "canopy"]);
     }
   });
 
