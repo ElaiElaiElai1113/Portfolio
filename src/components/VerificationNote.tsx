@@ -3,7 +3,7 @@ import { ChevronDown, ListChecks } from "lucide-react";
 const notes: Record<string, [string, string]> = {
   "internal-operations": [
     "Approvals and signup reporting",
-    "Local tests covered the submission under review, who can correct a prior KPI entry, and how signup receipts affect the subscriber count. The database checks used sample records.",
+    "In a local database test, a worker resubmitted a timesheet while an admin was reviewing it. The database rejected the outdated approval, accepted the new version once and left the next pay period untouched. Separate tests covered KPI corrections and signup counts.",
   ],
   "ai-call-review": [
     "Human corrections and scoring",
@@ -23,17 +23,20 @@ const notes: Record<string, [string, string]> = {
   ],
   "synergize-business-group": [
     "Concurrent purchases",
-    "In an isolated PostgreSQL test, two accepted orders for 80 credits competed for 100 available credits. One posted and the other stayed accepted. A separate test confirmed that retrying an adjustment with the same key returned the first entry.",
+    "In an isolated PostgreSQL test, two 80-credit orders competed for 100 credits. Only one posted. A retry left the second order unposted. In desktop and mobile browser tests, I simulated a changed order. The seller saw a warning instead of a false confirmation.",
   ],
 };
 export function VerificationNote({ slug }: { slug: string }) {
   const note = notes[slug];
   if (!note) return null;
   return (
-    <details className="verification10">
+    <details
+      className="verification10"
+      open={slug === "synergize-business-group" || slug === "internal-operations"}
+    >
       <summary>
         <ListChecks size={20} />
-        What the tests cover
+        What I verified
         <ChevronDown size={18} />
       </summary>
       <h3>{note[0]}</h3>

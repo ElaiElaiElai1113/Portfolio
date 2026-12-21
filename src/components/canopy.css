@@ -410,6 +410,10 @@
   .cs-top button {
     padding: 5px 9px;
   }
+  .cs-main #source-lab {
+    font-size: 19px;
+    margin-top: 0;
+  }
   .cs-task {
     font-size: 15px;
   }

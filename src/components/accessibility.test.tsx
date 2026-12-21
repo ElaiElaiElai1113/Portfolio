@@ -51,12 +51,32 @@ describe("public-page accessibility", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Open Email Draft" }));
 
-    const nameField = screen.getByPlaceholderText("John Doe");
-    const error = await screen.findByText("Name must be at least 2 characters");
+    const subjectField = screen.getByLabelText("Subject");
+    const error = await screen.findByText("Subject must be at least 3 characters");
 
-    await waitFor(() => expect(nameField).toHaveAttribute("aria-invalid", "true"));
+    await waitFor(() => expect(subjectField).toHaveAttribute("aria-invalid", "true"));
     expect(error).toHaveAttribute("id");
-    expect(nameField.getAttribute("aria-describedby")).toContain(error.id);
+    expect(subjectField.getAttribute("aria-describedby")).toContain(error.id);
+  });
+
+  it("copies a useful draft without identity fields and recovers if copying fails", async () => {
+    const writeText = vi.fn().mockRejectedValueOnce(new Error("Denied")).mockResolvedValueOnce(undefined);
+    vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
+    try {
+      render(<AnimatedContactForm />);
+      fireEvent.change(screen.getByLabelText("Subject"), { target: { value: "Inventory" } });
+      fireEvent.change(screen.getByLabelText("Message"), { target: { value: "Can you help import stock?" } });
+      const copy = screen.getByRole("button", { name: "Copy message" });
+      fireEvent.click(copy);
+      expect(await screen.findByLabelText("Copy manually")).toHaveValue("Can you help import stock?");
+      expect(screen.getByLabelText("Copy manually")).toHaveFocus();
+      fireEvent.click(copy);
+      expect(await screen.findByText("Message copied.")).toBeVisible();
+      expect(writeText).toHaveBeenLastCalledWith("Can you help import stock?");
+      expect(screen.queryByLabelText("Copy manually")).toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it("gives the mobile menu controls and links concise accessible names", async () => {

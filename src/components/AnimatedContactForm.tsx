@@ -1,6 +1,5 @@
-import { useContext } from 'react';
+import { useContext, useRef, useState } from 'react';
 import { InquiryContext } from '@/lib/inquiry';
-import { motion } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -16,14 +15,14 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card';
-import { Mail, Send } from 'lucide-react';
-import { CONTACT_EMAIL, buildContactMailtoUrl } from '@/lib/site';
+import { Copy, Mail, Send } from 'lucide-react';
+import { CONTACT_EMAIL, buildContactMailtoUrl, contactMessage } from '@/lib/site';
 
 const formSchema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters'),
-  email: z.string().email('Please enter a valid email address'),
-  subject: z.string().min(3, 'Subject must be at least 3 characters'),
-  message: z.string().min(10, 'Message must be at least 10 characters'),
+  name: z.string().trim(),
+  email: z.string().trim().pipe(z.union([z.literal(''), z.string().email('Please enter a valid email address')])),
+  subject: z.string().trim().min(3, 'Subject must be at least 3 characters'),
+  message: z.string().trim().min(10, 'Message must be at least 10 characters'),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -40,6 +39,21 @@ export function AnimatedContactForm() {
     },
   });
 
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'manual'>('idle');
+  const manual = useRef<HTMLTextAreaElement>(null);
+  const copyMessage = form.handleSubmit(async (data) => {
+    const body = contactMessage(data);
+    try {
+      await navigator.clipboard.writeText(body);
+      if (body === contactMessage(form.getValues())) setCopyState('copied');
+    } catch {
+      if (body === contactMessage(form.getValues())) {
+        setCopyState('manual');
+        manual.current?.focus();
+      }
+    }
+  });
+
   const onSubmit = (data: FormValues) => {
     window.location.href = buildContactMailtoUrl(data);
   };
@@ -52,60 +66,18 @@ export function AnimatedContactForm() {
           Add details to your email
         </h2>
         <CardDescription>
-          Complete the details and I’ll open a ready-to-send email in your mail app.
+          Open a draft in your email app or copy the message for webmail. You choose when to send it.
         </CardDescription>
       </CardHeader>
       <CardContent>
         <Form {...form}>
           <form
+            noValidate
+            onChange={() => setCopyState('idle')}
             onSubmit={form.handleSubmit(onSubmit)}
             className="space-y-6"
           >
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.1 }}
-            >
-              <FormField
-                control={form.control}
-                name="name"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Name</FormLabel>
-                    <FormControl>
-                      <Input placeholder="John Doe" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.2 }}
-            >
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Email</FormLabel>
-                    <FormControl>
-                      <Input type="email" placeholder="john@example.com" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.3 }}
-            >
+            <div>
               <FormField
                 control={form.control}
                 name="subject"
@@ -119,13 +91,9 @@ export function AnimatedContactForm() {
                   </FormItem>
                 )}
               />
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.4 }}
-            >
+            <div>
               <FormField
                 control={form.control}
                 name="message"
@@ -143,17 +111,62 @@ export function AnimatedContactForm() {
                   </FormItem>
                 )}
               />
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-            >
-              <Button type="submit" className="w-full group">
-                Open Email Draft
-                <Send className="ml-2 h-4 w-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-              </Button>
+            <fieldset className="grid gap-3 sm:grid-cols-2">
+              <legend className="mb-2 text-sm text-muted-foreground">Optional contact details</legend>
+              <FormField
+                control={form.control}
+                name="name"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Name</FormLabel>
+                    <FormControl>
+                      <Input autoComplete="name" placeholder="John Doe" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Email</FormLabel>
+                    <FormControl>
+                      <Input autoComplete="email" type="email" placeholder="john@example.com" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </fieldset>
+
+            <div>
+              <div className="grid gap-2 sm:grid-cols-2">
+                <Button type="submit" className="min-h-11">
+                  <Send className="mr-2 h-4 w-4" /> Open Email Draft
+                </Button>
+                <Button type="button" variant="outline" className="min-h-11" onClick={copyMessage}>
+                  <Copy className="mr-2 h-4 w-4" />
+                  {copyState === 'copied' ? 'Message copied.' : 'Copy message'}
+                </Button>
+              </div>
+              <p role="status" className="mt-2 text-center text-sm">
+                {copyState === 'copied' && <span className="sr-only">Copied to clipboard.</span>}
+                {copyState === 'manual' && 'Select and copy the message below.'}
+              </p>
+              {copyState === 'manual' && (
+                <Textarea
+                  ref={manual}
+                  autoFocus
+                  aria-label="Copy manually"
+                  readOnly
+                  value={contactMessage(form.getValues())}
+                  onFocus={(event) => event.currentTarget.select()}
+                />
+              )}
               <p className="mt-3 text-center text-xs text-muted-foreground">
                 Prefer to write directly?{" "}
                 <a
@@ -163,7 +176,7 @@ export function AnimatedContactForm() {
                   {CONTACT_EMAIL}
                 </a>
               </p>
-            </motion.div>
+            </div>
           </form>
         </Form>
       </CardContent>

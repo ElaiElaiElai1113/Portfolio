@@ -24,7 +24,7 @@ export const watch = published.find((p) => p.slug === "company-watch")!;
 
 const source =
   watch.repo_url + "/blob/4869f0e25f8d1581a5177b667b3376b55c3d3ca7/";
-export const regressionTestUrl = source + "tests/worker.test.ts#L185";
+export const regressionTestUrl = source + "tests/worker.test.ts#L185-L204";
 export const studies = {
   synergy: {
     label: "Full-stack developer · React & PostgreSQL",

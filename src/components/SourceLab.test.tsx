@@ -22,6 +22,21 @@ it("filters the source before ranking and removes the citation on access changes
   expect(jump).toHaveBeenCalledWith(30);
 });
 
+it("reveals clipped results after approval but leaves typing and visible results alone", () => {
+  render(<SourceLab jump={vi.fn()} />);
+  const panel = screen.getByRole("status");
+  panel.scrollIntoView = vi.fn();
+  const bounds = vi.spyOn(panel, "getBoundingClientRect");
+  bounds.mockReturnValue(new DOMRect(0, 800, 300, window.innerHeight));
+  fireEvent.click(screen.getByRole("button", { name: "Approve briefing" }));
+  expect(panel.scrollIntoView).toHaveBeenCalledWith({ block: "nearest", behavior: "instant" });
+  fireEvent.change(screen.getByRole("searchbox"), { target: { value: "survey" } });
+  bounds.mockReturnValue(new DOMRect(0, 150, 300, 200));
+  fireEvent.click(screen.getByRole("button", { name: "Basics" }));
+  expect(panel.scrollIntoView).toHaveBeenCalledTimes(1);
+  bounds.mockRestore();
+});
+
 it("distinguishes measured results from targets and holds unsupported advice", () => {
   const jump = vi.fn();
   render(<ModelCheck jump={jump} />);

@@ -18,6 +18,8 @@ import { Link, useLocation } from "react-router-dom";
 import { StackArt } from "./StackArt";
 import { testURL } from "@/lib/canopy";
 import { ResumeActions } from "./ResumeActions";
+import { ContactDialog } from "./ContactDialog";
+import { regressionTestUrl } from "@/lib/featuredWork";
 import { ArchiveDialog } from "./WorkDialog";
 const DemoTen = lazy(async () => ({default:(await import("./DemoTen")).DemoTen}));
 const work = [
@@ -47,7 +49,7 @@ const work = [
     art: 3,
     slug: "internal-operations",
     name: "Operations",
-    label: "Reporting & approvals",
+    label: "Timesheets",
     scope: "Private client · Anonymized",
     desc: "I built timesheet approvals, KPI corrections and Shopify reporting. Try approving hours after a teammate edits them.",
     action: "Review a timesheet",
@@ -314,16 +316,23 @@ export function SelectedTen() {
           <h2 id="work-title">Selected work</h2>
           <ArchiveDialog />
         </div>
-        <div className="filters10" role="group" aria-label="Filter highlights">
-          {["All highlights", "Client work", "AI & demos"].map((label, i) => (
-            <button
-              key={label}
-              aria-pressed={mode === i}
-              onClick={() => filter(i)}
-            >
-              {label}
+        <div className="workActions">
+          <div className="filters10" role="group" aria-label="Filter highlights">
+            {["All highlights", "Client work", "AI & demos"].map((label, i) => (
+              <button
+                key={label}
+                aria-pressed={mode === i}
+                onClick={() => filter(i)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <ContactDialog topic="Web application">
+            <button className="text">
+              Planning a new app? <ArrowRight aria-hidden="true" />
             </button>
-          ))}
+          </ContactDialog>
         </div>
         <div className="tiles10">
           {work.map(
@@ -479,8 +488,8 @@ export function SelectedTen() {
           ],
           [
             "Company Watch",
-            "Keep the previous feed when a refresh fails.",
-            "https://github.com/ElaiElaiElai1113/company-watch/blob/4869f0e25f8d1581a5177b667b3376b55c3d3ca7/tests/worker.test.ts#L185",
+            "A failed refresh kept the last successful sync time. The saved item survived a retry and restart.",
+            regressionTestUrl,
           ],
           [
             "OnboardNow",

@@ -41,6 +41,11 @@ describe("site identity", () => {
     expect(buildPageTitle()).toBe("Elijah De Los Santos | Full-Stack Developer");
   });
 
+  it("omits empty contact lines from a draft", () => {
+    const url = buildContactMailtoUrl({ name: "", email: "", subject: "New app", message: "Plan an app." });
+    expect(new URL(url).searchParams.get("body")).toBe("Plan an app.");
+  });
+
   it("builds an encoded email draft", () => {
     const url = buildContactMailtoUrl({
       name: "Hiring Manager",

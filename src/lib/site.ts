@@ -21,14 +21,18 @@ export function buildPageTitle(title?: string) {
     : "Elijah De Los Santos | Full-Stack Developer";
 }
 
+export function contactMessage(draft: ContactDraft) {
+  const name = draft.name.trim();
+  const email = draft.email.trim();
+  const identity = [name && `Name: ${name}`, email && `Email: ${email}`]
+    .filter(Boolean)
+    .join("\n");
+  return [identity, draft.message.trim()].filter(Boolean).join("\n\n");
+}
+
 export function buildContactMailtoUrl(draft: ContactDraft) {
   const subject = `Portfolio inquiry: ${draft.subject.trim()}`;
-  const body = [
-    `Name: ${draft.name.trim()}`,
-    `Email: ${draft.email.trim()}`,
-    "",
-    draft.message.trim(),
-  ].join("\n");
+  const body = contactMessage(draft);
 
   return `mailto:${encodeURIComponent(CONTACT_EMAIL)}?subject=${encodeURIComponent(
     subject,

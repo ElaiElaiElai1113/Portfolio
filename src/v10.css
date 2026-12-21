@@ -277,6 +277,41 @@ html.dark {
   color: var(--page);
   border-color: var(--ink);
 }
+.workActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 16px;
+  margin: 18px 0;
+}
+.workActions .filters10 {
+  margin: 0;
+}
+.workActions .text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.workActions .text:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.workActions .text svg {
+  width: 17px;
+}
+@media (max-width: 630px) {
+  .workActions {
+    margin: 14px 0 6px;
+    row-gap: 4px;
+  }
+  .workActions .text {
+    font-size: 14px;
+  }
+}
 .tiles10 {
   display: grid;
   grid-template-columns: 1fr 1fr;

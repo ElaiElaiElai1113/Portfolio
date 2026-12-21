@@ -38,6 +38,13 @@ describe("hiring-focused portfolio content", () => {
     );
   });
 
+  it("starts an app inquiry directly from selected work", () => {
+    renderWithProviders(<UniqueHomePage />);
+    const work = screen.getByRole("region", { name: "Selected work" });
+    fireEvent.click(within(work).getByRole("button", { name: "Planning a new app?" }));
+    expect((screen.getByLabelText("Message") as HTMLTextAreaElement).value).toContain("scope and timeline");
+  });
+
   it.each([
     ["internal-operations", "Discuss approvals", "timesheet"],
     ["ai-call-review", "Discuss a similar issue", "speaker"],
@@ -209,7 +216,7 @@ describe("hiring-focused portfolio content", () => {
       screen.getByRole("link", { name: /Company Watch.*Read test/i }),
     ).toHaveAttribute(
       "href",
-      expect.stringMatching(/tests\/worker\.test\.ts#L185$/),
+      expect.stringMatching(/tests\/worker\.test\.ts#L185-L204$/),
     );
   });
 

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -23,6 +23,17 @@ export function SourceLab({ jump }: { jump: (seconds: number) => void }) {
   const [approved, setApproved] = useState(false);
   const [field, setField] = useState(true);
   const [query, setQuery] = useState("What do mangrove roots do?");
+  const result = useRef<HTMLDivElement>(null);
+  const reveal = useRef(false);
+  useLayoutEffect(() => {
+    if (!reveal.current) return;
+    reveal.current = false;
+    const panel = result.current;
+    if (panel && panel.getBoundingClientRect().bottom > window.innerHeight) {
+      panel.scrollIntoView({ block: "nearest", behavior: "instant" });
+    }
+  }, [approved, field]);
+
   const terms = new Set(
     query
       .toLowerCase()
@@ -57,20 +68,18 @@ export function SourceLab({ jump }: { jump: (seconds: number) => void }) {
   return (
     <section
       aria-labelledby="source-lab"
-      className="space-y-6 rounded-2xl border bg-card p-5 sm:p-8"
+      className="space-y-3 sm:space-y-6 rounded-2xl border bg-card p-5 sm:p-8"
     >
       <div>
         <h2 className="mt-2 text-2xl font-bold" id="source-lab">
-          Which sources can the advisor use?
+          Who can read the briefing?
         </h2>
-        <p className="mt-2 max-w-3xl">
-          Approve the briefing and switch tracks. This demo matches keywords as
-          you type. The video shows how the local model uses the approved
-          passages.
+        <p className="mt-2 max-w-3xl text-sm sm:text-base">
+          Approve the briefing, then switch learners. This demo matches keywords.
         </p>
       </div>
       <div className="grid gap-5 lg:grid-cols-2">
-        <div className="space-y-4">
+        <div className="space-y-2 sm:space-y-4">
           <label className="block font-medium">
             Ask a question
             <Input
@@ -90,20 +99,30 @@ export function SourceLab({ jump }: { jump: (seconds: number) => void }) {
                 key={String(t)}
                 variant={t === field ? "default" : "outline"}
                 aria-pressed={t === field}
-                onClick={() => setField(t)}
+                onClick={() => {
+                  reveal.current = field !== t;
+                  setField(t);
+                }}
               >
                 {t ? "Field" : "Basics"}
               </Button>
             ))}
           </div>
-          <Button variant="outline" onClick={() => setApproved(!approved)}>
+          <Button
+            variant="outline"
+            onClick={() => {
+              reveal.current = true;
+              setApproved(!approved);
+            }}
+          >
             {approved ? "Withdraw approval" : "Approve briefing"}
           </Button>
         </div>
         <div
+          ref={result}
           role="status"
           aria-atomic="true"
-          className="rounded-xl bg-muted p-5"
+          className="scroll-mb-3 rounded-xl bg-muted p-4 sm:p-5"
         >
           <p className="text-sm font-medium">
             {!approved
@@ -114,7 +133,7 @@ export function SourceLab({ jump }: { jump: (seconds: number) => void }) {
           </p>
           {match ? (
             <>
-              <blockquote className="mt-4 text-xl leading-relaxed">
+              <blockquote className="mt-2 text-lg leading-snug sm:mt-4 sm:text-xl sm:leading-relaxed">
                 {match.text}
               </blockquote>
               <p className="mt-3 text-sm">
