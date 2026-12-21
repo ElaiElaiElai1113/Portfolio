@@ -1,5 +1,5 @@
 import { VerificationNote } from "@/components/VerificationNote";
-import {DemoTen} from "@/components/DemoTen";
+import {lazy, Suspense} from "react";
 import { createPortal } from "react-dom";
 import { Lab, Proof } from "@/components/Lab";
 import { ContactDialog } from "@/components/ContactDialog";
@@ -14,13 +14,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useQuery } from "@tanstack/react-query";
 import { getProjectBySlug, getProjectMedia, getPublishedProjects } from "@/services";
 import { ArrowLeft, Github, ExternalLink, Play, User, Lightbulb, Rocket, Award, Printer, ArrowRight } from "lucide-react";
-import ReactMarkdown from "react-markdown";
 import { motion } from "framer-motion";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CanopyStudio } from "@/components/CanopyStudio";
 import { demoFor } from "@/lib/canopy";
-import { ModelCheck } from "@/components/ModelCheck";
 import { Walkthrough, type WalkthroughHandle } from "@/components/Walkthrough";
 
 import { ProjectVisual } from "@/components/ProjectVisual";
@@ -32,6 +29,11 @@ import {
 } from "@/lib/projectPresentation";
 import { SEO } from "@/components/SEO";
 import { parseCaseStudy } from "@/lib/caseStudy";
+
+const DemoTen = lazy(async()=>({default:(await import("@/components/DemoTen")).DemoTen}));
+const CanopyStudio = lazy(async()=>({default:(await import("@/components/CanopyStudio")).CanopyStudio}));
+const ModelCheck = lazy(async()=>({default:(await import("@/components/ModelCheck")).ModelCheck}));
+const studies = __STUDY_HTML__;
 
 const topics = {
   "internal-operations":["Web application","Discuss internal tools"],
@@ -63,7 +65,6 @@ export default function ProjectDetailPage() {
   const navigate = useNavigate();
   const anchor = hash.slice(1);
   const topic = topics[slug as keyof typeof topics];
-  const h3IndexRef = useRef(0);
   const caseStudyCardRef = useRef<HTMLDivElement | null>(null);
   const [readingProgress, setReadingProgress] = useState(0);
 
@@ -91,7 +92,6 @@ export default function ProjectDetailPage() {
     () => parseCaseStudy(caseStudyBody),
     [caseStudyBody],
   );
-  const h3Items = caseStudyToc.filter((item) => item.level === 3);
 
   const atSection = caseStudyToc.some(item=>item.id===anchor);
   const caseStudyExpanded = expanded || atSection;
@@ -99,14 +99,23 @@ export default function ProjectDetailPage() {
   useEffect(()=>{
     if(!anchor || !project) return;
     const id = project.slug==="canopy" && demoFor(anchor) ? "canopy-studio" : ["tab-overview","case-study","tab-gallery"].includes(anchor) ? "reader9" : anchor;
-    const handle = requestAnimationFrame(()=>{
+    // Wait for any deferred content above the anchor to acquire its real height.
+    let handle = 0;
+    const observer = new MutationObserver(align);
+    function align(){
+      if(document.querySelector("[data-demo-loading]")) return;
+      observer.disconnect();
+      handle = requestAnimationFrame(()=>{
       const target=document.getElementById(id);
       if(!target)return;
       target.tabIndex=-1;
       if(!target.contains(document.activeElement))target.focus({preventScroll:true});
       target.scrollIntoView({block:"start",behavior:"instant"});
-    });
-    return ()=>cancelAnimationFrame(handle);
+      });
+    }
+    observer.observe(document.body,{childList:true,subtree:true});
+    align();
+    return ()=>{observer.disconnect();cancelAnimationFrame(handle);};
   },[anchor,project,key]);
   const navLinks = useMemo(() => {
     if (!allProjects || !project) return { prev: null, next: null };
@@ -134,7 +143,6 @@ export default function ProjectDetailPage() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [caseStudyBody]);
 
-  h3IndexRef.current = 0;
 
   if (isLoading) {
     return (
@@ -175,6 +183,8 @@ export default function ProjectDetailPage() {
   }
 
   const isCanopy = project.slug === "canopy";
+  const hasExample = !["canopy","zazasync","leadflow-ai"].includes(project.slug);
+  const markup=studies[project.slug];
   const projectActions = getProjectActions(project);
   const inlineDemo = project.demo_video_url?.startsWith("/assets/") ? project.demo_video_url : undefined;
   const playDemo = (seconds?: number) => walkthrough.current?.play(seconds);
@@ -201,7 +211,7 @@ export default function ProjectDetailPage() {
         <p><strong>{project.role} · {delivery}</strong></p><p>{project.summary}</p>
         <p>{buildCanonicalUrl("/projects/"+project.slug)}</p>
         {projectActions.map(a=><p key={a.url}>{a.label} · <a href={a.url}>{a.url}</a></p>)}
-        {caseStudySections.map(s=><section key={s.id}><h2>{s.title}</h2><ReactMarkdown>{s.content}</ReactMarkdown></section>)}
+        {caseStudySections.map(s=><section key={s.id}><h2>{s.title}</h2><div dangerouslySetInnerHTML={{__html:markup[s.id].replace(/<h3 id="[^"]*">/g,"<h3>")}}/></section>)}
       </article>,document.body)}
       {/* Back button */}
       <ScrollReveal>
@@ -240,8 +250,10 @@ export default function ProjectDetailPage() {
           </div>
           <div><Proof/>{topic&&<ContactDialog topic={topic[0]}><Button className="mt-3" variant="outline">{topic[1]} <ArrowRight/></Button></ContactDialog>}</div>
         </div>
-        <CanopyStudio jump={playDemo} anchor={anchor}/>
-        <ModelCheck jump={playDemo} />
+        <Suspense fallback={<div data-demo-loading role="status" aria-busy="true">Loading Canopy…</div>}>
+          <CanopyStudio jump={playDemo} anchor={anchor}/>
+          <ModelCheck jump={playDemo} />
+        </Suspense>
         </>
       ) : (
       <ScrollReveal delay={0.1}>
@@ -291,7 +303,7 @@ export default function ProjectDetailPage() {
           {/* Action Buttons */}
           <div className="flex flex-wrap gap-3">
             {topic&&<ContactDialog topic={topic[0]}><Button>{topic[1]} <ArrowRight/></Button></ContactDialog>}
-            {!["canopy","zazasync","leadflow-ai"].includes(project.slug)&&<Button asChild variant="outline"><Link to="#experiment">Try the example</Link></Button>}
+            {hasExample&&<Button asChild variant="outline"><Link to="#experiment">Try the example</Link></Button>}
             {slug==="easydrive-ecosystem"&&<Button asChild variant="outline"><Link to="#compare">Compare two listings</Link></Button>}
             {slug==="synergize-business-group"&&<Button asChild variant="outline"><Link to="#ledger">Try a credit adjustment</Link></Button>}
             {caseStudyBody&&<Button asChild variant="outline"><Link to="#case-study">Read case study</Link></Button>}
@@ -343,7 +355,9 @@ export default function ProjectDetailPage() {
 
       )}
 
-      <DemoTen slug={project.slug} key={project.slug}/>
+      {hasExample && <Suspense fallback={<div data-demo-loading role="status" aria-busy="true">Loading example…</div>}>
+        <DemoTen slug={project.slug} key={project.slug}/>
+      </Suspense>}
       <VerificationNote slug={project.slug} key={"checks-"+project.slug}/>
       {slug==="easydrive-ecosystem"&&<div className="portfolio" id="compare"><div className="study inline9" data-panel="demo"><InventoryExample inline><Link className="text" to="#inventory-matching">Read about inventory matching <ArrowRight/></Link></InventoryExample></div></div>}
       {slug==="leadflow-ai"&&<div className="portfolio"><Lab crm/></div>}
@@ -631,17 +645,7 @@ export default function ProjectDetailPage() {
                                   prose-li:text-muted-foreground prose-li:leading-7 prose-li:marker:text-primary
                                   prose-ol:marker:text-primary prose-ol:marker:font-semibold
                                 ">
-                                  <ReactMarkdown
-                                    components={{
-                                      h3: ({ children }) => {
-                                        const id = h3Items[h3IndexRef.current]?.id;
-                                        h3IndexRef.current += 1;
-                                        return <h3 id={id}>{children}</h3>;
-                                      },
-                                    }}
-                                  >
-                                    {section.content}
-                                  </ReactMarkdown>
+                                  <div dangerouslySetInnerHTML={{__html:markup[section.id]}}/>
                                 </div>
                               </section>
                             );

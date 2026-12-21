@@ -1,5 +1,14 @@
 import { useLocation } from 'react-router-dom';
-import { SITE_URL, buildCanonicalUrl, buildPageTitle } from '../lib/site';
+import { useLayoutEffect } from 'react';
+import { SITE_URL, GITHUB_URL, LINKEDIN_URL, buildCanonicalUrl, buildPageTitle } from '../lib/site';
+
+const author = SITE_URL + '/#person';
+const identity = [
+  { '@type': 'Person', '@id': author, name: 'Elijah De Los Santos',
+    jobTitle: 'Full-stack developer', url: SITE_URL + '/', sameAs: [GITHUB_URL, LINKEDIN_URL] },
+  { '@type': 'WebSite', '@id': SITE_URL + '/#website', url: SITE_URL + '/',
+    name: 'Elijah De Los Santos', publisher: { '@id': author } },
+];
 
 interface SEOProps {
   title?: string;
@@ -17,6 +26,10 @@ const defaultSEO = {
 };
 
 export function SEO(props: SEOProps) {
+  // Keep the built head intact until React has committed its replacement.
+  useLayoutEffect(() => {
+    document.head.querySelectorAll("[data-route-meta]").forEach(node => node.remove());
+  }, []);
   return <PageHead {...props} pathname={useLocation().pathname}/>;
 }
 
@@ -26,6 +39,15 @@ export function PageHead({ title, description, image, type, noIndex,pathname }: 
   const metaImage = image || defaultSEO.image;
   const metaType = type || defaultSEO.type;
   const url = buildCanonicalUrl(pathname);
+  const schema = {
+    '@context': 'https://schema.org',
+    '@graph': [...identity, {
+      '@type': pathname === '/contact' ? 'ContactPage' : pathname === '/about' ? 'AboutPage' :
+        pathname === '/projects' ? 'CollectionPage' : 'WebPage',
+      '@id': url + '#page', url, name: fullTitle, description: metaDescription,
+      isPartOf: { '@id': SITE_URL + '/#website' }, author: { '@id': author },
+    }],
+  };
   const imageUrl = metaImage.startsWith('http')
     ? metaImage
     : `${SITE_URL}${metaImage.startsWith('/') ? metaImage : `/${metaImage}`}`;
@@ -58,6 +80,9 @@ export function PageHead({ title, description, image, type, noIndex,pathname }: 
 
       {/* Canonical URL */}
       <link rel="canonical" href={url} />
+      {!noIndex && <script type="application/ld+json" dangerouslySetInnerHTML={{
+        __html: JSON.stringify(schema).replace(/</g, '\\u003c'),
+      }} />}
     </>
   );
 }

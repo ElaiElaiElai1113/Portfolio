@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense, useRef } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -19,7 +19,7 @@ import { StackArt } from "./StackArt";
 import { testURL } from "@/lib/canopy";
 import { ResumeActions } from "./ResumeActions";
 import { ArchiveDialog } from "./WorkDialog";
-import { DemoTen } from "./DemoTen";
+const DemoTen = lazy(async () => ({default:(await import("./DemoTen")).DemoTen}));
 const work = [
   {
     art: 1,
@@ -291,6 +291,17 @@ export function SelectedTen() {
       filter(hash === "#clients" ? 1 : 0);
   }, [key, hash]);
   const [example, choose] = useState("internal-operations");
+  const examples = useRef<HTMLElement>(null);
+  const [ready, load] = useState(false);
+  useEffect(()=>{
+    if(ready) return;
+    if(!window.IntersectionObserver || hash==="#stories") { load(true); return; }
+    const observer=new IntersectionObserver(entries=>{
+      if(entries.some(entry=>entry.isIntersecting)) load(true);
+    },{rootMargin:"400px"});
+    if(examples.current) observer.observe(examples.current);
+    return ()=>observer.disconnect();
+  },[hash,ready]);
   return (
     <>
       <section
@@ -340,7 +351,7 @@ export function SelectedTen() {
                       <Icon />
                       {label}
                     </small>
-                    <strong>{name}</strong>
+                    <h3>{name}</h3>
                   </Link>
                   <div className="descr10">
                     <small>{scope}</small>
@@ -415,6 +426,8 @@ export function SelectedTen() {
       <section
         className="deep10"
         id="stories"
+        ref={examples}
+        onFocus={()=>load(true)}
         aria-labelledby="examples-title"
         tabIndex={-1}
       >
@@ -437,13 +450,15 @@ export function SelectedTen() {
             <button
               key={key}
               aria-pressed={key === example}
-              onClick={() => choose(key)}
+              onClick={() => {load(true); choose(key);}}
             >
               {label}
             </button>
           ))}
         </div>
-        <DemoTen key={example} slug={example} home />
+        <Suspense fallback={<p role="status">Loading example…</p>}>
+          {ready ? <DemoTen key={example} slug={example} home /> : <div className="min-h-96" aria-hidden="true" />}
+        </Suspense>
       </section>
       <section id="proof" className="proof10" tabIndex={-1}>
         <div className="row">

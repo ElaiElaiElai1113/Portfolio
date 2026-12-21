@@ -332,13 +332,15 @@ html.dark {
   font-size: 15px;
   color: #ffffffdc;
 }
-.cover10 strong {
+.portfolio .cover10 h3 {
+  font-weight: 700;
+  margin: 0;
   font-size: clamp(27px, 3.15vw, 46px);
   line-height: 1;
   letter-spacing: -0.042em;
   max-width: 66%;
 }
-.cover3 strong {
+.cover3 h3 {
   font-size: clamp(23px, 2.7vw, 39px);
 }
 .descr10 {
@@ -388,8 +390,8 @@ html.dark {
   align-items: center;
   scroll-margin-top: 12px;
 }
-.sim10 h3,
-.portfolio .sim10 h3 {
+.sim10 :is(h2,h3),
+.portfolio .sim10 :is(h2,h3) {
   margin: 12px 0 21px;
   font-size: clamp(24px, 2.3vw, 35px);
   letter-spacing: -0.045em;
@@ -745,7 +747,7 @@ html.dark {
   .portfolio .sim10 {
     padding: 16px;
   }
-  .portfolio .cover10 strong {
+  .portfolio .cover10 h3 {
     font-size: 25px;
   }
 }
@@ -870,7 +872,7 @@ html.dark {
   .portfolio .deep10 .simActions {
     margin-top: 14px;
   }
-  .portfolio .deep10 .sim10 h3 {
+  .portfolio .deep10 .sim10 :is(h2,h3) {
     margin: 8px 0 13px;
   }
   .portfolio .deep10 .simLinks {
@@ -901,10 +903,10 @@ html.dark {
   }
 }
 @media (min-width: 801px) and (max-width: 949px) {
-  .portfolio .cover10 strong {
+  .portfolio .cover10 h3 {
     font-size: 25px;
   }
-  .portfolio .cover10.cover3 strong {
+  .portfolio .cover10.cover3 h3 {
     font-size: 23px;
   }
 }
@@ -933,10 +935,10 @@ html.dark {
   .tiles10 {
     grid-template-columns: 1fr 1fr;
   }
-  .portfolio .cover10 strong {
+  .portfolio .cover10 h3 {
     font-size: 25px;
   }
-  .portfolio .cover10.cover3 strong {
+  .portfolio .cover10.cover3 h3 {
     font-size: 23px;
   }
   .portfolio .cover10 .scene10 {

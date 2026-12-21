@@ -7,8 +7,8 @@
 .portfolio .cover10 .scene10 {
   width: 100%;
 }
-.portfolio .cover3 strong,
-.portfolio .cover5 strong {
+.portfolio .cover3 h3,
+.portfolio .cover5 h3 {
   font-size: clamp(25px, 3vw, 43px);
 }
 .cover4 {
@@ -169,8 +169,8 @@
   .portfolio .mobileFeature p {
     font-size: 16px;
   }
-  .portfolio .cover3 strong,
-  .portfolio .cover5 strong {
+  .portfolio .cover3 h3,
+  .portfolio .cover5 h3 {
     font-size: clamp(23px, 6.8vw, 37px);
   }
   .record10 {

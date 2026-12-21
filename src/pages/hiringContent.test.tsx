@@ -136,12 +136,13 @@ describe("hiring-focused portfolio content", () => {
     );
   });
 
-  it("keeps live examples separate and links to the regression test", () => {
+  it("keeps live examples separate and links to the regression test", async () => {
     renderWithProviders(<UniqueHomePage />);
     const demos = within(
       screen.getByRole("region", { name: /What happens when things go wrong/ }),
     );
-    fireEvent.click(demos.getByText("Apply correction"));
+    fireEvent.click(demos.getByText("Approvals"));
+    fireEvent.click(await demos.findByText("Apply correction"));
     fireEvent.click(demos.getByText("Approve old version"));
     expect(demos.getByRole("status")).toHaveTextContent("Nothing was approved");
     fireEvent.click(demos.getByText("Review changes"));
@@ -161,9 +162,10 @@ describe("hiring-focused portfolio content", () => {
     );
   });
 
-  it("preserves workflow state when opening and closing the archive", () => {
+  it("preserves workflow state when opening and closing the archive", async () => {
     renderWithProviders(<UniqueHomePage />);
-    fireEvent.click(screen.getByText("Apply correction"));
+    fireEvent.click(screen.getByText("Approvals"));
+    fireEvent.click(await screen.findByText("Apply correction"));
     fireEvent.click(screen.getByText("All 23 projects"));
     const filter = screen.getByRole("searchbox");
     fireEvent.change(filter, { target: { value: "timesheet" } });

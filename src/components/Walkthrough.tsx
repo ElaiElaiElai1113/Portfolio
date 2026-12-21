@@ -1,4 +1,4 @@
-import { useImperativeHandle, useRef, useState, type Ref } from "react";
+import { useCallback, useImperativeHandle, useRef, useState, type Ref } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Project } from "@/types/portfolio";
@@ -24,6 +24,11 @@ export function Walkthrough({
   const video = useRef<HTMLVideoElement>(null);
   const [index, setIndex] = useState(0);
   const [failed, setFailed] = useState(false);
+  // An immediate media error can precede mount while a sibling is suspended.
+  const attachPlayer = useCallback((player: HTMLVideoElement | null) => {
+    video.current = player;
+    if (player?.error) setFailed(true);
+  }, []);
   const current = chapters?.[index];
   const reader = showReader && chapters && current;
 
@@ -68,7 +73,7 @@ export function Walkthrough({
       <div className={reader ? "grid items-start gap-5 lg:grid-cols-[1.8fr_1fr]" : ""}>
         <div>
           <video
-            ref={video}
+            ref={attachPlayer}
             id="project-walkthrough"
             controls
             playsInline

@@ -878,6 +878,7 @@ function Scenario({
   if (!data) return null;
   const s = data.states[step];
   const Preview = s.warn ? Info : CheckCircle2;
+  const Heading = home ? "h3" : "h2";
   return (
     <section
       className="sim10"
@@ -890,7 +891,7 @@ function Scenario({
             ? "Concept demo · Sample data"
             : "Browser simulation · Sample data"}
         </small>
-        <h3>{data.title}</h3>
+        <Heading>{data.title}</Heading>
         {key === "internal-operations" && (
           <div className="record10">
             <div>

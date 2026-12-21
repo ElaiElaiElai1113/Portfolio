@@ -499,3 +499,14 @@
     perspective: 1000px;
   }
 }
+
+/* Readable, linkable production content before React starts and without JS. */
+.static-page { max-width: 52rem; padding: 2rem 1.5rem; margin: auto; line-height: 1.65; overflow-wrap: anywhere; }
+.static-page nav, .static-page footer { display: flex; flex-wrap: wrap; gap: .6rem 1.25rem; padding-block: 1rem; }
+.static-page a { text-decoration: underline; text-underline-offset: .2em; }
+.static-page h1 { font-size: clamp(2rem, 6vw, 3.75rem); font-weight: 700; line-height: 1.1; }
+.static-page h2 { font-size: 1.55rem; font-weight: 650; }
+.static-page h3 { font-size: 1.2rem; font-weight: 600; }
+.static-page :is(h1,h2,h3) { margin: 1.6rem 0 .6rem; }
+.static-page :is(p,li) { margin-bottom: .6rem; }
+.static-page pre { overflow-x: auto; }

@@ -39,6 +39,18 @@ it("keeps the chapter reader usable when media fails", () => {
   expect(screen.getByRole("region", { name: "Chapter reader" })).toHaveTextContent("Check saved rates");
 });
 
+it("detects an error that happened before the player mounted", () => {
+  const previous = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, "error");
+  Object.defineProperty(HTMLMediaElement.prototype, "error", {configurable:true, get:()=>({code:4})});
+  try {
+    render(<Walkthrough src="/early.mp4" title="Test" chapters={chapters} showReader />);
+    expect(screen.getByRole("alert")).toHaveTextContent("Video unavailable");
+  } finally {
+    if (previous) Object.defineProperty(HTMLMediaElement.prototype, "error", previous);
+    else Reflect.deleteProperty(HTMLMediaElement.prototype,"error");
+  }
+});
+
 it("restores the latest chapter when selections precede video metadata", () => {
   render(<Walkthrough src="/slow.mp4" title="Test" chapters={chapters} showReader />);
   const video = screen.getByLabelText(/Test walkthrough/) as HTMLVideoElement;
