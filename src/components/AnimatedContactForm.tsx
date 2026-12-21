@@ -164,7 +164,13 @@ export function AnimatedContactForm() {
                   aria-label="Copy manually"
                   readOnly
                   value={contactMessage(form.getValues())}
-                  onFocus={(event) => event.currentTarget.select()}
+                  className="mt-2 scroll-mb-4"
+                  onFocus={({ currentTarget }) => {
+                    currentTarget.select();
+                    if (currentTarget.getBoundingClientRect().bottom > window.innerHeight) {
+                      currentTarget.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+                    }
+                  }}
                 />
               )}
               <p className="mt-3 text-center text-xs text-muted-foreground">

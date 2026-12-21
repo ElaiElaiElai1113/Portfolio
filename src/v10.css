@@ -976,7 +976,7 @@ html.dark {
   .portfolio .cover10.cover3 h3 {
     font-size: 23px;
   }
-  .portfolio .cover10 .scene10 {
+  .portfolio .cover10:not(.cover3) .scene10 {
     transform: translateX(6%);
   }
 }

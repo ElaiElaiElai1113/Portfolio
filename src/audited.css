@@ -12,9 +12,11 @@
   font-size: clamp(25px, 3vw, 43px);
 }
 /* Keep the left edge of the chart beyond the title on narrow cards. */
-.portfolio .cover10.cover3 img.scene10 {
-  transform-origin: left center;
-  scale: 1.08;
+@media (max-width: 380px) {
+  .portfolio .cover10.cover3 img.scene10 {
+    transform-origin: left center;
+    scale: 1.055;
+  }
 }
 .cover4 {
   background: #843318;
