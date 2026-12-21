@@ -1,382 +1,78 @@
 [
   {
-    "id": "leadflow-onboardnow",
-    "slug": "leadflow-onboardnow",
-    "title": "LeadFlow + OnboardNow",
-    "category": "Automation",
-    "summary": "When an agent marks a rental application as Won, OnboardNow creates a tenant portal and queues an invitation. The agent tracks move-in progress in LeadFlow.",
+    "id": "synergize-business-group",
+    "title": "Synergize Business Group",
+    "slug": "synergize-business-group",
+    "summary": "I built a B2B credit marketplace where a buyer, seller and operator each have a role. Available credit is checked when a purchase posts.",
     "role": "Full-stack developer",
-    "delivery_label": "Local demo · Synthetic data",
-    "problem": "The leasing agent already has the renter’s details. Copying them into a second system slows down onboarding, and a failed connection can leave the agent unsure whether an invitation went out.",
-    "solution": "I connected the apps through a PostgreSQL job queue and n8n. OnboardNow uses the lead reference to recognize retries, and LeadFlow shows the status of the original project.",
-    "stack": [
-      "Python",
-      "FastAPI",
-      "PostgreSQL",
-      "n8n",
-      "React",
-      "TypeScript",
-      "Qwen",
-      "CalDAV",
-      "Mailpit",
-      "Playwright"
-    ],
-    "tags": [
-      "Tenant onboarding",
-      "Client onboarding",
-      "CRM integration",
-      "Workflow automation",
-      "Webhooks",
-      "Real estate",
-      "Move-in",
-      "RentalOps"
-    ],
-    "project_state": "demo",
-    "year": 2026,
-    "client_work": false,
-    "featured": false,
-    "featured_order": 8,
-    "status": "published",
-    "cover_image_url": "/assets/projects/leadflow-onboardnow.png",
-    "cover_alt": "LeadFlow pipeline with Kai Lee’s application for Acacia Residences beside the Won column",
-    "source_links": [
-      {
-        "label": "LeadFlow source",
-        "url": "https://github.com/ElaiElaiElai1113/leadflow-rentalops-ai"
-      },
-      {
-        "label": "OnboardNow source",
-        "url": "https://github.com/ElaiElaiElai1113/onboardnow"
-      }
-    ],
-    "demo_video_url": "/assets/projects/leadflow-onboardnow.mp4",
-    "demo_chapters": [
-      {
-        "seconds": 0,
-        "label": "From application to Won",
-        "text": "The agent moves Kai Lee’s approved application to Won."
-      },
-      {
-        "seconds": 4,
-        "label": "OnboardNow creates the portal",
-        "text": "Mailpit captures the invitation locally. No external email is sent."
-      },
-      {
-        "seconds": 8,
-        "label": "The details carry over",
-        "text": "Kai, Acacia Residences and Luis Reyes are already linked."
-      },
-      {
-        "seconds": 12,
-        "label": "Kai picks a time",
-        "text": "Kai requests a Saturday walkthrough and key pickup."
-      },
-      {
-        "seconds": 17,
-        "label": "Confirm the arrangements",
-        "text": "Kai uploads sample notes and confirms both items for Luis to verify."
-      },
-      {
-        "seconds": 22,
-        "label": "Luis reviews the plan",
-        "text": "Approving the draft starts folder and calendar setup."
-      },
-      {
-        "seconds": 26,
-        "label": "Verify the lease and key collection",
-        "text": "Luis checks both arrangements and completes three tasks on the local calendar."
-      },
-      {
-        "seconds": 32,
-        "label": "Hand off to the leasing team",
-        "text": "Once the calendar is current, Luis can finish onboarding and notify the team locally."
-      },
-      {
-        "seconds": 39,
-        "label": "Ready for move-in",
-        "text": "All three tasks are complete. The result appears on Kai’s original inquiry."
-      }
-    ],
-    "case_study_why": "A successful application should start the tenant’s next step without asking either person to repeat information.",
-    "case_study_contributions": [
-      "Connected the Won stage to a tenant portal, an invitation and a move-in checklist.",
-      "Built a progress view that keeps the tenant’s private link out of LeadFlow.",
-      "Tested concurrent requests and replayed a failed conversion after restarting OnboardNow."
-    ],
-    "case_study_md": "## One less form to fill in\n\nLuis Reyes already knows who applied for Acacia Residences. When he moves Kai Lee’s application to Won, the tenant, home and assigned agent carry over to OnboardNow. Kai can start with the first unanswered question — when would a walkthrough and key pickup work?\n\n## What happens after Won?\n\nI made LeadFlow save the stage change and queue the onboarding job in one PostgreSQL transaction. A worker checks the details returned by n8n and sends them to OnboardNow. The receiving app creates one project per lead reference and queues the invitation in the same transaction. Closed inquiries stay closed.\n\n## Where the agent steps in\n\nKai requests a Saturday walkthrough and uploads sample notes. A local Qwen model drafts a brief. Luis checks the plan and welcome email before the system creates folders and calendar tasks. He verifies the lease and key arrangements, completes three tasks and waits for the calendar to sync. LeadFlow then shows the result on Kai’s original inquiry.\n\n## What if the connection fails?\n\nI stopped OnboardNow during a conversion. LeadFlow kept the lead Won through three failed delivery attempts. After I restarted the service, replaying the same job produced one project and one invitation. In a separate test, five simultaneous requests for the same lead also produced one project and one invitation job.\n\n## Demo scope\n\nI tested both apps locally with fictional tenant data. Mailpit captured all email, and Radicale stored the calendar tasks. No external email was sent. The demo does not sign leases, change property availability or host a public tenant portal."
-  },
-  {
-    "id": "onboardnow",
-    "slug": "onboardnow",
-    "title": "OnboardNow",
-    "category": "Automation",
-    "summary": "I built a client portal and agency dashboard that turn a brief into a kickoff checklist and follow up only on missing items.",
-    "role": "Full-stack developer",
-    "delivery_label": "Local demo · Synthetic data",
-    "problem": "A client can send a brief and files while the agency still lacks access to key accounts. Generic follow-ups ask for the same things twice.",
-    "solution": "I built a shared checklist that separates what the client says they shared from what the agency has verified. A worker prepares reminders and waits for calendar updates before handoff.",
-    "stack": [
-      "React",
-      "TypeScript",
-      "Python",
-      "FastAPI",
-      "PostgreSQL",
-      "n8n",
-      "Qwen",
-      "CalDAV",
-      "Mailpit",
-      "Playwright"
-    ],
-    "tags": [
-      "Client onboarding",
-      "Agency",
-      "AI",
-      "Workflow automation",
-      "Reminders",
-      "Project management"
-    ],
-    "project_state": "demo",
-    "year": 2026,
-    "client_work": false,
-    "featured_order": 11,
-    "featured": false,
-    "status": "published",
-    "cover_image_url": "/assets/projects/onboardnow.png",
-    "cover_alt": "Forma Studio dashboard showing onboarding stages, progress and pending approvals",
-    "repo_url": "https://github.com/ElaiElaiElai1113/onboardnow",
-    "demo_video_url": "/assets/projects/onboardnow.mp4",
-    "demo_chapters": [
-      {
-        "seconds": 0,
-        "label": "From first brief to kickoff",
-        "text": "See how Forma Studio onboards Kiln & Pine, a fictional ceramics shop."
-      },
-      {
-        "seconds": 4,
-        "label": "Prevent duplicate templates",
-        "text": "The name “Store launch” is taken. A second checklist cannot use the same name."
-      },
-      {
-        "seconds": 10,
-        "label": "Use the existing store launch plan",
-        "text": "Nina gets a client portal. Lea manages the project."
-      },
-      {
-        "seconds": 15,
-        "label": "Share the project brief",
-        "text": "Nina describes the tableware launch and who she wants to reach."
-      },
-      {
-        "seconds": 19,
-        "label": "Upload assets and report access",
-        "text": "Nina uploads brand notes and marks Shopify as shared."
-      },
-      {
-        "seconds": 24,
-        "label": "Review the AI draft",
-        "text": "Lea adds a detail to the Qwen brief and approves the welcome email."
-      },
-      {
-        "seconds": 29,
-        "label": "Set up the workspace",
-        "text": "Approval creates three folders, three calendar tasks and two local emails."
-      },
-      {
-        "seconds": 33,
-        "label": "Follow up on missing access",
-        "text": "Lea verifies Shopify. Two permissions remain."
-      },
-      {
-        "seconds": 37,
-        "label": "Check the captured reminder",
-        "text": "The receipt matches this email. Only Meta Ads and Google Analytics are listed."
-      },
-      {
-        "seconds": 41,
-        "label": "Update the portal",
-        "text": "Nina marks both accounts as shared."
-      },
-      {
-        "seconds": 44,
-        "label": "Verify access and complete the checklist",
-        "text": "Lea confirms both permissions. Each completed task updates the calendar."
-      },
-      {
-        "seconds": 52,
-        "label": "Simulate a calendar outage",
-        "text": "The sync fails three times. Kickoff waits."
-      },
-      {
-        "seconds": 55,
-        "label": "Retry the failed sync",
-        "text": "Calendar recovery unlocks handoff without repeating setup."
-      },
-      {
-        "seconds": 59,
-        "label": "Ready for kickoff",
-        "text": "n8n prepares a handoff notice for the team’s local inbox."
-      },
-      {
-        "seconds": 63,
-        "label": "Five local services powered this demo",
-        "text": "PostgreSQL, n8n, Qwen, Radicale and Mailpit ran locally. Cloud connections stayed off."
-      }
-    ],
-    "case_study_why": "A project is ready for kickoff when the team has the files, permissions and plan it needs to start work.",
-    "case_study_contributions": [
-      "Built separate client and agency screens for intake, file uploads and access checks.",
-      "Connected three n8n workflows to PostgreSQL, a local Qwen model, a CalDAV calendar and Mailpit.",
-      "Tested concurrent updates, duplicate submissions and recovery from a failed calendar sync."
-    ],
-    "case_study_md": "## What was still missing?\n\nNina at Kiln & Pine wants to launch a ceramics store. She uploads brand notes and marks Shopify access as shared. Lea, the agency lead, checks the permission herself. The next reminder asks only for Meta Ads and Google Analytics.\n\n## From brief to checklist\n\nI gave each service a reusable onboarding template. OnboardNow catches duplicate names so the team can pick the right checklist. Qwen drafts the brief locally. Lea adds a detail about the six-piece launch collection and approves the welcome email. The worker creates three project folders, syncs three calendar tasks and captures two messages in Mailpit.\n\n## When a client replies mid-reminder\n\nThe worker checks the outstanding items again after n8n drafts a reminder. If a client has just shared access, it discards the outdated text and prepares a new message for any remaining items. The receipt shows the email Mailpit actually captured.\n\n## What happens when the calendar fails?\n\nThe video shows a simulated outage. After three failed attempts, kickoff stays locked. Lea retries just the failed sync. Once all three calendar entries show completion, she can hand the project to the team without sending another welcome email.\n\n## A second use for the portal\n\nI added a leasing workspace that receives Won applications from LeadFlow. Each tenant gets a move-in checklist, and the original agent can follow progress in LeadFlow.\n\n## Demo scope\n\nI tested the workflow locally with fictional data. PostgreSQL, n8n, Qwen, Radicale and Mailpit ran locally. Google Drive, ClickUp and Slack adapters were tested with simulated responses. Account access is verified manually. No customer received an email."
-  },
-  {
-    "id": "leadflow-ai",
-    "slug": "leadflow-ai",
-    "title": "LeadFlow",
-    "category": "Automation",
-    "additional_categories": ["AI"],
-    "summary": "I connected RentalOps to a leasing dashboard. A renter can save an inquiry during a CRM outage, and agents can start onboarding when an application succeeds.",
-    "role": "Full-stack developer",
-    "delivery_label": "Local demo · Synthetic data",
-    "problem": "A leasing agent needs the property, renter preferences and viewing request in one place. Repeated submissions or a failed sync can leave duplicate records or missing follow-ups.",
-    "solution": "I save each confirmed inquiry and its pending automation in one PostgreSQL transaction. A Python worker calls n8n and records the result so an agent can inspect or retry it.",
-    "stack": [
-      "Python",
-      "FastAPI",
-      "n8n",
-      "PostgreSQL",
-      "React",
-      "TypeScript",
-      "Qwen",
-      "Docker",
-      "Playwright"
-    ],
-    "tags": [
-      "RentalOps",
-      "CRM",
-      "webhooks",
-      "AI",
-      "workflow automation",
-      "real estate"
-    ],
-    "project_state": "demo",
-    "year": 2026,
-    "client_work": false,
-    "featured_order": 3,
-    "featured": true,
-    "status": "published",
-    "cover_image_url": "/assets/projects/leadflow-ai.jpg",
-    "cover_alt": "LeadFlow pipeline showing rental inquiries grouped by stage",
-    "repo_url": "https://github.com/ElaiElaiElai1113/leadflow-rentalops-ai",
-    "demo_video_url": "/assets/projects/leadflow-ai.mp4",
-    "demo_chapters": [
-      {
-        "seconds": 4,
-        "label": "Search",
-        "text": "A renter needs parking and a pet-friendly home under ₱20,000 a month."
-      },
-      {
-        "seconds": 11,
-        "label": "Consent",
-        "text": "The renter chooses Palma Studio and reviews the inquiry before saving."
-      },
-      {
-        "seconds": 14,
-        "label": "Intake",
-        "text": "One database transaction saves the inquiry and queues the automation."
-      },
-      {
-        "seconds": 17,
-        "label": "Handoff",
-        "text": "Qwen summarizes the request. n8n routes it to an agent and prepares a draft."
-      },
-      {
-        "seconds": 23,
-        "label": "Approval",
-        "text": "The agent checks the reply and approves a local preview. No email leaves the demo."
-      },
-      {
-        "seconds": 29,
-        "label": "Calendar",
-        "text": "A reservation holds the home and the agent for the same time slot."
-      },
-      {
-        "seconds": 37,
-        "label": "Pipeline",
-        "text": "The inquiry moves to Viewing. Each card links back to its history."
-      },
-      {
-        "seconds": 41,
-        "label": "Reliability",
-        "text": "What happens if a CRM sync fails? This test interrupts three consecutive attempts. Retries wait progressively longer. An unresolved failure goes to an operator."
-      },
-      {
-        "seconds": 55,
-        "label": "Recovery",
-        "text": "Replay reuses the same event and updates the existing deal. The completed run shows its n8n execution number and the matching lead reference."
-      },
-      {
-        "seconds": 66,
-        "label": "Verified",
-        "text": "One inquiry, one viewing and a record of each attempt. All data is fictional."
-      }
-    ],
-    "case_study_why": "A renter should only have to register once, even if an integration fails while an agent is arranging a viewing.",
-    "case_study_contributions": [
-      "Built nine local n8n workflows, including a handoff from LeadFlow to OnboardNow.",
-      "Built a leasing dashboard for reply review, viewing reservations and failed runs.",
-      "Tested duplicate submissions, competing reservations and replay after an outage."
-    ],
-    "case_study_md": "## From a search to a viewing\n\nA renter asks RentalOps for a pet-friendly home with parking. After they confirm interest, the leasing agent sees the property, search preferences and request together. A local Qwen model summarizes the selected request. The draft uses rent and lease terms from the listing. An agent reviews it before it enters the local outbox.\n\n## What happens when the CRM goes offline?\n\nThe inquiry and pending job commit together in PostgreSQL. A worker sends the event to n8n. If the sync fails three times, the dashboard offers a replay. It reuses the inquiry reference and reads the latest stage, so retrying a sync cannot overwrite a newer viewing with an older status.\n\n## How I tested it\n\nFour simultaneous confirmations produced one inquiry and one intake job. Two requests for the same viewing slot produced one reservation. The video shows a simulated CRM outage, the retry history and the recovered deal.\n\n## From viewing to move-in\n\nThe original walkthrough covers inquiry and viewing management. I added a ninth workflow that starts tenant onboarding when the agent marks an application as Won.\n\n## Demo boundaries\n\nThe application runs locally with fictional Davao listings and contacts. The model, PostgreSQL database and n8n executions are real. CRM records, calendar entries and messages stay in the demo. No email goes to a tenant."
-  },
-  {
-    "id": "easydrive-ecosystem",
-    "title": "EasyDrive Ecosystem",
-    "slug": "easydrive-ecosystem",
-    "summary": "I added checks for duplicate and incomplete vehicle listings during inventory sync and wrote Playwright tests for dealer appointments.",
-    "role": "Full-Stack Developer",
-    "problem": "A stock number alone can match two listings from different source URLs. Matching on that number can merge the wrong vehicles during an inventory update.",
-    "solution": "I added checks for missing data and duplicate records. A regression test covers listings that share a stock number but come from different URLs.",
-    "category": "Business Systems",
-    "project_state": "live-product",
+    "problem": "Participating businesses needed a trusted way to exchange value without relying entirely on cash, while administrators needed controlled membership, clear credit rules, and an auditable operating record.",
+    "solution": "Built an invite-only B2B platform with member and administrator roles, private offers, industry discovery, credit calculations, atomic ledger adjustments and retry-safe membership approval.",
+    "category": "SaaS",
+    "project_state": "client-work",
     "year": 2026,
     "client_work": true,
-    "stack": ["Next.js", "React", "TypeScript", "Supabase", "Stripe", "TanStack", "Playwright"],
-    "tags": ["Automotive", "Fintech", "Marketplace", "Dealer Operations", "Lead Automation"],
-    "featured_order": 4,
-    "featured": false,
+    "stack": [
+      "React",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "Serverless Functions",
+      "Playwright"
+    ],
+    "tags": [
+      "B2B",
+      "Credit Network",
+      "Private Marketplace",
+      "RBAC",
+      "Ledger"
+    ],
+    "featured_order": 1,
+    "featured": true,
     "status": "published",
-    "cover_image_url": "/assets/projects/easydrive-canada-cover.jpg",
-    "live_url": "https://easydrivecanada.com/",
-    "media": [
+    "cover_image_url": "/assets/projects/synergize-cover.jpg",
+    "live_url": "https://synergize-business-group.vercel.app/",
+    "media": [],
+    "case_study_meta": [
       {
-        "id": "easydrive-finance-funnel",
-        "type": "image",
-        "url": "/assets/projects/easydrive-finance-funnel.jpg",
-        "caption": "EasyDrive Finance vehicle-first pre-approval funnel",
-        "sort_order": 1
+        "label": "Role",
+        "value": "Full-stack developer"
+      },
+      {
+        "label": "Product",
+        "value": "Invite-only B2B credit network"
+      },
+      {
+        "label": "Status",
+        "value": "Client work in production"
+      },
+      {
+        "label": "Year",
+        "value": "2026"
       }
     ],
     "case_study_takeaways": [
-      "A stock number can refer to more than one listing.",
-      "Tests cover both inventory synchronization and appointment management."
+      "Turned a non-cash exchange model into understandable member workflows.",
+      "A matching adjustment key returns the original entry. A second purchase completion is refused.",
+      "Separated public discovery, private offers, member access, and administration."
     ],
-    "case_study_why": "Dealers rely on the inventory record when they follow up with a buyer. An incorrect match can attach an update to the wrong vehicle.",
+    "case_study_why": "Shows the ability to model financial-like rules, permissions, and auditability in a production B2B platform.",
     "case_study_contributions": [
-      "Added checks for duplicate and incomplete vehicle records.",
-      "Wrote Playwright tests for appointment management."
+      "Designed the application architecture, data model, and role boundaries.",
+      "Built private membership, offers, credit operations, and administration.",
+      "Added migration-backed invariants and automated unit and browser tests."
     ],
-    "case_study_md": "## Two listings, one stock number\n\nEasyDrive Canada lets customers browse vehicles and contact a dealership. [EasyDrive Finance](https://easydrivefinance.ca/) handles financing inquiries. My work included inventory synchronization and dealer appointment management.\n\n## Inventory matching\n\nConsider two listings that share a stock number but have different source URLs. If the sync treats the number as a unique identifier, an update could overwrite the wrong listing. I added checks for duplicate and incomplete records. A regression test verifies that the shared stock number alone cannot trigger a match.\n\n## Appointment testing\n\nI wrote Playwright tests for the appointment workflow. This let me check what staff could do in the browser alongside the checks on inventory data."
+    "case_study_md": "# Synergize Business Group\n\n## Overview\n\nSynergize is an invite-only B2B credit network where businesses earn credit from idle capacity and spend it with other members. I delivered the full-stack product from public positioning through private operations.\n\n## Business Problem\n\nA credit network needs more than a directory: membership must be controlled, balances trustworthy, private offers private, and every adjustment operationally explainable.\n\n## Solution\n\nI built invite requests, member access, private offerings, industry discovery, a value calculator, administrative tools, and an auditable credit ledger.\n\n## Key Workflows\n\nProspects request an invitation; approved members discover businesses and offers and exchange credit. Administrators manage members, offers, balances, and exceptions.\n\n## Architecture and Integrations\n\nThe React and TypeScript application uses Supabase and PostgreSQL, serverless endpoints for privileged actions, SQL migrations for business rules, and automated browser coverage.\n\n## Reliability and Security\n\nRole checks protect private surfaces. The database locks the accepted purchase and both member records before checking available credit. One operation records the buyer debit, seller credit and separate fee entry. A second completion is rejected.\n\nFor an administrative correction, the form retains a request key. After an uncertain save, the operator can refresh and check the ledger. A matching retry returns the same entry. Reusing the key with a changed amount returns a conflict.\n\n## Challenges and Trade-offs\n\nThe challenge was making a financial-like system approachable while preserving strict invariants. I kept member language simple and concentrated complexity in tested server operations.\n\n## Outcome\n\nIn an isolated PostgreSQL test, two 80-credit purchases competed for 100 available credits. Only one purchase posted. The buyer had 20 credits left, and the second request stayed accepted for follow-up.\n\n## Further development\n\nOn a separate development branch I modeled membership history and added checks for member and administrator roles. These changes are separate from the marketplace workflow shown here."
   },
   {
     "id": "draft-recovery",
     "slug": "canopy",
     "title": "Canopy",
     "category": "SaaS",
-    "additional_categories": ["AI"],
+    "additional_categories": [
+      "AI"
+    ],
     "source_label": "View demo code",
-    "summary": "I built course publishing, lesson search and progress tracking on a team. I created Canopy independently to demonstrate AI retrieval, permissions and recovery with fictional learners.",
+    "summary": "On a learning platform team, I worked on lesson search, progress tracking and voice playback. I built Canopy independently to demonstrate retrieval, access rules and safe retries with sample learners.",
     "role": "Full-stack developer",
     "problem": "What happens when an AI advisor invents a number, a learner lacks access to a source or a save succeeds without a reply?",
     "solution": "I tested model output against recorded facts, filtered sources before ranking and checked receipts before repeating work. Explore those decisions in the independent lab.",
@@ -408,8 +104,8 @@
     "status": "published",
     "cover_image_url": "/assets/projects/canopy.jpg",
     "cover_alt": "Canopy field school, a local AI and PostgreSQL demonstration",
-    "case_study_md": "## My part in the platform\n\nOn a shared product team, I built the first course management workflow, from the database schema and permission policies through the admin editor to published lessons and learner progress. Teammates also worked on the classroom, onboarding, AI features and releases. The engineering examples below cover my contributions.\n\n## Faster search with the same access rules\n\nA search spent much of its time parsing long lessons. I precomputed separate PostgreSQL text vectors for matching and ranking. This trades additional storage and work on each content change for less parsing during reads.\n\nI compared query plans and matched responses from the hosted portal. Eight administrator timings per version showed a lower mean after the change. The sampled results matched, including learner checks, and signed-out requests stayed blocked. The small sample tells us little about tail latency or typical learner experience.\n\n## AI retrieval and review\n\nI implemented an earlier document retrieval pipeline that parsed transcripts, grouped passages, embedded text and matched approved sources. I added citation checks and a way to show supporting excerpts. The product evolved and that implementation was later replaced. Course search used a separate full-text path.\n\nI also worked on editable onboarding suggestions, fallback questions, local evaluation and scheduled coaching. I tested interrupted input with simulated browser speech. The coaching work included scheduling, member-only records, usage limits and reminders. I do not claim production adoption for these experiments.\n\n## Testing a model against evidence\n\nI built a workflow that tied advice to saved worksheets. I tested a real model with fictional cases in a controlled production check, including a missing record and a mismatch between a target and an observed rate. The tests checked specific decisions. They could not certify every sentence.\n\nIn Canopy I gave a local model those types of problems with new data. It reported 60% twice for two attendance records. The first was four out of ten. My grader compared the proposed rates, source and decision separately. For reports I compute both rates in code and limit the model to choosing a follow-up.\n\n## What happens after an interrupted run\n\nI built guided agent briefs, saved source snapshots, role-based controls and recovery for an unconfirmed run. In the public lab I simulate a lost response after commit. An opaque request ID lets a learner look up the matching result after reload without sending the prompt again.\n\n## Voice and media\n\nI implemented server-side accounting for voice sessions. I tested competing reservations and duplicate settlement locally against PostgreSQL. These checks did not establish live charging. In separate shared audio rooms, I worked on media access and playback recovery. I also handled delayed image jobs, invalid provider responses and saved revisions.\n\nCanopy uses fictional minutes, generated test signals between local WebRTC peers and a canvas renderer. It separates successful transport from decoded media and keeps late results out of a newer preview.\n\n## Integration failures\n\nI worked on replay protection for incoming events and avoided resending feedback when delivery was uncertain. I tested billing changes in a sandbox. A sandbox purchase cannot establish live payment readiness.\n\n## The ambiguous save\n\nImagine editing a plan on a phone. You tap Save, the connection drops, and the editor still holds your changes. A second tap could repeat a successful write. Discarding the draft could erase the only copy.\n\n## What I tested\n\nI checked how the editor recovered when writes overlapped and when the account changed during a save. A late reply from the previous account must never replace the current member’s draft. I also tested denied writes with PostgreSQL row-level security.\n\n## Verification\n\nSix local database checks passed, alongside phone and desktop browser checks. The team merged the fix into development. These checks establish local behavior, without estimating how often members lost work in production.\n\n## Coaching and automation\n\nI worked on role-specific assistants, versioned studio drafts, saved business context and reports tied to supplied metrics. I also contributed to a limited pilot with labeled AI replies on fictional posts. The scheduled coaching flow included ownership checks, time zones, turn limits, costs, notifications and recovery after interrupted saves. The weekly flow was tested in development. I contributed to particular parts of the product alongside people who owned other surfaces.\n\n## What the video shows\n\nI built Canopy from scratch for a fictional field school. On my machine, a local Qwen model created embeddings and generated answers, invitations and coaching suggestions. The browser sends a question to a Node.js API. PostgreSQL limits access to approved material before ranking, and the API checks the returned passage number.\n\nThe walkthrough also covers assisted onboarding, outreach drafts, coaching, asynchronous media, publishing, a peer reply, approval and account isolation. The delivery connectors and billing events are simulations. No client footage or client code appears here.\n\nThe PostgreSQL lab demonstrates idempotent request replay. The original recovery path verified the saved result with a read. The public code demonstrates my approach to these engineering problems without exposing the private implementation.",
-    "featured_order": 1,
+    "case_study_md": "## My part in the platform\n\nOn a shared product team, I built the first course management workflow, from the database schema and permission policies through the admin editor to published lessons and learner progress. Teammates also worked on the classroom, onboarding, AI features and releases. The engineering examples below cover my contributions.\n\n## Faster search with the same access rules\n\nA search spent much of its time parsing long lessons. I precomputed separate PostgreSQL text vectors for matching and ranking. This trades additional storage and work on each content change for less parsing during reads.\n\nI compared search results and checked which published lessons each learner could access. The independent demo makes that permission boundary visible.\n\n## AI retrieval and review\n\nI implemented an earlier document retrieval pipeline that parsed transcripts, grouped passages, embedded text and matched approved sources. I added citation checks and a way to show supporting excerpts. The product evolved and that implementation was later replaced. Course search used a separate full-text path.\n\nI also worked on editable onboarding suggestions, fallback questions, local evaluation and scheduled coaching. I tested interrupted input with simulated browser speech. The coaching work included scheduling, member-only records, usage limits and reminders. I do not claim production adoption for these experiments.\n\n## Testing a model against evidence\n\nI built a workflow that tied advice to saved worksheets. I tested a real model with fictional cases in a controlled production check, including a missing record and a mismatch between a target and an observed rate. The tests checked specific decisions. They could not certify every sentence.\n\nIn Canopy I gave a local model those types of problems with new data. It reported 60% twice for two attendance records. The first was four out of ten. My grader compared the proposed rates, source and decision separately. For reports I compute both rates in code and limit the model to choosing a follow-up.\n\n## What happens after an interrupted run\n\nI built guided agent briefs, saved source snapshots, role-based controls and recovery for an unconfirmed run. In the public lab I simulate a lost response after commit. An opaque request ID lets a learner look up the matching result after reload without sending the prompt again.\n\n## Voice and media\n\nI implemented server-side accounting for voice sessions. I tested competing reservations and duplicate settlement locally against PostgreSQL. These checks did not establish live charging. In separate shared audio rooms, I worked on media access and playback recovery. I also handled delayed image jobs, invalid provider responses and saved revisions.\n\nCanopy uses fictional minutes, generated test signals between local WebRTC peers and a canvas renderer. It separates successful transport from decoded media and keeps late results out of a newer preview.\n\n## Integration failures\n\nI worked on replay protection for incoming events and avoided resending feedback when delivery was uncertain. I tested billing changes in a sandbox. A sandbox purchase cannot establish live payment readiness.\n\n## The ambiguous save\n\nImagine editing a plan on a phone. You tap Save, the connection drops, and the editor still holds your changes. A second tap could repeat a successful write. Discarding the draft could erase the only copy.\n\n## What I tested\n\nI checked how the editor recovered when writes overlapped and when the account changed during a save. A late reply from the previous account must never replace the current member’s draft. I also tested denied writes with PostgreSQL row-level security.\n\n## Verification\n\nLocal checks covered competing edits and missing confirmations. The team merged the fix into development. These checks establish local behavior, without estimating how often members lost work in production.\n\n## Coaching and automation\n\nI worked on role-specific assistants, versioned studio drafts, saved business context and reports tied to supplied metrics. I also contributed to a limited pilot with labeled AI replies on fictional posts. The scheduled coaching flow included ownership checks, time zones, turn limits, costs, notifications and recovery after interrupted saves. The weekly flow was tested in development. I contributed to particular parts of the product alongside people who owned other surfaces.\n\n## What the video shows\n\nI built Canopy from scratch for a fictional field school. On my machine, a local Qwen model created embeddings and generated answers, invitations and coaching suggestions. The browser sends a question to a Node.js API. PostgreSQL limits access to approved material before ranking, and the API checks the returned passage number.\n\nThe walkthrough also covers assisted onboarding, outreach drafts, coaching, asynchronous media, publishing, a peer reply, approval and account isolation. The delivery connectors and billing events are simulations. No client footage or client code appears here.\n\nThe PostgreSQL lab demonstrates idempotent request replay. The original recovery path verified the saved result with a read. The public code demonstrates my approach to these engineering problems without exposing the private implementation.",
+    "featured_order": 2,
     "delivery_label": "Team contribution · Independent demo",
     "repo_url": "https://github.com/ElaiElaiElai1113/canopy-learning-lab",
     "demo_video_url": "/assets/projects/canopy.mp4",
@@ -647,62 +343,556 @@
     ]
   },
   {
-    "id": "ai-onboarding",
-    "slug": "ai-onboarding",
-    "title": "Conversational onboarding",
-    "category": "AI",
-    "summary": "I helped build an onboarding interview that turns answers into editable profiles, goals and suggested next steps.",
-    "role": "Full-Stack Developer · Team contribution",
-    "problem": "A member may know what they want to do but struggle to write a profile from scratch. Speech input also introduces errors that can change the meaning of an answer.",
-    "solution": "I worked on follow-up questions, editable suggestions and recovery after interrupted input. Members could correct the assistant before accepting a profile.",
+    "id": "internal-operations",
+    "slug": "internal-operations",
+    "title": "Operations & reporting",
+    "year": 2026,
+    "date_label": "2026",
+    "category": "Business Systems",
+    "additional_categories": [
+      "Automation"
+    ],
+    "role": "Full-stack developer",
+    "delivery_label": "Private client work · Anonymized",
+    "summary": "I built tools for timesheet approvals, KPI corrections and Shopify signup reporting. Try reviewing a timesheet after someone changes it.",
+    "problem": "A manager might approve a record from last week while a newer correction is waiting. A dashboard refresh can also arrive before a signup import finishes.",
+    "solution": "I tied each approval to its submission, checked who could correct earlier KPI entries and reconciled incoming Shopify receipts with signup records.",
     "stack": [
-      "Conversational AI",
-      "Speech input",
-      "Browser testing"
+      "React",
+      "TypeScript",
+      "PostgreSQL",
+      "Supabase",
+      "Shopify"
     ],
     "tags": [
-      "Canopy",
-      "Learning platform",
-      "Membership platform"
+      "timesheets",
+      "approval",
+      "internal tools",
+      "KPI",
+      "reconciliation",
+      "payroll",
+      "analytics",
+      "reporting",
+      "operations"
     ],
     "project_state": "client-work",
-    "year": 2026,
     "client_work": true,
-    "featured_order": 5,
-    "featured": false,
     "status": "published",
-    "cover_image_url": "/assets/projects/ai-onboarding.svg",
-    "cover_alt": "Editable onboarding example",
-    "case_study_md": "## Start with the member’s words\n\nConsider a new member who wants to teach photography. A follow-up question about their audience can distinguish teaching beginners from coaching professionals. That distinction changes the suggested bio and first action.\n\n## Keep suggestions editable\n\nI helped build the review step so the member could revise their goal and approve the wording. I also worked on recovery when transcription or saving stopped partway through.\n\n## What we verified\n\nWe exercised goal changes, profile approval and save recovery in synthetic browser sessions on phone and desktop layouts. The team merged the interview into development. Physical microphone behavior remained unverified."
+    "cover_image_url": "/assets/projects/internal-operations.svg",
+    "cover_alt": "Operations & reporting · Illustrated sample workflow",
+    "case_study_md": "## Review the right submission\n\nA manager opens a 36-hour timesheet. While it is open, a teammate corrects it to 38. Saving the older view would approve hours the manager never checked. I kept earlier pay periods in the review queue and checked the submission again at approval.\n\n## Who can correct a number?\n\nI added checks for the metric owner and the person who recorded an earlier entry. Managers can review corrections. I also worked on parallel project tasks, preserving drafts and detecting conflicting saves.\n\n## Follow a signup into a report\n\nI reconciled Shopify form receipts with subscriber records and added first-ad attribution to signup reports. The example uses an interrupted refresh to show why a partial list should never replace the last complete count.\n\n## What you can try\n\nAll names, hours, counts and screens in this walkthrough are illustrative. The client’s records and internal dashboard stay private.",
+    "featured": true,
+    "featured_order": 3
   },
   {
-    "id": "ai-evaluation",
-    "slug": "ai-evaluation",
-    "title": "Testing AI scripts",
-    "category": "AI",
-    "summary": "I helped evaluate 45 AI workflows offline and refine seven prompts. One test caught a script that sounded complete but ran short.",
-    "role": "Full-Stack Developer · Team contribution",
-    "problem": "Timing instructions changed the output of a script generator. Counting headings and production notes as speech could hide a short script.",
-    "solution": "I added a spoken-word check that excluded production directions. A timed example fell short at 468 words. A reviewed replay reached 524.",
+    "id": "easydrive-ecosystem",
+    "title": "EasyDrive Ecosystem",
+    "slug": "easydrive-ecosystem",
+    "summary": "I built dealer inventory imports, appointment APIs and fleet finance quotes. I also connected insurance inquiries to the dealership’s lead system.",
+    "role": "Full-Stack Developer",
+    "problem": "A stock number alone can match two listings from different source URLs. Matching on that number can merge the wrong vehicles during an inventory update.",
+    "solution": "I added checks for missing data and duplicate records. A regression test covers listings that share a stock number but come from different URLs.",
+    "category": "Business Systems",
+    "project_state": "live-product",
+    "year": 2026,
+    "client_work": true,
     "stack": [
-      "Prompt evaluation",
-      "Output validation",
-      "Offline testing"
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Supabase",
+      "Stripe",
+      "TanStack",
+      "Playwright"
     ],
     "tags": [
-      "Canopy",
-      "Learning platform",
-      "Membership platform"
+      "Automotive",
+      "Fintech",
+      "Marketplace",
+      "Dealer Operations",
+      "Lead Automation"
     ],
+    "featured_order": 4,
+    "featured": true,
+    "status": "published",
+    "cover_image_url": "/assets/projects/easydrive-canada-cover.jpg",
+    "live_url": "https://easydrivecanada.com/",
+    "media": [
+      {
+        "id": "easydrive-finance-funnel",
+        "type": "image",
+        "url": "/assets/projects/easydrive-finance-funnel.jpg",
+        "caption": "EasyDrive Finance vehicle-first pre-approval funnel",
+        "sort_order": 1
+      }
+    ],
+    "case_study_takeaways": [
+      "A stock number can refer to more than one listing.",
+      "Tests cover both inventory synchronization and appointment management."
+    ],
+    "case_study_why": "Dealers rely on the inventory record when they follow up with a buyer. An incorrect match can attach an update to the wrong vehicle.",
+    "case_study_contributions": [
+      "Batched vehicle imports, handled conflicting identifiers and logged synchronization runs.",
+      "Built appointment APIs with scheduling conflict checks and Playwright coverage.",
+      "Implemented monthly and biweekly quotes, including optional protection costs."
+    ],
+    "case_study_md": "## Two listings, one stock number\n\nEasyDrive Canada lets customers browse vehicles and contact a dealership. [EasyDrive Finance](https://easydrivefinance.ca/) handles financing inquiries. My work included inventory synchronization and dealer appointment management.\n\n## Inventory matching\n\nConsider two listings that share a stock number but have different source URLs. If the sync treats the number as a unique identifier, an update could overwrite the wrong listing. I added checks for duplicate and incomplete records. A regression test verifies that the shared stock number alone cannot trigger a match.\n\n## Appointment testing\n\nI wrote Playwright tests for the appointment workflow. This let me check what staff could do in the browser alongside the checks on inventory data.\n\n## When the feed stops early\n\nA partially loaded inventory cannot establish which cars sold. The sync only flags absent vehicles after a complete listing run. It also checks for manual edits made since the previous sync.\n\n## Three connected workflows\n\nI added quote forwarding and email notifications for insurance leads. On an earlier finance build I added lead qualification and required confirmation of spreadsheet delivery. That server workflow belongs to the earlier version.\n\n## After the import\n\nI worked on appointment scheduling, settlement calculations for trade-in liens and quote comparisons. The examples illustrate a booking collision and a payment schedule using sample values."
+  },
+  {
+    "id": "stadiops",
+    "slug": "stadiops",
+    "title": "Stadiops",
+    "date_label": "April – September 2026",
+    "category": "Business Systems",
+    "summary": "I worked on group bookings, coach schedules and package management. I fixed a bug that could book the account owner instead of a dependent.",
+    "role": "Software Developer · Three-person development team",
+    "problem": "Participant selection had to distinguish an owner from a dependent even when their IDs matched. A mistaken selection could carry through checkout.",
+    "solution": "I kept the participant type with the ID through checkout and added a regression test. I also built controls for coach availability and package adjustments.",
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Laravel API",
+      "Playwright"
+    ],
+    "tags": [],
     "project_state": "client-work",
     "year": 2026,
     "client_work": true,
-    "featured_order": 6,
+    "featured": true,
+    "status": "published",
+    "cover_image_url": "/assets/projects/stadiops.svg",
+    "cover_alt": "Booking example with matching IDs and distinct participants",
+    "case_study_md": "## A booking for the wrong person\n\nConsider an account owner with ID 42 and a dependent with ID 42. The number alone cannot identify the intended participant. The selection must preserve which type of participant the customer chose.\n\n## My contribution\n\nI implemented participant selection in a Next.js client connected to a Laravel API. I fixed the overlapping-ID case and added a regression test to cover it.\n\n## Working with the team\n\nI contributed Playwright coverage for administrative workflows and delivered changes through pull requests in a three-developer team. The engagement lasted about six months.\n\n## Beyond checkout\n\nI added date-specific coach availability, package sales limits and balance adjustments. I also contributed to the two-factor login interface. I worked on the Next.js client and its integration with the team’s API.",
+    "featured_order": 5
+  },
+  {
+    "id": "ai-call-review",
+    "slug": "ai-call-review",
+    "title": "AI call review",
+    "year": 2026,
+    "date_label": "2026",
+    "category": "AI",
+    "additional_categories": [
+      "Automation"
+    ],
+    "role": "Full-stack developer",
+    "delivery_label": "Assessment prototype",
+    "summary": "I built a review tool that keeps the original transcript, lets a human correct AI speaker labels and flags scores that rely on outdated evidence.",
+    "problem": "A customer asks a question. If the transcript credits the agent instead, a reviewer may award the agent credit for something they never said.",
+    "solution": "I separated transcription, evidence extraction and scoring. A human correction takes priority over AI speaker suggestions. A changed source needs a fresh assessment.",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Whisper",
+      "Gemini",
+      "Vitest"
+    ],
+    "tags": [
+      "speech",
+      "transcription",
+      "speaker",
+      "analysis",
+      "LLM",
+      "human review",
+      "evaluation",
+      "scoring"
+    ],
+    "project_state": "demo",
+    "client_work": false,
+    "status": "published",
+    "cover_image_url": "/assets/projects/ai-call-review.svg",
+    "cover_alt": "AI call review · Illustrated sample workflow",
+    "case_study_md": "## A correction changes the evidence\n\nThe workflow keeps the original transcript alongside proposed labels and human decisions. I added checks so a new suggestion cannot silently replace a reviewer’s correction.\n\n## Separate extraction from scoring\n\nFirst collect what was actually said. Then evaluate those excerpts against the rubric. I added review flags for unsupported conclusions and checks before reanalyzing a changed transcript.\n\n## Prototype scope\n\nThis independent example uses a written dialogue with sample labels. It runs in the browser without uploading audio, contacting an AI service or grading a real employee.",
+    "featured": true,
+    "featured_order": 6
+  },
+  {
+    "id": "yaya-driver",
+    "slug": "yaya-driver",
+    "title": "Yaya & Driver",
+    "year": 2026,
+    "date_label": "2026",
+    "category": "Mobile",
+    "additional_categories": [
+      "Business Systems"
+    ],
+    "role": "Full-stack developer",
+    "delivery_label": "Staging project",
+    "summary": "I extended an existing hiring marketplace with worker listings, employer approvals, private conversations and recovery when two people edit the same offer.",
+    "problem": "An employer can update an offer while a worker is writing a reply. The older view must never confirm terms that the worker has not seen.",
+    "solution": "I connected React Native and web screens to Supabase workflows for listings, approvals and private offers. I also handled conflicting edits and protected private files.",
+    "stack": [
+      "React Native",
+      "React",
+      "Supabase",
+      "TypeScript",
+      "Laravel",
+      "Python"
+    ],
+    "tags": [
+      "marketplace",
+      "worker",
+      "employer",
+      "jobs",
+      "messaging",
+      "mobile app",
+      "staging",
+      "modernization"
+    ],
+    "project_state": "demo",
+    "client_work": true,
+    "status": "published",
+    "cover_image_url": "/assets/projects/yaya-driver.svg",
+    "cover_alt": "Yaya & Driver · Illustrated sample workflow",
+    "case_study_md": "## Joining an existing system\n\nI extended an inherited mobile app and connected the worker directory to listing and offer workflows. I added a review step for employer accounts, private conversations per offer and unread state.\n\n## Keep an edit recoverable\n\nWhen an offer changes, the app needs to tell a conflict apart from a network failure. I added explicit conflict handling and account limits for offers and messages. The example shows how someone can review updated terms before continuing.\n\n## Preparing for release\n\nI adapted Laravel storage for private documents, prepared an existing Python photo service for staging and added checks for release inputs. This walkthrough uses synthetic profiles and offers. It demonstrates staging work.",
+    "featured": false,
+    "featured_order": 7
+  },
+  {
+    "id": "leadflow-onboardnow",
+    "slug": "leadflow-onboardnow",
+    "title": "LeadFlow + OnboardNow",
+    "category": "Automation",
+    "summary": "When an agent marks a rental application as Won, OnboardNow creates a tenant portal and queues an invitation. The agent tracks move-in progress in LeadFlow.",
+    "role": "Full-stack developer",
+    "delivery_label": "Local demo · Synthetic data",
+    "problem": "The leasing agent already has the renter’s details. Copying them into a second system slows down onboarding, and a failed connection can leave the agent unsure whether an invitation went out.",
+    "solution": "I connected the apps through a PostgreSQL job queue and n8n. OnboardNow uses the lead reference to recognize retries, and LeadFlow shows the status of the original project.",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "n8n",
+      "React",
+      "TypeScript",
+      "Qwen",
+      "CalDAV",
+      "Mailpit",
+      "Playwright"
+    ],
+    "tags": [
+      "Tenant onboarding",
+      "Client onboarding",
+      "CRM integration",
+      "Workflow automation",
+      "Webhooks",
+      "Real estate",
+      "Move-in",
+      "RentalOps"
+    ],
+    "project_state": "demo",
+    "year": 2026,
+    "client_work": false,
+    "featured": false,
+    "featured_order": 8,
+    "status": "published",
+    "cover_image_url": "/assets/projects/leadflow-onboardnow.png",
+    "cover_alt": "LeadFlow pipeline with Kai Lee’s application for Acacia Residences beside the Won column",
+    "source_links": [
+      {
+        "label": "LeadFlow source",
+        "url": "https://github.com/ElaiElaiElai1113/leadflow-rentalops-ai"
+      },
+      {
+        "label": "OnboardNow source",
+        "url": "https://github.com/ElaiElaiElai1113/onboardnow"
+      }
+    ],
+    "demo_video_url": "/assets/projects/leadflow-onboardnow.mp4",
+    "demo_chapters": [
+      {
+        "seconds": 0,
+        "label": "From application to Won",
+        "text": "The agent moves Kai Lee’s approved application to Won."
+      },
+      {
+        "seconds": 4,
+        "label": "OnboardNow creates the portal",
+        "text": "Mailpit captures the invitation locally. No external email is sent."
+      },
+      {
+        "seconds": 8,
+        "label": "The details carry over",
+        "text": "Kai, Acacia Residences and Luis Reyes are already linked."
+      },
+      {
+        "seconds": 12,
+        "label": "Kai picks a time",
+        "text": "Kai requests a Saturday walkthrough and key pickup."
+      },
+      {
+        "seconds": 17,
+        "label": "Confirm the arrangements",
+        "text": "Kai uploads sample notes and confirms both items for Luis to verify."
+      },
+      {
+        "seconds": 22,
+        "label": "Luis reviews the plan",
+        "text": "Approving the draft starts folder and calendar setup."
+      },
+      {
+        "seconds": 26,
+        "label": "Verify the lease and key collection",
+        "text": "Luis checks both arrangements and completes three tasks on the local calendar."
+      },
+      {
+        "seconds": 32,
+        "label": "Hand off to the leasing team",
+        "text": "Once the calendar is current, Luis can finish onboarding and notify the team locally."
+      },
+      {
+        "seconds": 39,
+        "label": "Ready for move-in",
+        "text": "All three tasks are complete. The result appears on Kai’s original inquiry."
+      }
+    ],
+    "case_study_why": "A successful application should start the tenant’s next step without asking either person to repeat information.",
+    "case_study_contributions": [
+      "Connected the Won stage to a tenant portal, an invitation and a move-in checklist.",
+      "Built a progress view that keeps the tenant’s private link out of LeadFlow.",
+      "Tested concurrent requests and replayed a failed conversion after restarting OnboardNow."
+    ],
+    "case_study_md": "## One less form to fill in\n\nLuis Reyes already knows who applied for Acacia Residences. When he moves Kai Lee’s application to Won, the tenant, home and assigned agent carry over to OnboardNow. Kai can start with the first unanswered question — when would a walkthrough and key pickup work?\n\n## What happens after Won?\n\nI made LeadFlow save the stage change and queue the onboarding job in one PostgreSQL transaction. A worker checks the details returned by n8n and sends them to OnboardNow. The receiving app creates one project per lead reference and queues the invitation in the same transaction. Closed inquiries stay closed.\n\n## Where the agent steps in\n\nKai requests a Saturday walkthrough and uploads sample notes. A local Qwen model drafts a brief. Luis checks the plan and welcome email before the system creates folders and calendar tasks. He verifies the lease and key arrangements, completes three tasks and waits for the calendar to sync. LeadFlow then shows the result on Kai’s original inquiry.\n\n## What if the connection fails?\n\nI stopped OnboardNow during a conversion. LeadFlow kept the lead Won through three failed delivery attempts. After I restarted the service, replaying the same job produced one project and one invitation. In a separate test, five simultaneous requests for the same lead also produced one project and one invitation job.\n\n## Demo scope\n\nI tested both apps locally with fictional tenant data. Mailpit captured all email, and Radicale stored the calendar tasks. No external email was sent. The demo does not sign leases, change property availability or host a public tenant portal."
+  },
+  {
+    "id": "medellin-rewards",
+    "title": "Medellín Rewards",
+    "slug": "medellin-rewards",
+    "summary": "I worked on a bilingual rewards platform where balances and gift-card activity stay tied to the right program and business. Staff can verify a purchase and inspect its history.",
+    "role": "Full-Stack Developer",
+    "problem": "Local reward programs needed one dependable product for member acquisition, business operations, QR transactions, administration, and multilingual delivery across web and mobile contexts.",
+    "solution": "Built bilingual member, business and admin workflows with QR verification, scoped balances, gift cards, a PWA and mobile wrappers.",
+    "category": "Commerce",
+    "project_state": "client-work",
+    "year": 2026,
+    "client_work": true,
+    "stack": [
+      "React",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "PWA",
+      "Capacitor"
+    ],
+    "tags": [
+      "Loyalty",
+      "QR Transactions",
+      "Multi-Tenant",
+      "Bilingual",
+      "Mobile"
+    ],
     "featured": false,
     "status": "published",
-    "cover_image_url": "/assets/projects/ai-evaluation.svg",
-    "cover_alt": "Spoken word counts across three script samples",
-    "case_study_md": "## Choose a measurable requirement\n\nFor a narration task, a presenter needs enough spoken material. The output can look long because it includes camera cues and scene headings. Reading the whole response as a single block gives the wrong measure.\n\n## Compare two versions\n\nThe original sample had 503 spoken words. Adding timing instructions produced only 468. I added a check for words a presenter would read aloud. A reviewer accepted the 524-word replay.\n\n## Limits of the result\n\nThe comparison caught a specific failure in an offline evaluation. A word count cannot tell us whether a script is accurate or engaging. Those judgments still require review, and one replay cannot predict future performance."
+    "cover_image_url": "/assets/projects/medellin-rewards-cover.jpg",
+    "media": [],
+    "case_study_meta": [
+      {
+        "label": "Role",
+        "value": "Full-Stack Developer"
+      },
+      {
+        "label": "Product",
+        "value": "Multi-tenant rewards platform"
+      },
+      {
+        "label": "Status",
+        "value": "Bilingual client project"
+      },
+      {
+        "label": "Year",
+        "value": "2026"
+      }
+    ],
+    "case_study_takeaways": [
+      "Built member, business, administrator, and platform-operator surfaces.",
+      "Protected reward and gift-card operations with database-backed invariants.",
+      "Delivered one product across responsive web, PWA, and native wrappers."
+    ],
+    "case_study_why": "Demonstrates a production system with multiple roles, localized tenants, transaction integrity, deployment automation, and mobile delivery.",
+    "case_study_contributions": [
+      "Designed the multi-role rewards architecture and tenant-aware domain model.",
+      "Implemented QR, reward, membership, gift-card, reporting, and onboarding flows.",
+      "Built deployment, migration, monitoring, and cross-tenant quality gates."
+    ],
+    "case_study_md": "# The shared rewards platform / Medellín Rewards\n\n## Overview\n\nThe shared rewards platform is a full-stack rewards foundation delivered publicly through programs including Medellín Rewards. I owned the majority of development across member, business, administrator, platform, deployment, and mobile surfaces.\n\n## Business Problem\n\nA real program must coordinate customer identity, business participation, balances, redemptions, reporting, localization, and support. Ad-hoc points tracking cannot provide the isolation or auditability required for multiple programs.\n\n## Solution\n\nI built a tenant-aware platform and localized Medellín experience with bilingual acquisition, member accounts, business workflows, QR transactions, memberships, gift cards, administrative reporting, and program configuration.\n\n## Key Workflows\n\nMembers join, discover businesses, use QR credentials, earn value, and redeem rewards. Businesses manage activity and reports. Administrators control operations without crossing tenant boundaries.\n\n## Architecture and Integrations\n\nThe React and TypeScript client uses Supabase, PostgreSQL, server-side services, storage, email, and deployment automation. It ships as a PWA with Capacitor wrappers.\n\n## Reliability and Security\n\nRow-level policies, tenant-scoped services, idempotent redemption, atomic fulfillment, migrations, health checks, and cross-tenant tests protect financial-like records.\n\n## Challenges and Trade-offs\n\nThe challenge was growing from one program into a reusable platform without leaking brand, language, data, or permissions. Shared behavior moved into tenant-aware services.\n\n## Outcome\n\nMedellín Rewards brought member sign-up, QR transactions and reporting into a bilingual program that runs on the web and mobile devices.\n\n## Repeat a receipt\n\nA gift card belongs to a specific business and program. Partial redemption records a sale and the remaining balance together. A matching retry returns the original result. The mobile wrappers are separate from app store distribution.",
+    "additional_categories": [
+      "Mobile"
+    ],
+    "featured_order": 9
+  },
+  {
+    "id": "rewardme",
+    "title": "RewardMe",
+    "slug": "rewardme",
+    "summary": "I built member and merchant workflows for a rewards product. Members see the offer terms, and participating businesses can verify purchases and track activity.",
+    "role": "Full-Stack Developer",
+    "problem": "Local rewards programs often make value unclear to members and create operational ambiguity for businesses around offers, verification, settlement, and participation terms.",
+    "solution": "Delivered a two-sided member and business experience with transparent reward offers, membership tiers, purchase verification, QR-assisted flows, multilingual content, and separate business participation journeys.",
+    "category": "Commerce",
+    "project_state": "live-product",
+    "year": 2026,
+    "client_work": true,
+    "stack": [
+      "React",
+      "TypeScript",
+      "Supabase",
+      "Vite",
+      "QR workflows",
+      "Localization"
+    ],
+    "tags": [
+      "Rewards",
+      "Membership",
+      "Local Commerce",
+      "Business Portal",
+      "Multilingual",
+      "loyalty",
+      "checkout",
+      "merchant"
+    ],
+    "featured": false,
+    "status": "published",
+    "cover_image_url": "/assets/projects/rewardme-cover.jpg",
+    "live_url": "https://rewardme-prod.vercel.app/",
+    "media": [
+      {
+        "id": "rewardme-business",
+        "type": "image",
+        "url": "/assets/projects/rewardme-business.jpg",
+        "caption": "Business acquisition and participation-model experience",
+        "sort_order": 1
+      }
+    ],
+    "case_study_meta": [
+      {
+        "label": "Role",
+        "value": "Full-Stack Developer"
+      },
+      {
+        "label": "Product",
+        "value": "Member and business rewards platform"
+      },
+      {
+        "label": "Status",
+        "value": "Live product"
+      },
+      {
+        "label": "Year",
+        "value": "2026"
+      }
+    ],
+    "case_study_takeaways": [
+      "Designed separate member and business journeys around one commercial model.",
+      "Made reward terms, membership value, and purchase verification explicit.",
+      "Delivered multilingual and QR-assisted workflows for real-world use."
+    ],
+    "case_study_why": "Demonstrates product thinking across marketplace incentives, role-specific UX, operational workflows, and a live commercial launch.",
+    "case_study_contributions": [
+      "Built member acquisition, membership, offer, and business participation experiences.",
+      "Implemented role-aware navigation, multilingual content, and QR-assisted verification.",
+      "Translated commercial rules into clear product states and operator workflows."
+    ],
+    "case_study_md": "# RewardMe\n\n## Overview\n\nRewardMe is a rewards platform serving members and participating businesses. I translated the commercial model into a coherent public and operational experience.\n\n## Business Problem\n\nMembers needed to understand how they earn and use rewards. Businesses needed a practical way to publish offers, verify eligible activity, and choose participation terms without confusing rewards with advertising.\n\n## Solution\n\nI built distinct member and business journeys connected by clear offer terms, membership tiers, verified purchase activity, and reward balances.\n\n## Key Workflows\n\nMembers discover offers, create an account, use QR credentials, and track rewards. Businesses review benefits, apply, publish terms, verify purchases, and work from a dedicated portal.\n\n## Architecture and Integrations\n\nThe delivered experience uses role-aware application boundaries, reusable offer and membership rules, QR-assisted identity and purchase flows, localized English, Tagalog, and Spanish content, and auditable records.\n\n## Reliability and Security\n\nRole separation, explicit transaction states, validated offer terms, and traceable verification reduce ambiguity around recording or redeeming value.\n\n## Challenges and Trade-offs\n\nThe hardest decision was explaining a novel model without overloading either audience. I separated the journeys and repeated important terms at decision points.\n\n## Outcome\n\nRewardMe is a polished two-sided product with a credible member proposition, concrete business onboarding, and workflows designed for real activity.\n\n## Shared platform\n\nRewardMe and Medellín share a foundation. The member sees offers and the merchant verifies a purchase. Checkout is a demo and does not process a real payment.",
+    "featured_order": 10
+  },
+  {
+    "id": "pvdocs",
+    "slug": "pvdocs",
+    "title": "pvDOCS",
+    "category": "Automation",
+    "summary": "I automated FormBay submissions with Playwright. When a submission’s outcome is uncertain, the workflow checks the external record before deciding how to proceed.",
+    "role": "Automation Developer",
+    "problem": "A form can reach the portal even when the browser loses its confirmation. Repeating the whole workflow risks a duplicate submission.",
+    "solution": "I built input validation, submission safeguards and status checks into the browser workflow, including recovery from session interruptions.",
+    "stack": [
+      "Playwright",
+      "Browser automation",
+      "Form validation"
+    ],
+    "tags": [],
+    "project_state": "client-work",
+    "year": 2026,
+    "client_work": true,
+    "featured": false,
+    "status": "published",
+    "cover_image_url": "/assets/projects/pvdocs.svg",
+    "cover_alt": "A submission checked before a retry",
+    "case_study_md": "## Before submission\n\nI used Playwright to automate the portal steps and validate form data before submitting. This separates correctable input errors from problems encountered later in the session.\n\n## After interruption\n\nI added status checks and recovery paths for interrupted sessions. A key design question was whether the previous attempt had already completed. The same question applies to any workflow that submits a form on someone else’s behalf.\n\n## When to pause\n\nIn a recovery path I tested, a single negative lookup was insufficient. A stale or ambiguous result blocked closure and left the run available for operator review.",
+    "featured_order": 11
+  },
+  {
+    "id": "innerfire-co",
+    "title": "Innerfire Co.",
+    "slug": "innerfire-co",
+    "summary": "A premium Shopify commerce experience combining product discovery, subscription merchandising, research-backed education, sourcing transparency, and a distinctive cacao brand story.",
+    "role": "Full-Stack Developer",
+    "problem": "A premium ceremonial cacao brand needed to communicate product value, ethical sourcing, education, and recurring purchase options without losing conversion clarity or its distinctive visual identity.",
+    "solution": "Delivered a responsive Shopify storefront that combines strong product merchandising, bundles and subscriptions, educational content, trust-building sourcing detail, and an editorial brand narrative.",
+    "category": "Commerce",
+    "project_state": "live-product",
+    "year": 2026,
+    "client_work": true,
+    "stack": [
+      "Shopify",
+      "Responsive Commerce",
+      "Subscription Merchandising",
+      "Content Architecture",
+      "SEO"
+    ],
+    "tags": [
+      "E-Commerce",
+      "Shopify",
+      "Subscriptions",
+      "Brand System",
+      "Content Strategy",
+      "checkout",
+      "selling plans"
+    ],
+    "featured": false,
+    "status": "published",
+    "cover_image_url": "/assets/projects/innerfire-cover.jpg",
+    "live_url": "https://innerfireco.com.au/",
+    "media": [
+      {
+        "id": "innerfire-story",
+        "type": "image",
+        "url": "/assets/projects/innerfire-story.jpg",
+        "caption": "Long-form sourcing and founder-story experience",
+        "sort_order": 1
+      }
+    ],
+    "case_study_meta": [
+      {
+        "label": "Role",
+        "value": "Full-Stack Developer"
+      },
+      {
+        "label": "Product",
+        "value": "Premium subscription commerce"
+      },
+      {
+        "label": "Status",
+        "value": "Live Shopify storefront"
+      },
+      {
+        "label": "Year",
+        "value": "2026"
+      }
+    ],
+    "case_study_takeaways": [
+      "Balanced immersive brand storytelling with direct purchase paths.",
+      "Structured products, bundles, subscriptions, research, and sourcing as one journey.",
+      "Delivered a distinctive, responsive commerce experience on Shopify."
+    ],
+    "case_study_why": "Demonstrates turning a strong brand direction into a commercial experience with real merchandising and content requirements.",
+    "case_study_contributions": [
+      "Built and refined the end-to-end storefront experience.",
+      "Structured product discovery, subscription merchandising, and education.",
+      "Implemented responsive layouts and conversion-focused calls to action."
+    ],
+    "case_study_md": "# Innerfire Co.\n\n## Overview\n\nInnerfire Co. is a live premium commerce experience for ceremonial cacao. I connected its product, subscription, educational, and brand-story surfaces into one customer journey.\n\n## Business Problem\n\nCustomers had to understand the ritual, sourcing, research, preparation, and subscription value before feeling confident enough to buy.\n\n## Solution\n\nI built a distinctive Shopify experience with a clear value proposition supported by product detail, starter options, bundles, subscriptions, stockists, research, and a transparent founder story.\n\n## Key Workflows\n\nVisitors can understand the category, compare ways to start, browse products, select recurring or one-time purchase, learn preparation, find stockists, and move into checkout.\n\n## Architecture and Integrations\n\nThe storefront uses Shopify commerce, reusable responsive content sections, structured merchandising, subscription-aware calls to action, account and cart flows, and search-friendly editorial content.\n\n## Reliability and Security\n\nCommerce, account, and checkout remain on the established Shopify platform while the custom experience focuses on presentation and responsive behavior.\n\n## Challenges and Trade-offs\n\nThe trade-off was cinematic storytelling versus fast decisions. I preserved the identity while repeating concrete purchase paths at natural points.\n\n## Outcome\n\nInnerfire presents as a credible premium brand with a memorable visual system and a complete path from explanation to repeat purchase.\n\n## Product to cart\n\nA shopper choosing a subscription needs to see the same purchase frequency in the cart. The theme uses Shopify selling plans to carry the option through.",
+    "featured_order": 12
   },
   {
     "id": "company-watch",
@@ -710,12 +900,12 @@
     "slug": "company-watch",
     "category": "Automation",
     "year": 2026,
-    "featured_order": 7,
+    "featured_order": 13,
     "featured": false,
     "status": "published",
     "client_work": false,
     "project_state": "demo",
-    "summary": "Track company announcements, compare revisions and match updates to your work samples.",
+    "summary": "I built a feed reader that preserves earlier versions of company updates. Compare an edit and retry a save after a simulated timeout.",
     "role": "Full-Stack Developer",
     "problem": "A feed can repeat a post, edit it in place or stop responding. I wanted to keep the original evidence and my review decisions through all three cases.",
     "solution": "I built a TypeScript feed reader with revision history in embedded PostgreSQL and a React inbox for comparing, saving and exporting updates.",
@@ -742,7 +932,451 @@
     "live_url": "https://company-watch-blush.vercel.app/",
     "repo_url": "https://github.com/ElaiElaiElai1113/company-watch",
     "media": [],
-    "case_study_md": "## Try a failed refresh\n\nSelect **View Demo**, then **Run check**. Northline has changed its reservation flow to support groups. Open the update and compare it with the previous version. A sample regression test covers two participants who share a numeric ID.\n\nSave the update, simulate a timeout and retry. The saved list should still contain one copy. The public demo uses fictional data and resets on reload.\n\n## Keep a reliable history\n\nThe local app reads RSS and Atom feeds. I used the source URL and entry identifier to track each item. A PostgreSQL transaction compares the new content with the latest revision, so an unchanged post can be checked again without creating another record. If a publisher restores an older version, the reversal gets its own place in the history.\n\n## Test the failure cases\n\nI tested overlapping checks, broken feeds, retries and saved decisions after reopening the database. A storage test also caught a subtle issue with clipping an emoji in half. I changed the excerpt logic to preserve complete Unicode code points.\n\n## Use a saved update\n\nThe inbox shows which terms matched a work sample. A product release leaves hiring, location and pay unconfirmed. You can export a brief for [Developer Outreach Skills](/projects/developer-outreach-skills) to research those questions locally."
+    "case_study_md": "## Try a failed refresh\n\nSelect **View Demo**, open **Feed inbox**, then choose **Run check**. Northline has changed its reservation flow to support groups. Open the update and compare it with the previous version. A sample regression test covers two participants who share a numeric ID.\n\nSave the update, simulate a timeout and retry. The saved list should still contain one copy. The public demo uses fictional data and resets on reload.\n\n## Keep a reliable history\n\nThe local app reads RSS and Atom feeds. I used the source URL and entry identifier to track each item. A PostgreSQL transaction compares the new content with the latest revision, so an unchanged post can be checked again without creating another record. If a publisher restores an older version, the reversal gets its own place in the history.\n\n## Test the failure cases\n\nI tested overlapping checks, broken feeds, retries and saved decisions after reopening the database. A storage test also caught a subtle issue with clipping an emoji in half. I changed the excerpt logic to preserve complete Unicode code points.\n\n## Use a saved update\n\nThe inbox shows which terms matched a work sample. A product release leaves hiring, location and pay unconfirmed. You can export a brief for [Developer Outreach Skills](/projects/developer-outreach-skills) to research those questions locally."
+  },
+  {
+    "id": "leadflow-ai",
+    "slug": "leadflow-ai",
+    "title": "LeadFlow",
+    "category": "Automation",
+    "additional_categories": [
+      "AI"
+    ],
+    "summary": "I connected RentalOps to a leasing dashboard. A renter can save an inquiry during a CRM outage, and agents can start onboarding when an application succeeds.",
+    "role": "Full-stack developer",
+    "delivery_label": "Local demo · Synthetic data",
+    "problem": "A leasing agent needs the property, renter preferences and viewing request in one place. Repeated submissions or a failed sync can leave duplicate records or missing follow-ups.",
+    "solution": "I save each confirmed inquiry and its pending automation in one PostgreSQL transaction. A Python worker calls n8n and records the result so an agent can inspect or retry it.",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "n8n",
+      "PostgreSQL",
+      "React",
+      "TypeScript",
+      "Qwen",
+      "Docker",
+      "Playwright"
+    ],
+    "tags": [
+      "RentalOps",
+      "CRM",
+      "webhooks",
+      "AI",
+      "workflow automation",
+      "real estate"
+    ],
+    "project_state": "demo",
+    "year": 2026,
+    "client_work": false,
+    "featured_order": 14,
+    "featured": false,
+    "status": "published",
+    "cover_image_url": "/assets/projects/leadflow-ai.jpg",
+    "cover_alt": "LeadFlow pipeline showing rental inquiries grouped by stage",
+    "repo_url": "https://github.com/ElaiElaiElai1113/leadflow-rentalops-ai",
+    "demo_video_url": "/assets/projects/leadflow-ai.mp4",
+    "demo_chapters": [
+      {
+        "seconds": 4,
+        "label": "Search",
+        "text": "A renter needs parking and a pet-friendly home under ₱20,000 a month."
+      },
+      {
+        "seconds": 11,
+        "label": "Consent",
+        "text": "The renter chooses Palma Studio and reviews the inquiry before saving."
+      },
+      {
+        "seconds": 14,
+        "label": "Intake",
+        "text": "One database transaction saves the inquiry and queues the automation."
+      },
+      {
+        "seconds": 17,
+        "label": "Handoff",
+        "text": "Qwen summarizes the request. n8n routes it to an agent and prepares a draft."
+      },
+      {
+        "seconds": 23,
+        "label": "Approval",
+        "text": "The agent checks the reply and approves a local preview. No email leaves the demo."
+      },
+      {
+        "seconds": 29,
+        "label": "Calendar",
+        "text": "A reservation holds the home and the agent for the same time slot."
+      },
+      {
+        "seconds": 37,
+        "label": "Pipeline",
+        "text": "The inquiry moves to Viewing. Each card links back to its history."
+      },
+      {
+        "seconds": 41,
+        "label": "Reliability",
+        "text": "What happens if a CRM sync fails? This test interrupts three consecutive attempts. Retries wait progressively longer. An unresolved failure goes to an operator."
+      },
+      {
+        "seconds": 55,
+        "label": "Recovery",
+        "text": "Replay reuses the same event and updates the existing deal. The completed run shows its n8n execution number and the matching lead reference."
+      },
+      {
+        "seconds": 66,
+        "label": "Verified",
+        "text": "One inquiry, one viewing and a record of each attempt. All data is fictional."
+      }
+    ],
+    "case_study_why": "A renter should only have to register once, even if an integration fails while an agent is arranging a viewing.",
+    "case_study_contributions": [
+      "Built nine local n8n workflows, including a handoff from LeadFlow to OnboardNow.",
+      "Built a leasing dashboard for reply review, viewing reservations and failed runs.",
+      "Tested duplicate submissions, competing reservations and replay after an outage."
+    ],
+    "case_study_md": "## From a search to a viewing\n\nA renter asks RentalOps for a pet-friendly home with parking. After they confirm interest, the leasing agent sees the property, search preferences and request together. A local Qwen model summarizes the selected request. The draft uses rent and lease terms from the listing. An agent reviews it before it enters the local outbox.\n\n## What happens when the CRM goes offline?\n\nThe inquiry and pending job commit together in PostgreSQL. A worker sends the event to n8n. If the sync fails three times, the dashboard offers a replay. It reuses the inquiry reference and reads the latest stage, so retrying a sync cannot overwrite a newer viewing with an older status.\n\n## How I tested it\n\nFour simultaneous confirmations produced one inquiry and one intake job. Two requests for the same viewing slot produced one reservation. The video shows a simulated CRM outage, the retry history and the recovered deal.\n\n## From viewing to move-in\n\nThe original walkthrough covers inquiry and viewing management. I added a ninth workflow that starts tenant onboarding when the agent marks an application as Won.\n\n## Demo boundaries\n\nThe application runs locally with fictional Davao listings and contacts. The model, PostgreSQL database and n8n executions are real. CRM records, calendar entries and messages stay in the demo. No email goes to a tenant."
+  },
+  {
+    "id": "onboardnow",
+    "slug": "onboardnow",
+    "title": "OnboardNow",
+    "category": "Automation",
+    "summary": "I built a client portal and agency dashboard that turn a brief into a kickoff checklist and follow up only on missing items.",
+    "role": "Full-stack developer",
+    "delivery_label": "Local demo · Synthetic data",
+    "problem": "A client can send a brief and files while the agency still lacks access to key accounts. Generic follow-ups ask for the same things twice.",
+    "solution": "I built a shared checklist that separates what the client says they shared from what the agency has verified. A worker prepares reminders and waits for calendar updates before handoff.",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "n8n",
+      "Qwen",
+      "CalDAV",
+      "Mailpit",
+      "Playwright"
+    ],
+    "tags": [
+      "Client onboarding",
+      "Agency",
+      "AI",
+      "Workflow automation",
+      "Reminders",
+      "Project management"
+    ],
+    "project_state": "demo",
+    "year": 2026,
+    "client_work": false,
+    "featured_order": 15,
+    "featured": false,
+    "status": "published",
+    "cover_image_url": "/assets/projects/onboardnow.png",
+    "cover_alt": "Forma Studio dashboard showing onboarding stages, progress and pending approvals",
+    "repo_url": "https://github.com/ElaiElaiElai1113/onboardnow",
+    "demo_video_url": "/assets/projects/onboardnow.mp4",
+    "demo_chapters": [
+      {
+        "seconds": 0,
+        "label": "From first brief to kickoff",
+        "text": "See how Forma Studio onboards Kiln & Pine, a fictional ceramics shop."
+      },
+      {
+        "seconds": 4,
+        "label": "Prevent duplicate templates",
+        "text": "The name “Store launch” is taken. A second checklist cannot use the same name."
+      },
+      {
+        "seconds": 10,
+        "label": "Use the existing store launch plan",
+        "text": "Nina gets a client portal. Lea manages the project."
+      },
+      {
+        "seconds": 15,
+        "label": "Share the project brief",
+        "text": "Nina describes the tableware launch and who she wants to reach."
+      },
+      {
+        "seconds": 19,
+        "label": "Upload assets and report access",
+        "text": "Nina uploads brand notes and marks Shopify as shared."
+      },
+      {
+        "seconds": 24,
+        "label": "Review the AI draft",
+        "text": "Lea adds a detail to the Qwen brief and approves the welcome email."
+      },
+      {
+        "seconds": 29,
+        "label": "Set up the workspace",
+        "text": "Approval creates three folders, three calendar tasks and two local emails."
+      },
+      {
+        "seconds": 33,
+        "label": "Follow up on missing access",
+        "text": "Lea verifies Shopify. Two permissions remain."
+      },
+      {
+        "seconds": 37,
+        "label": "Check the captured reminder",
+        "text": "The receipt matches this email. Only Meta Ads and Google Analytics are listed."
+      },
+      {
+        "seconds": 41,
+        "label": "Update the portal",
+        "text": "Nina marks both accounts as shared."
+      },
+      {
+        "seconds": 44,
+        "label": "Verify access and complete the checklist",
+        "text": "Lea confirms both permissions. Each completed task updates the calendar."
+      },
+      {
+        "seconds": 52,
+        "label": "Simulate a calendar outage",
+        "text": "The sync fails three times. Kickoff waits."
+      },
+      {
+        "seconds": 55,
+        "label": "Retry the failed sync",
+        "text": "Calendar recovery unlocks handoff without repeating setup."
+      },
+      {
+        "seconds": 59,
+        "label": "Ready for kickoff",
+        "text": "n8n prepares a handoff notice for the team’s local inbox."
+      },
+      {
+        "seconds": 63,
+        "label": "Five local services powered this demo",
+        "text": "PostgreSQL, n8n, Qwen, Radicale and Mailpit ran locally. Cloud connections stayed off."
+      }
+    ],
+    "case_study_why": "A project is ready for kickoff when the team has the files, permissions and plan it needs to start work.",
+    "case_study_contributions": [
+      "Built separate client and agency screens for intake, file uploads and access checks.",
+      "Connected three n8n workflows to PostgreSQL, a local Qwen model, a CalDAV calendar and Mailpit.",
+      "Tested concurrent updates, duplicate submissions and recovery from a failed calendar sync."
+    ],
+    "case_study_md": "## What was still missing?\n\nNina at Kiln & Pine wants to launch a ceramics store. She uploads brand notes and marks Shopify access as shared. Lea, the agency lead, checks the permission herself. The next reminder asks only for Meta Ads and Google Analytics.\n\n## From brief to checklist\n\nI gave each service a reusable onboarding template. OnboardNow catches duplicate names so the team can pick the right checklist. Qwen drafts the brief locally. Lea adds a detail about the six-piece launch collection and approves the welcome email. The worker creates three project folders, syncs three calendar tasks and captures two messages in Mailpit.\n\n## When a client replies mid-reminder\n\nThe worker checks the outstanding items again after n8n drafts a reminder. If a client has just shared access, it discards the outdated text and prepares a new message for any remaining items. The receipt shows the email Mailpit actually captured.\n\n## What happens when the calendar fails?\n\nThe video shows a simulated outage. After three failed attempts, kickoff stays locked. Lea retries just the failed sync. Once all three calendar entries show completion, she can hand the project to the team without sending another welcome email.\n\n## A second use for the portal\n\nI added a leasing workspace that receives Won applications from LeadFlow. Each tenant gets a move-in checklist, and the original agent can follow progress in LeadFlow.\n\n## Demo scope\n\nI tested the workflow locally with fictional data. PostgreSQL, n8n, Qwen, Radicale and Mailpit ran locally. Google Drive, ClickUp and Slack adapters were tested with simulated responses. Account access is verified manually. No customer received an email."
+  },
+  {
+    "id": "ai-evaluation",
+    "slug": "ai-evaluation",
+    "title": "Testing AI scripts",
+    "category": "AI",
+    "summary": "I helped evaluate AI-generated scripts by checking the words a presenter would actually say, excluding directions and scene headings.",
+    "role": "Full-Stack Developer · Team contribution",
+    "problem": "Timing instructions changed the output of a script generator. Counting headings and production notes as speech could hide a short script.",
+    "solution": "I added a check that counts narration separately from scene headings and production cues. A reviewer still needs to judge accuracy and pace.",
+    "stack": [
+      "Prompt evaluation",
+      "Output validation",
+      "Offline testing"
+    ],
+    "tags": [
+      "Canopy",
+      "Learning platform",
+      "Membership platform"
+    ],
+    "project_state": "client-work",
+    "year": 2026,
+    "client_work": true,
+    "featured_order": 16,
+    "featured": false,
+    "status": "published",
+    "cover_image_url": "/assets/projects/ai-evaluation.svg",
+    "cover_alt": "Reviewing narration separately from scene directions",
+    "case_study_md": "## Choose a measurable requirement\n\nFor a narration task, a presenter needs enough spoken material. The output can look long because it includes camera cues and scene headings. Reading the whole response as a single block gives the wrong measure.\n\n## Compare two versions\n\nI separated the narration from production notes and checked only the words the presenter would read aloud. A reviewer could then request a longer draft before recording.\n\n## Limits of the result\n\nThe comparison caught a specific failure in an offline evaluation. A word count cannot tell us whether a script is accurate or engaging. Those judgments still require review, and one replay cannot predict future performance."
+  },
+  {
+    "id": "ai-onboarding",
+    "slug": "ai-onboarding",
+    "title": "Conversational onboarding",
+    "category": "AI",
+    "summary": "I contributed to onboarding tools that let members review their profile and goals before accepting suggested wording.",
+    "role": "Full-Stack Developer · Team contribution",
+    "problem": "A member may know what they want to do but struggle to write a profile from scratch. Speech input also introduces errors that can change the meaning of an answer.",
+    "solution": "I worked on follow-up questions, editable suggestions and recovery after interrupted input. Members could correct the assistant before accepting a profile.",
+    "stack": [
+      "Conversational AI",
+      "Speech input",
+      "Browser testing"
+    ],
+    "tags": [
+      "Canopy",
+      "Learning platform",
+      "Membership platform"
+    ],
+    "project_state": "client-work",
+    "year": 2026,
+    "client_work": true,
+    "featured_order": 17,
+    "featured": false,
+    "status": "published",
+    "cover_image_url": "/assets/projects/ai-onboarding.svg",
+    "cover_alt": "Editable onboarding example",
+    "case_study_md": "## Start with the member’s words\n\nConsider a new member who wants to teach photography. A follow-up question about their audience can distinguish teaching beginners from coaching professionals. That distinction changes the suggested bio and first action.\n\n## Keep suggestions editable\n\nI helped build the review step so the member could revise their goal and approve the wording. I also worked on recovery when transcription or saving stopped partway through.\n\n## Draft recovery\n\nI worked on retaining edits across interrupted input. The review step lets a member correct a suggestion before accepting it."
+  },
+  {
+    "id": "zazasync",
+    "slug": "zazasync",
+    "title": "ZazaSync",
+    "category": "Automation",
+    "summary": "I built an inventory monitor that compares scheduled snapshots and records restock alerts in D1 for email dispatch.",
+    "role": "Developer · Independent project",
+    "problem": "A single product listing tells you what is available now. To identify a restock, you also need the previous observation.",
+    "solution": "I scheduled a Cloudflare Worker to collect inventory, record crawl status and store snapshots in D1. The workflow queues alerts for restocks.",
+    "stack": [
+      "TypeScript",
+      "Cloudflare Workers",
+      "D1",
+      "Database-backed alerts"
+    ],
+    "tags": [],
+    "project_state": "independent-build",
+    "year": 2026,
+    "client_work": false,
+    "featured_order": 18,
+    "featured": false,
+    "status": "published",
+    "cover_image_url": "/assets/projects/zazasync.svg",
+    "cover_alt": "Two inventory checks two hours apart",
+    "case_study_md": "## Collect observations\n\nA scheduled Cloudflare Worker checks the catalog every two hours. Periodic checks give a history of observed availability. A change between checks can go unobserved.\n\n## Keep the history\n\nI stored snapshots in D1 and tracked crawl status. The distinction matters when a product cannot be read. A failed check alone tells us nothing about how many units remain.\n\n## Queue the alert\n\nThe workflow queues restock alerts separately from collecting inventory. The interactive walkthrough uses a fictional product to show how two observations affect the alert decision."
+  },
+  {
+    "id": "dailymacros",
+    "title": "DailyMacros",
+    "slug": "dailymacros",
+    "summary": "I built a shake builder that converts grams, milliliters and scoops into ingredient totals and shows how a change affects the nutrition breakdown.",
+    "role": "Full-Stack Developer",
+    "problem": "Customers needed transparent nutrition while composing custom shakes, and operators needed dependable tools for ingredients, prices, allergens, orders, and fulfillment.",
+    "solution": "Built a dual-sided ordering system with a real-time macro engine, unit conversion, allergen warnings, dynamic pricing, QR order tracking, role access, and operational dashboards.",
+    "category": "Commerce",
+    "project_state": "live-product",
+    "year": 2025,
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Supabase",
+      "Tailwind CSS",
+      "Radix UI"
+    ],
+    "tags": [
+      "E-Commerce",
+      "Nutrition",
+      "Admin Dashboard",
+      "Real-Time",
+      "RBAC"
+    ],
+    "featured": false,
+    "status": "published",
+    "cover_image_url": "/assets/DailyMacros.png",
+    "live_url": "https://dailymacros-rho.vercel.app",
+    "repo_url": "https://github.com/ElaiElaiElai1113/dailymacros",
+    "media": [],
+    "case_study_takeaways": [
+      "Calculated nutrition and price as ingredients changed.",
+      "Handled units, allergens, and pricing models.",
+      "Connected ordering with staff and admin operations."
+    ],
+    "case_study_why": "Demonstrates complex commerce rules, live computation, and role-specific operational software in one product.",
+    "case_study_contributions": [
+      "Designed full-stack data and order flows.",
+      "Implemented macro, conversion, allergen, and pricing engines.",
+      "Built menu, fulfillment, and audit administration."
+    ],
+    "case_study_md": "# DailyMacros\n\n## Overview\n\nDailyMacros is a live ordering platform where customers build protein shakes with immediate nutrition and price feedback while staff manage the menu and fulfillment.\n\n## Problem\n\nCustom ingredients create combinatorial pricing, unit, allergen, and nutrition rules. Hiding calculations until checkout creates errors and weakens trust.\n\n## Solution\n\nI built an interactive builder that converts ingredient units, updates macros and price in real time, flags allergens, and supports presets and custom orders. QR-linked tracking keeps customers informed.\n\n## Operations\n\nStaff and administrators manage drinks, ingredients, add-ons, pricing modes, order states, labels, and audit records through role-protected tools. Supabase provides authentication, data, and synchronized updates.\n\n## Outcome\n\nThe product joins a transparent customer experience with the controls needed to keep a configurable menu accurate and fulfill orders reliably.",
+    "featured_order": 19
+  },
+  {
+    "id": "godavao-rideshare",
+    "title": "GoDavao — Rideshare Platform",
+    "slug": "godavao-rideshare",
+    "summary": "For our team thesis, we built a Flutter rideshare prototype for Davao. Riders can compare trips, and the fare calculation accounts for minimum charges and nighttime travel.",
+    "role": "Full-Stack Developer · Thesis team",
+    "delivery_label": "Team thesis",
+    "problem": "Davao riders and drivers needed transportation options tailored to local patterns, including shared rides, group fares, custom routes, and hourly vehicle hire.",
+    "solution": "Our team built a Flutter and Supabase prototype that matches passengers to routes, tracks rides and calculates shared fares.",
+    "category": "Mobile",
+    "project_state": "source-available",
+    "year": 2025,
+    "stack": [
+      "Flutter",
+      "Dart",
+      "Supabase",
+      "PostgreSQL",
+      "OSRM",
+      "Provider"
+    ],
+    "tags": [
+      "Mobile",
+      "Rideshare",
+      "Maps",
+      "Real-Time",
+      "Geolocation"
+    ],
+    "featured": false,
+    "status": "published",
+    "cover_image_url": "/assets/GoDavao.png",
+    "repo_url": "https://github.com/ElaiElaiElai1113/GoDavao",
+    "media": [],
+    "case_study_takeaways": [
+      "Drivers can create and adjust routes.",
+      "Passengers can compare routes and follow a ride in real time.",
+      "Tests cover minimum fares and night surcharges."
+    ],
+    "case_study_why": "Two riders may share only part of a trip. The prototype connects route matching with distance-based pricing.",
+    "case_study_md": "## A shared route in Davao City\n\nGoDavao was our team thesis at Ateneo de Davao University. We explored how drivers could share a planned route and pick up passengers headed in the same direction.\n\n## Route matching\n\nThe Flutter prototype uses OSRM for routing and lets drivers adjust the path manually. Supabase stores pickup and destination information and provides real-time updates during a ride.\n\n## Fare rules\n\nThe app calculates shared fares using distance. The public repository includes tests for minimum fares and night surcharges, so readers can inspect how those rules affect the total.",
+    "featured_order": 20
+  },
+  {
+    "id": "pokebuddy-pokedex-study-buddy",
+    "title": "Pokebuddy",
+    "slug": "pokebuddy",
+    "summary": "I built a Django retrieval service with reranking, source citations and a fallback that can compose an answer from retrieved information.",
+    "role": "Full-Stack Developer",
+    "problem": "Pokémon enthusiasts need conversational answers tied to reliable source data, with typo tolerance and multi-turn context instead of unverifiable model recall.",
+    "solution": "Built a React and Django RAG application with vector retrieval, citations, fuzzy matching, session memory, PokeAPI enrichment, and multiple model providers with offline fallbacks.",
+    "category": "AI",
+    "project_state": "source-available",
+    "year": 2025,
+    "stack": [
+      "React",
+      "TypeScript",
+      "Django",
+      "ChromaDB",
+      "RAG",
+      "OpenAI",
+      "Ollama"
+    ],
+    "tags": [
+      "AI",
+      "RAG",
+      "Vector Search",
+      "REST API",
+      "Citations"
+    ],
+    "featured_order": 21,
+    "featured": false,
+    "status": "published",
+    "cover_image_url": "/assets/PokeBuddy.png",
+    "repo_url": "https://github.com/ElaiElaiElai1113/pokebuddy",
+    "media": [],
+    "case_study_takeaways": [
+      "Grounded answers in retrieved documents and exposed citations.",
+      "Combined vector search, fuzzy matching, and structured lookups.",
+      "Supported hosted and local models with graceful fallbacks."
+    ],
+    "case_study_why": "Shows practical AI engineering beyond a prompt box: retrieval quality, source evidence, memory, fallback behavior, and a full-stack interface.",
+    "case_study_contributions": [
+      "Built the React client and Django REST services.",
+      "Implemented ingestion, retrieval, reranking, and citations.",
+      "Added session memory, typo tolerance, and multi-provider support."
+    ],
+    "case_study_md": "# Pokebuddy\n\n## Overview\n\nPokebuddy is a study assistant that answers Pokémon questions using retrieval-augmented generation rather than model memory alone.\n\n## Problem\n\nStatic databases are accurate but cumbersome for exploratory questions, while generic chat systems can invent details and hide sources.\n\n## Solution\n\nI built a React and Django application that retrieves reference documents, reranks candidates, generates a grounded response, and shows citations. It supports stat lookups, fuzzy correction, session memory, and team-building questions.\n\n## Architecture\n\nChromaDB stores embeddings, Django exposes retrieval and conversation APIs, SQLite persists sessions, and PokeAPI enriches structured results. OpenAI and local Ollama providers share one interface.\n\n## Reliability\n\nCitation cards keep answers verifiable, fallbacks preserve behavior when a model or API is unavailable, and fuzzy matching recovers common input errors.\n\n## Outcome\n\nThe project demonstrates an end-to-end RAG workflow with the retrieval, evidence, and failure-handling concerns required for dependable AI features."
   },
   {
     "id": "developer-outreach-skills",
@@ -750,12 +1384,12 @@
     "slug": "developer-outreach-skills",
     "category": "Automation",
     "year": 2026,
-    "featured_order": 8,
+    "featured_order": 22,
     "featured": false,
     "status": "published",
     "client_work": false,
     "project_state": "source-available",
-    "summary": "Eleven Codex skills to research employers, check remote eligibility and draft introductions.",
+    "summary": "I built 12 reusable Codex skills for employer research, eligibility checks and drafting introductions. A Python helper flags contact routes that need more evidence.",
     "role": "Developer",
     "problem": "An interesting product announcement can be mistaken for an opening. A saved draft can also be mistaken for a message that was sent.",
     "solution": "I separated employer research, qualification and writing into reusable Codex skills, with a Python helper for checking saved briefs against local records.",
@@ -782,366 +1416,93 @@
     "case_study_md": "## Start with a claim\n\nImagine a booking platform announces group reservations. That tells us what the team shipped. It leaves a different question open. Is the team hiring?\n\nI wrote the hiring signals skill to classify that announcement as product news. A separate research step checks the employer’s own careers page and records the source for each claim.\n\n## Connect the evidence\n\nThe portfolio matching skill looks for a contribution the applicant can explain and verify. In this example, a test for duplicate participant IDs gives the applicant a concrete way to discuss booking systems without assuming the company has that bug.\n\n## Keep the applicant in control\n\nThe Python helper groups saved briefs from [Company Watch](/projects/company-watch) and flags potential overlaps with local application records. A name match calls for manual review. The follow-up skill requires evidence of a sent message before preparing another draft.\n\n## Check the boundaries\n\nI tested the installer against existing skills and checked how the helper handles duplicate records, fictional exports and invalid links. The repository includes short scenarios for evaluating the instructions separately. The tools leave sending and submitting to the applicant."
   },
   {
-    "id": "zazasync",
-    "slug": "zazasync",
-    "title": "ZazaSync",
-    "category": "Automation",
-    "summary": "I built a scheduled inventory monitor that checks products every two hours, stores snapshots in D1 and queues restock alerts.",
-    "role": "Developer · Independent project",
-    "problem": "A single product listing tells you what is available now. To identify a restock, you also need the previous observation.",
-    "solution": "I scheduled a Cloudflare Worker to collect inventory, record crawl status and store snapshots in D1. The workflow queues alerts for restocks.",
-    "stack": [
-      "TypeScript",
-      "Cloudflare Workers",
-      "D1",
-      "Queues"
-    ],
-    "tags": [],
-    "project_state": "independent-build",
-    "year": 2026,
-    "client_work": false,
-    "featured_order": 9,
-    "featured": false,
-    "status": "published",
-    "cover_image_url": "/assets/projects/zazasync.svg",
-    "cover_alt": "Two inventory checks two hours apart",
-    "case_study_md": "## Collect observations\n\nA scheduled Cloudflare Worker checks the catalog every two hours. Periodic checks give a history of observed availability. A change between checks can go unobserved.\n\n## Keep the history\n\nI stored snapshots in D1 and tracked crawl status. The distinction matters when a product cannot be read. A failed check alone tells us nothing about how many units remain.\n\n## Queue the alert\n\nThe workflow queues restock alerts separately from collecting inventory. The interactive walkthrough uses a fictional product to show how two observations affect the alert decision."
-  },
-  {
-    "id": "pvdocs",
-    "slug": "pvdocs",
-    "title": "pvDOCS",
-    "category": "Automation",
-    "summary": "I automated FormBay submissions with Playwright and added checks for duplicate forms and interrupted sessions.",
-    "role": "Automation Developer",
-    "problem": "A form can reach the portal even when the browser loses its confirmation. Repeating the whole workflow risks a duplicate submission.",
-    "solution": "I built input validation, submission safeguards and status checks into the browser workflow, including recovery from session interruptions.",
-    "stack": [
-      "Playwright",
-      "Browser automation",
-      "Form validation"
-    ],
-    "tags": [],
-    "project_state": "client-work",
-    "year": 2026,
-    "client_work": true,
-    "featured": false,
-    "status": "published",
-    "cover_image_url": "/assets/projects/pvdocs.svg",
-    "cover_alt": "A submission checked before a retry",
-    "case_study_md": "## Before submission\n\nI used Playwright to automate the portal steps and validate form data before submitting. This separates correctable input errors from problems encountered later in the session.\n\n## After interruption\n\nI added status checks and recovery paths for interrupted sessions. A key design question was whether the previous attempt had already completed. The same question applies to any workflow that submits a form on someone else’s behalf."
-  },
-  {
-    "id": "stadiops",
-    "slug": "stadiops",
-    "title": "Stadiops",
-    "date_label": "April – September 2026",
-    "category": "Business Systems",
-    "summary": "I fixed a booking bug that confused account owners with dependents when their numeric IDs matched.",
-    "role": "Software Developer · Three-person development team",
-    "problem": "Participant selection had to distinguish an owner from a dependent even when their IDs matched. A mistaken selection could carry through checkout.",
-    "solution": "I fixed the collision and added a regression test. I also implemented tax calculations, coupon limits and notification preferences.",
-    "stack": [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Laravel API",
-      "Playwright"
-    ],
-    "tags": [],
-    "project_state": "client-work",
-    "year": 2026,
-    "client_work": true,
-    "featured": false,
-    "status": "published",
-    "cover_image_url": "/assets/projects/stadiops.svg",
-    "cover_alt": "Booking example with matching IDs and distinct participants",
-    "case_study_md": "## A booking for the wrong person\n\nConsider an account owner with ID 42 and a dependent with ID 42. The number alone cannot identify the intended participant. The selection must preserve which type of participant the customer chose.\n\n## My contribution\n\nI implemented participant selection in a Next.js client connected to a Laravel API. I fixed the overlapping-ID case and added a regression test to cover it.\n\n## Working with the team\n\nI contributed Playwright coverage for administrative workflows and delivered changes through pull requests in a three-developer team. The engagement lasted about six months."
-  },
-  {
-    "id": "rewardme",
-    "title": "RewardMe",
-    "slug": "rewardme",
-    "summary": "A two-sided local rewards platform where members earn through verified purchases and participating businesses publish clear offers, manage customer activity, and choose a commercial participation model.",
-    "role": "Sole Full-Stack Developer",
-    "problem": "Local rewards programs often make value unclear to members and create operational ambiguity for businesses around offers, verification, settlement, and participation terms.",
-    "solution": "Delivered a two-sided member and business experience with transparent reward offers, membership tiers, purchase verification, QR-assisted flows, multilingual content, and separate business participation journeys.",
-    "category": "Commerce",
-    "project_state": "live-product",
-    "year": 2026,
-    "client_work": true,
-    "stack": ["Responsive Web App", "QR Workflows", "Role-Based Access", "Localization", "Operational Reporting"],
-    "tags": ["Rewards", "Membership", "Local Commerce", "Business Portal", "Multilingual"],
-    "featured": false,
-    "status": "published",
-    "cover_image_url": "/assets/projects/rewardme-cover.jpg",
-    "live_url": "https://rewardme-prod.vercel.app/",
-    "media": [
-      {
-        "id": "rewardme-business",
-        "type": "image",
-        "url": "/assets/projects/rewardme-business.jpg",
-        "caption": "Business acquisition and participation-model experience",
-        "sort_order": 1
-      }
-    ],
-    "case_study_meta": [
-      { "label": "Role", "value": "Sole Full-Stack Developer" },
-      { "label": "Product", "value": "Member and business rewards platform" },
-      { "label": "Status", "value": "Live product" },
-      { "label": "Year", "value": "2026" }
-    ],
-    "case_study_takeaways": [
-      "Designed separate member and business journeys around one commercial model.",
-      "Made reward terms, membership value, and purchase verification explicit.",
-      "Delivered multilingual and QR-assisted workflows for real-world use."
-    ],
-    "case_study_why": "Demonstrates product thinking across marketplace incentives, role-specific UX, operational workflows, and a live commercial launch.",
-    "case_study_contributions": [
-      "Built member acquisition, membership, offer, and business participation experiences.",
-      "Implemented role-aware navigation, multilingual content, and QR-assisted verification.",
-      "Translated commercial rules into clear product states and operator workflows."
-    ],
-    "case_study_md": "# RewardMe\n\n## Overview\n\nRewardMe is a live local rewards product serving members and participating businesses. I was the sole full-stack developer for the majority of the build and translated the commercial model into a coherent public and operational experience.\n\n## Business Problem\n\nMembers needed to understand how they earn and use rewards. Businesses needed a practical way to publish offers, verify eligible activity, and choose participation terms without confusing rewards with advertising.\n\n## Solution\n\nI built distinct member and business journeys connected by clear offer terms, membership tiers, verified purchase activity, and reward balances.\n\n## Key Workflows\n\nMembers discover offers, create an account, use QR credentials, and track rewards. Businesses review benefits, apply, publish terms, verify purchases, and work from a dedicated portal.\n\n## Architecture and Integrations\n\nThe delivered experience uses role-aware application boundaries, reusable offer and membership rules, QR-assisted identity and purchase flows, localized English, Tagalog, and Spanish content, and auditable records.\n\n## Reliability and Security\n\nRole separation, explicit transaction states, validated offer terms, and traceable verification reduce ambiguity around recording or redeeming value.\n\n## Challenges and Trade-offs\n\nThe hardest decision was explaining a novel model without overloading either audience. I separated the journeys and repeated important terms at decision points.\n\n## Outcome\n\nRewardMe is a polished two-sided product with a credible member proposition, concrete business onboarding, and workflows designed for real activity."
-  },
-  {
-    "id": "synergize-business-group",
-    "title": "Synergize Business Group",
-    "slug": "synergize-business-group",
-    "summary": "An invite-only B2B credit network that helps businesses turn idle capacity into purchasing power through a role-secured member marketplace and auditable credit ledger.",
-    "role": "Sole Full-Stack Developer",
-    "problem": "Participating businesses needed a trusted way to exchange value without relying entirely on cash, while administrators needed controlled membership, clear credit rules, and an auditable operating record.",
-    "solution": "Built an invite-only B2B platform with member and administrator roles, private offers, industry discovery, credit calculations, atomic ledger adjustments, and idempotent server-side operations.",
-    "category": "SaaS",
-    "project_state": "client-work",
-    "year": 2026,
-    "client_work": true,
-    "stack": ["React", "TypeScript", "Supabase", "PostgreSQL", "Serverless Functions", "Playwright"],
-    "tags": ["B2B", "Credit Network", "Private Marketplace", "RBAC", "Ledger"],
-    "featured_order": 2,
-    "featured": true,
-    "status": "published",
-    "cover_image_url": "/assets/projects/synergize-cover.jpg",
-    "live_url": "https://synergize-business-group.vercel.app/",
-    "media": [],
-    "case_study_meta": [
-      { "label": "Role", "value": "Sole Full-Stack Developer" },
-      { "label": "Product", "value": "Invite-only B2B credit network" },
-      { "label": "Status", "value": "Client work in production" },
-      { "label": "Year", "value": "2026" }
-    ],
-    "case_study_takeaways": [
-      "Turned a non-cash exchange model into understandable member workflows.",
-      "Protected credit mutations with atomic, retry-safe server operations.",
-      "Separated public discovery, private offers, member access, and administration."
-    ],
-    "case_study_why": "Shows the ability to model financial-like rules, permissions, and auditability in a production B2B platform.",
-    "case_study_contributions": [
-      "Designed the application architecture, data model, and role boundaries.",
-      "Built private membership, offers, credit operations, and administration.",
-      "Added migration-backed invariants and automated unit and browser tests."
-    ],
-    "case_study_md": "# Synergize Business Group\n\n## Overview\n\nSynergize is an invite-only B2B credit network where businesses earn credit from idle capacity and spend it with other members. I delivered the full-stack product from public positioning through private operations.\n\n## Business Problem\n\nA credit network needs more than a directory: membership must be controlled, balances trustworthy, private offers private, and every adjustment operationally explainable.\n\n## Solution\n\nI built invite requests, member access, private offerings, industry discovery, a value calculator, administrative tools, and an auditable credit ledger.\n\n## Key Workflows\n\nProspects request an invitation; approved members discover businesses and offers and exchange credit. Administrators manage members, offers, balances, and exceptions.\n\n## Architecture and Integrations\n\nThe React and TypeScript application uses Supabase and PostgreSQL, serverless endpoints for privileged actions, SQL migrations for business rules, and automated browser coverage.\n\n## Reliability and Security\n\nRole checks protect private surfaces. Credit mutations are atomic, retry-safe, and idempotent so repeated requests cannot apply value twice.\n\n## Challenges and Trade-offs\n\nThe challenge was making a financial-like system approachable while preserving strict invariants. I kept member language simple and concentrated complexity in tested server operations.\n\n## Outcome\n\nThe live platform turns an unusual commercial model into a credible product with clear acquisition, protected member value, and maintainable operations."
-  },
-  {
-    "id": "innerfire-co",
-    "title": "Innerfire Co.",
-    "slug": "innerfire-co",
-    "summary": "A premium Shopify commerce experience combining product discovery, subscription merchandising, research-backed education, sourcing transparency, and a distinctive cacao brand story.",
-    "role": "Sole Full-Stack Developer",
-    "problem": "A premium ceremonial cacao brand needed to communicate product value, ethical sourcing, education, and recurring purchase options without losing conversion clarity or its distinctive visual identity.",
-    "solution": "Delivered a responsive Shopify storefront that combines strong product merchandising, bundles and subscriptions, educational content, trust-building sourcing detail, and an editorial brand narrative.",
-    "category": "Commerce",
-    "project_state": "live-product",
-    "year": 2026,
-    "client_work": true,
-    "stack": ["Shopify", "Responsive Commerce", "Subscription Merchandising", "Content Architecture", "SEO"],
-    "tags": ["E-Commerce", "Shopify", "Subscriptions", "Brand System", "Content Strategy"],
-    "featured": false,
-    "status": "published",
-    "cover_image_url": "/assets/projects/innerfire-cover.jpg",
-    "live_url": "https://innerfireco.com.au/",
-    "media": [
-      {
-        "id": "innerfire-story",
-        "type": "image",
-        "url": "/assets/projects/innerfire-story.jpg",
-        "caption": "Long-form sourcing and founder-story experience",
-        "sort_order": 1
-      }
-    ],
-    "case_study_meta": [
-      { "label": "Role", "value": "Sole Full-Stack Developer" },
-      { "label": "Product", "value": "Premium subscription commerce" },
-      { "label": "Status", "value": "Live Shopify storefront" },
-      { "label": "Year", "value": "2026" }
-    ],
-    "case_study_takeaways": [
-      "Balanced immersive brand storytelling with direct purchase paths.",
-      "Structured products, bundles, subscriptions, research, and sourcing as one journey.",
-      "Delivered a distinctive, responsive commerce experience on Shopify."
-    ],
-    "case_study_why": "Demonstrates turning a strong brand direction into a commercial experience with real merchandising and content requirements.",
-    "case_study_contributions": [
-      "Built and refined the end-to-end storefront experience.",
-      "Structured product discovery, subscription merchandising, and education.",
-      "Implemented responsive layouts and conversion-focused calls to action."
-    ],
-    "case_study_md": "# Innerfire Co.\n\n## Overview\n\nInnerfire Co. is a live premium commerce experience for ceremonial cacao. I connected its product, subscription, educational, and brand-story surfaces into one customer journey.\n\n## Business Problem\n\nCustomers had to understand the ritual, sourcing, research, preparation, and subscription value before feeling confident enough to buy.\n\n## Solution\n\nI built a distinctive Shopify experience with a clear value proposition supported by product detail, starter options, bundles, subscriptions, stockists, research, and a transparent founder story.\n\n## Key Workflows\n\nVisitors can understand the category, compare ways to start, browse products, select recurring or one-time purchase, learn preparation, find stockists, and move into checkout.\n\n## Architecture and Integrations\n\nThe storefront uses Shopify commerce, reusable responsive content sections, structured merchandising, subscription-aware calls to action, account and cart flows, and search-friendly editorial content.\n\n## Reliability and Security\n\nCommerce, account, and checkout remain on the established Shopify platform while the custom experience focuses on presentation and responsive behavior.\n\n## Challenges and Trade-offs\n\nThe trade-off was cinematic storytelling versus fast decisions. I preserved the identity while repeating concrete purchase paths at natural points.\n\n## Outcome\n\nInnerfire presents as a credible premium brand with a memorable visual system and a complete path from explanation to repeat purchase."
-  },
-  {
-    "id": "medellin-rewards",
-    "title": "Loyality / Medellin Rewards",
-    "slug": "medellin-rewards",
-    "summary": "A bilingual member, business, and admin rewards platform with QR transactions, Supabase-backed reward operations, PWA delivery, and native mobile wrappers.",
-    "role": "Sole Full-Stack Developer",
-    "problem": "Local reward programs needed one dependable product for member acquisition, business operations, QR transactions, administration, and multilingual delivery across web and mobile contexts.",
-    "solution": "Built the Loyality rewards foundation and delivered Medellin Rewards as a localized program with member, business, and admin roles, QR workflows, tenant-aware operations, PWA installation, and mobile wrappers.",
-    "category": "Commerce",
-    "project_state": "client-work",
-    "year": 2026,
-    "client_work": true,
-    "stack": ["React", "TypeScript", "Supabase", "PostgreSQL", "PWA", "Capacitor"],
-    "tags": ["Loyalty", "QR Transactions", "Multi-Tenant", "Bilingual", "Mobile"],
-    "featured": false,
-    "status": "published",
-    "cover_image_url": "/assets/projects/medellin-rewards-cover.jpg",
-    "media": [],
-    "case_study_meta": [
-      { "label": "Role", "value": "Sole Full-Stack Developer" },
-      { "label": "Product", "value": "Loyality platform and Medellin deployment" },
-      { "label": "Status", "value": "Bilingual client project" },
-      { "label": "Year", "value": "2026" }
-    ],
-    "case_study_takeaways": [
-      "Built member, business, administrator, and platform-operator surfaces.",
-      "Protected reward and gift-card operations with database-backed invariants.",
-      "Delivered one product across responsive web, PWA, and native wrappers."
-    ],
-    "case_study_why": "Demonstrates a production system with multiple roles, localized tenants, transaction integrity, deployment automation, and mobile delivery.",
-    "case_study_contributions": [
-      "Designed the multi-role rewards architecture and tenant-aware domain model.",
-      "Implemented QR, reward, membership, gift-card, reporting, and onboarding flows.",
-      "Built deployment, migration, monitoring, and cross-tenant quality gates."
-    ],
-    "case_study_md": "# Loyality / Medellin Rewards\n\n## Overview\n\nLoyality is a full-stack rewards foundation delivered publicly through programs including Medellin Rewards. I owned the majority of development across member, business, administrator, platform, deployment, and mobile surfaces.\n\n## Business Problem\n\nA real program must coordinate customer identity, business participation, balances, redemptions, reporting, localization, and support. Ad-hoc points tracking cannot provide the isolation or auditability required for multiple programs.\n\n## Solution\n\nI built a tenant-aware platform and localized Medellin experience with bilingual acquisition, member accounts, business workflows, QR transactions, memberships, gift cards, administrative reporting, and program configuration.\n\n## Key Workflows\n\nMembers join, discover businesses, use QR credentials, earn value, and redeem rewards. Businesses manage activity and reports. Administrators control operations without crossing tenant boundaries.\n\n## Architecture and Integrations\n\nThe React and TypeScript client uses Supabase, PostgreSQL, server-side services, storage, email, and deployment automation. It ships as a PWA with Capacitor wrappers.\n\n## Reliability and Security\n\nRow-level policies, tenant-scoped services, idempotent redemption, atomic fulfillment, migrations, health checks, and cross-tenant tests protect financial-like records.\n\n## Challenges and Trade-offs\n\nThe challenge was growing from one program into a reusable platform without leaking brand, language, data, or permissions. Shared behavior moved into tenant-aware services.\n\n## Outcome\n\nMedellin Rewards brought member sign-up, QR transactions and reporting into a bilingual program that runs on the web and mobile devices."
-  },
-  {
-    "id": "pokebuddy-pokedex-study-buddy",
-    "title": "Pokebuddy",
-    "slug": "pokebuddy",
-    "summary": "An AI-powered Pokedex study assistant that uses retrieval-augmented generation to provide grounded, citation-based answers to Pokémon questions.",
-    "role": "Full-Stack Developer",
-    "problem": "Pokémon enthusiasts need conversational answers tied to reliable source data, with typo tolerance and multi-turn context instead of unverifiable model recall.",
-    "solution": "Built a React and Django RAG application with vector retrieval, citations, fuzzy matching, session memory, PokeAPI enrichment, and multiple model providers with offline fallbacks.",
-    "category": "AI",
-    "project_state": "source-available",
-    "year": 2025,
-    "stack": ["React", "TypeScript", "Django", "ChromaDB", "RAG", "OpenAI", "Ollama"],
-    "tags": ["AI", "RAG", "Vector Search", "REST API", "Citations"],
-    "featured_order": 10,
-    "featured": false,
-    "status": "published",
-    "cover_image_url": "/assets/PokeBuddy.png",
-    "repo_url": "https://github.com/ElaiElaiElai1113/pokebuddy",
-    "media": [],
-    "case_study_takeaways": ["Grounded answers in retrieved documents and exposed citations.", "Combined vector search, fuzzy matching, and structured lookups.", "Supported hosted and local models with graceful fallbacks."],
-    "case_study_why": "Shows practical AI engineering beyond a prompt box: retrieval quality, source evidence, memory, fallback behavior, and a full-stack interface.",
-    "case_study_contributions": ["Built the React client and Django REST services.", "Implemented ingestion, retrieval, reranking, and citations.", "Added session memory, typo tolerance, and multi-provider support."],
-    "case_study_md": "# Pokebuddy\n\n## Overview\n\nPokebuddy is a study assistant that answers Pokémon questions using retrieval-augmented generation rather than model memory alone.\n\n## Problem\n\nStatic databases are accurate but cumbersome for exploratory questions, while generic chat systems can invent details and hide sources.\n\n## Solution\n\nI built a React and Django application that retrieves reference documents, reranks candidates, generates a grounded response, and shows citations. It supports stat lookups, fuzzy correction, session memory, and team-building questions.\n\n## Architecture\n\nChromaDB stores embeddings, Django exposes retrieval and conversation APIs, SQLite persists sessions, and PokeAPI enriches structured results. OpenAI and local Ollama providers share one interface.\n\n## Reliability\n\nCitation cards keep answers verifiable, fallbacks preserve behavior when a model or API is unavailable, and fuzzy matching recovers common input errors.\n\n## Outcome\n\nThe project demonstrates an end-to-end RAG workflow with the retrieval, evidence, and failure-handling concerns required for dependable AI features."
-  },
-  {
-    "id": "sebtravels-travel-website",
-    "title": "SEBTravels",
-    "slug": "sebtravels",
-    "summary": "A responsive travel storefront for Ebiyahe Travel & Tours with tour packages, destination detail, availability tracking, and a direct social booking handoff.",
-    "role": "Full-Stack Developer",
-    "problem": "A travel agency needed a modern way to present charter packages, dates, pricing, airline information, and remaining availability to mobile-first customers.",
-    "solution": "Built a focused React experience with destination cards, detailed modals, an availability tracker, smart filtering for sold-out departures, and a handoff into the agency's booking channel.",
-    "category": "Commerce",
-    "project_state": "live-product",
-    "year": 2025,
-    "stack": ["React", "Vite", "Bootstrap", "JavaScript", "CSS"],
-    "tags": ["Travel", "Booking", "Responsive Design", "SPA"],
-    "featured": false,
-    "status": "published",
-    "cover_image_url": "/assets/SEBTravels.png",
-    "live_url": "https://sebtravels.vercel.app/",
-    "repo_url": "https://github.com/ElaiElaiElai1113/sebtravels",
-    "media": [],
-    "case_study_takeaways": ["Made dense package and availability data easy to scan.", "Used modal detail to preserve browsing context.", "Connected discovery to the existing booking workflow."],
-    "case_study_why": "Shows practical small-business delivery: clear hierarchy, mobile behavior, and a low-friction conversion path.",
-    "case_study_contributions": ["Built the responsive React storefront.", "Implemented destination detail and availability filtering.", "Integrated the direct social booking handoff."],
-    "case_study_md": "# SEBTravels\n\n## Overview\n\nSEBTravels is a live travel storefront for Ebiyahe Travel & Tours and its charter packages to Da Nang, Vietnam.\n\n## Problem\n\nCustomers needed to compare dates, details, airline information, pricing, and availability without navigating a complicated booking system. The agency also wanted to retain its established social channel.\n\n## Solution\n\nI built a mobile-first React experience with an immersive hero, scannable destination cards, modal package detail, and an accordion availability tracker that can hide sold-out departures.\n\n## Technical Approach\n\nThe Vite application uses Bootstrap's responsive system with custom travel styling and lightweight client interactions. Calls to action move interested customers directly into the booking conversation.\n\n## Outcome\n\nThe site gives the agency a professional product surface while keeping the final customer handoff familiar and operationally simple."
-  },
-  {
     "id": "ai-tweet-generator",
     "title": "AI Tweet Generator",
     "slug": "ai-tweet-generator",
-    "summary": "A multi-provider AI writing workspace with reusable templates, batch generation, streaming responses, visual input, live preview, and local history.",
+    "summary": "I built a writing workspace with reusable templates, streaming previews and local history. Starting again cancels the previous generation.",
     "role": "Full-Stack Developer",
     "problem": "Content teams need faster drafting without giving up control over voice, length, provider choice, iteration, and review before publishing.",
     "solution": "Built a configurable writing tool supporting multiple AI providers, template prompts, streamed and batch outputs, image-assisted generation, live preview, favorites, and keyboard-first workflows.",
     "category": "AI",
     "project_state": "source-available",
     "year": 2025,
-    "stack": ["React", "TypeScript", "Vite", "Tailwind CSS", "Groq", "OpenAI"],
-    "tags": ["AI", "Content Generation", "Streaming", "Vision", "Templates"],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Groq",
+      "OpenAI"
+    ],
+    "tags": [
+      "AI",
+      "Content Generation",
+      "Streaming",
+      "Vision",
+      "Templates"
+    ],
     "featured": false,
     "status": "published",
     "cover_image_url": "/assets/AITweetGen.png",
     "repo_url": "https://github.com/ElaiElaiElai1113/AITweetGenerator",
     "media": [],
-    "case_study_takeaways": ["Unified multiple providers behind one interaction model.", "Supported streamed, batch, template, and visual generation.", "Added preview, shortcuts, favorites, and history."],
+    "case_study_takeaways": [
+      "Unified multiple providers behind one interaction model.",
+      "Supported streamed, batch, template, and visual generation.",
+      "Added preview, shortcuts, favorites, and history."
+    ],
     "case_study_why": "Shows how I turn model APIs into a complete, controllable product workflow rather than a prompt-response demo.",
-    "case_study_contributions": ["Built provider adapters and availability detection.", "Implemented templates, streaming, batch, and vision input.", "Designed preview, history, favorites, and keyboard controls."],
-    "case_study_md": "# AI Tweet Generator\n\n## Overview\n\nThis is a configurable AI writing workspace for drafting and comparing social posts.\n\n## Problem\n\nA single text box does not match a real content workflow. Users need reusable prompts, multiple output options, predictable length and tone controls, review context, and provider resilience.\n\n## Solution\n\nI built single, batch, streaming, and vision-assisted modes with twelve categorized templates, tone and creativity controls, character targeting, a realistic preview, history, favorites, and copy or post actions.\n\n## Architecture\n\nTyped adapters normalize Groq, OpenAI, Hugging Face, DeepSeek, and Together AI requests. Custom hooks manage streaming cancellation, while browser APIs handle media previews, clipboard actions, and local persistence.\n\n## Outcome\n\nThe application demonstrates product-level AI integration: configurable inputs, provider fallback, responsive feedback, error handling, and review tools around the model response."
+    "case_study_contributions": [
+      "Built provider adapters and availability detection.",
+      "Implemented templates, streaming, batch, and vision input.",
+      "Designed preview, history, favorites, and keyboard controls."
+    ],
+    "case_study_md": "# AI Tweet Generator\n\n## Overview\n\nThis is a configurable AI writing workspace for drafting and comparing social posts.\n\n## Problem\n\nA single text box does not match a real content workflow. Users need reusable prompts, multiple output options, predictable length and tone controls, review context, and provider resilience.\n\n## Solution\n\nI built single, batch, streaming, and vision-assisted modes with twelve categorized templates, tone and creativity controls, character targeting, a realistic preview, history, favorites, and copy or post actions.\n\n## Architecture\n\nTyped adapters normalize Groq, OpenAI, Hugging Face, DeepSeek, and Together AI requests. Custom hooks manage streaming cancellation, while browser APIs handle media previews, clipboard actions, and local persistence.\n\n## Outcome\n\nThe application demonstrates product-level AI integration: configurable inputs, provider fallback, responsive feedback, error handling, and review tools around the model response.",
+    "featured_order": 23
   },
   {
-    "id": "dailymacros",
-    "title": "DailyMacros",
-    "slug": "dailymacros",
-    "summary": "A full-stack protein shake ordering platform with live nutritional calculations, allergen guidance, flexible pricing, order tracking, and business administration.",
+    "id": "sebtravels-travel-website",
+    "title": "SEBTravels",
+    "slug": "sebtravels",
+    "summary": "I built a responsive travel storefront prototype with destination filters and an availability view for comparing departures.",
     "role": "Full-Stack Developer",
-    "problem": "Customers needed transparent nutrition while composing custom shakes, and operators needed dependable tools for ingredients, prices, allergens, orders, and fulfillment.",
-    "solution": "Built a dual-sided ordering system with a real-time macro engine, unit conversion, allergen warnings, dynamic pricing, QR order tracking, role access, and operational dashboards.",
+    "problem": "A travel agency needed a modern way to present charter packages, dates, pricing, airline information, and remaining availability to mobile-first customers.",
+    "solution": "Built a focused React experience with destination cards, detailed modals, an availability tracker, smart filtering for sold-out departures, and a handoff into the agency's booking channel.",
     "category": "Commerce",
-    "project_state": "live-product",
+    "project_state": "archived-build",
     "year": 2025,
-    "stack": ["React", "TypeScript", "Vite", "Supabase", "Tailwind CSS", "Radix UI"],
-    "tags": ["E-Commerce", "Nutrition", "Admin Dashboard", "Real-Time", "RBAC"],
+    "stack": [
+      "React",
+      "Vite",
+      "Bootstrap",
+      "JavaScript",
+      "CSS"
+    ],
+    "tags": [
+      "Travel",
+      "Booking",
+      "Responsive Design",
+      "SPA"
+    ],
     "featured": false,
-    "status": "published",
-    "cover_image_url": "/assets/DailyMacros.png",
-    "live_url": "https://dailymacros-rho.vercel.app",
-    "repo_url": "https://github.com/ElaiElaiElai1113/dailymacros",
+    "status": "hidden",
+    "cover_image_url": "/assets/SEBTravels.png",
+    "live_url": null,
+    "repo_url": "https://github.com/ElaiElaiElai1113/sebtravels",
     "media": [],
-    "case_study_takeaways": ["Calculated nutrition and price as ingredients changed.", "Handled units, allergens, and pricing models.", "Connected ordering with staff and admin operations."],
-    "case_study_why": "Demonstrates complex commerce rules, live computation, and role-specific operational software in one product.",
-    "case_study_contributions": ["Designed full-stack data and order flows.", "Implemented macro, conversion, allergen, and pricing engines.", "Built menu, fulfillment, and audit administration."],
-    "case_study_md": "# DailyMacros\n\n## Overview\n\nDailyMacros is a live ordering platform where customers build protein shakes with immediate nutrition and price feedback while staff manage the menu and fulfillment.\n\n## Problem\n\nCustom ingredients create combinatorial pricing, unit, allergen, and nutrition rules. Hiding calculations until checkout creates errors and weakens trust.\n\n## Solution\n\nI built an interactive builder that converts ingredient units, updates macros and price in real time, flags allergens, and supports presets and custom orders. QR-linked tracking keeps customers informed.\n\n## Operations\n\nStaff and administrators manage drinks, ingredients, add-ons, pricing modes, order states, labels, and audit records through role-protected tools. Supabase provides authentication, data, and synchronized updates.\n\n## Outcome\n\nThe product joins a transparent customer experience with the controls needed to keep a configurable menu accurate and fulfill orders reliably."
-  },
-  {
-    "id": "godavao-rideshare",
-    "title": "GoDavao — Rideshare Platform",
-    "slug": "godavao-rideshare",
-    "summary": "Our team thesis explored how passengers in Davao City could find drivers with overlapping routes and share the fare.",
-    "role": "Full-Stack Developer · Thesis team",
-    "delivery_label": "Team thesis",
-    "problem": "Davao riders and drivers needed transportation options tailored to local patterns, including shared rides, group fares, custom routes, and hourly vehicle hire.",
-    "solution": "Our team built a Flutter and Supabase prototype that matches passengers to routes, tracks rides and calculates shared fares.",
-    "category": "Mobile",
-    "project_state": "source-available",
-    "year": 2025,
-    "stack": ["Flutter", "Dart", "Supabase", "PostgreSQL", "OSRM", "Provider"],
-    "tags": ["Mobile", "Rideshare", "Maps", "Real-Time", "Geolocation"],
-    "featured": false,
-    "status": "published",
-    "cover_image_url": "/assets/GoDavao.png",
-    "repo_url": "https://github.com/ElaiElaiElai1113/GoDavao",
-    "media": [],
-    "case_study_takeaways": ["Drivers can create and adjust routes.", "Passengers can compare routes and follow a ride in real time.", "Tests cover minimum fares and night surcharges."],
-    "case_study_why": "Two riders may share only part of a trip. The prototype connects route matching with distance-based pricing.",
-    "case_study_md": "## A shared route in Davao City\n\nGoDavao was our team thesis at Ateneo de Davao University. We explored how drivers could share a planned route and pick up passengers headed in the same direction.\n\n## Route matching\n\nThe Flutter prototype uses OSRM for routing and lets drivers adjust the path manually. Supabase stores pickup and destination information and provides real-time updates during a ride.\n\n## Fare rules\n\nThe app calculates shared fares using distance. The public repository includes tests for minimum fares and night surcharges, so readers can inspect how those rules affect the total."
+    "case_study_takeaways": [
+      "Made dense package and availability data easy to scan.",
+      "Used modal detail to preserve browsing context.",
+      "Connected discovery to the existing booking workflow."
+    ],
+    "case_study_why": "Shows practical small-business delivery: clear hierarchy, mobile behavior, and a low-friction conversion path.",
+    "case_study_contributions": [
+      "Built the responsive React storefront.",
+      "Implemented destination detail and availability filtering.",
+      "Integrated the direct social booking handoff."
+    ],
+    "case_study_md": "# SEBTravels\n\n## Overview\n\nSEBTravels is a live travel storefront for Ebiyahe Travel & Tours and its charter packages to Da Nang, Vietnam.\n\n## Problem\n\nCustomers needed to compare dates, details, airline information, pricing, and availability without navigating a complicated booking system. The agency also wanted to retain its established social channel.\n\n## Solution\n\nI built a mobile-first React experience with an immersive hero, scannable destination cards, modal package detail, and an accordion availability tracker that can hide sold-out departures.\n\n## Technical Approach\n\nThe Vite application uses Bootstrap's responsive system with custom travel styling and lightweight client interactions. Calls to action move interested customers directly into the booking conversation.\n\n## Outcome\n\nThe site gives the agency a professional product surface while keeping the final customer handoff familiar and operationally simple.",
+    "client_work": false,
+    "featured_order": 24
   }
 ]

@@ -1,3 +1,6 @@
+import { InventoryExample } from "@/components/InventoryExample";
+import { Lab } from "@/components/Lab";
+import { DemoTen } from "@/components/DemoTen";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router-dom";
@@ -25,7 +28,7 @@ function renderWithProviders(ui: React.ReactNode) {
 }
 
 describe("hiring-focused portfolio content", () => {
-  it("links V9 to the archive, featured studies and both résumé actions", () => {
+  it("links V10 to the archive, featured studies and both résumé actions", () => {
     const { container } = renderWithProviders(<UniqueHomePage />);
     const hrefs = Array.from(container.querySelectorAll("a"), (a) =>
       a.getAttribute("href"),
@@ -53,42 +56,28 @@ describe("hiring-focused portfolio content", () => {
     );
   });
 
-  it("compares the sample listings, resets after dismissal and opens the full project", async () => {
-    renderWithProviders(<UniqueHomePage />);
-    fireEvent.click(screen.getByRole("button",{name:"Next story"}));
-    const trigger = screen.getByRole("button", {
-      name: "Compare two listings",
-    });
-    fireEvent.click(trigger);
-    const modal = within(await screen.findByRole("dialog"));
-    expect(modal.getByText(/Sample data/)).toBeVisible();
-    expect(modal.getByText("A-1042")).toBeVisible();
-    expect(modal.getByLabelText("Stock number")).toHaveValue("A-1042");
-    expect(modal.getByText("/cars/248")).toBeVisible();
-    expect(modal.getByDisplayValue("/cars/591")).toBeVisible();
-    fireEvent.click(modal.getByRole("button", { name: "Check listings" }));
-    expect(modal.getByRole("status")).toHaveTextContent("Keep both listings");
-    fireEvent.click(modal.getByRole("button", { name: "Close" }));
-    fireEvent.click(trigger);
-    expect(within(screen.getByRole("dialog")).getByRole("status")).toHaveTextContent("Ready to compare");
-    fireEvent.click(
-      within(screen.getByRole("dialog")).getByRole("button", {
-        name: "Case study",
-      }),
+  it("compares listings and starts fresh when the inline example is remounted", () => {
+    const example = (
+      <InventoryExample inline>
+        <a href="#inventory-matching">Read about inventory matching</a>
+      </InventoryExample>
     );
-    expect(screen.getByText("Full project")).toHaveAttribute(
-      "href",
-      "/projects/easydrive-ecosystem",
-    );
+    const mounted = renderWithProviders(example);
+    expect(screen.getByText(/Sample data/)).toBeVisible();
+    expect(screen.getByText("A-1042")).toBeVisible();
+    expect(screen.getByLabelText("Stock number")).toHaveValue("A-1042");
+    expect(screen.getByText("/cars/248")).toBeVisible();
+    expect(screen.getByDisplayValue("/cars/591")).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Check listings" }));
+    expect(screen.getByRole("status")).toHaveTextContent("Keep both listings");
+    mounted.unmount();
+    renderWithProviders(example);
+    expect(screen.getByRole("status")).toHaveTextContent("Ready to compare");
   });
 
   it("validates edits, flags duplicates and clears stale inventory results", () => {
-    renderWithProviders(<UniqueHomePage />);
-    fireEvent.click(screen.getByRole("button",{name:"Next story"}));
-    fireEvent.click(
-      screen.getByRole("button", { name: "Compare two listings" }),
-    );
-    const modal = within(screen.getByRole("dialog"));
+    renderWithProviders(<InventoryExample inline>{null}</InventoryExample>);
+    const modal = screen;
     const check = (expected: string) => {
       fireEvent.click(modal.getByText("Check listings"));
       expect(modal.getByRole("status")).toHaveTextContent(expected);
@@ -110,58 +99,131 @@ describe("hiring-focused portfolio content", () => {
     check("Keep both listings");
   });
 
-  it("makes platform engineering and the separate reconstruction visible from home", () => {
+  it("separates the six highlights, client work and independent examples", () => {
     renderWithProviders(<UniqueHomePage />);
-    expect(screen.getByRole("link", { name: /Explore the learning platform/i })).toHaveAttribute("href", "/projects/canopy#knowledge");
-    expect(screen.getByRole("link",{name:"Compare two listings"})).toHaveAttribute("href","/projects/easydrive-ecosystem#compare");
-    expect(screen.getByRole("link",{name:"Explore work"})).toHaveAttribute("href","/#selected-work");
-    const featured = within(screen.getByRole("region", { name: /Selected work/i }));
-    expect(featured.getAllByRole("heading", { level: 3 }).map(el => el.textContent))
-      .toEqual(["Canopy", "Synergize Business Group", "LeadFlow / RentalOps","EasyDrive Canada"]);
-    expect(featured.getByText(/team contribution · independent demo/i)).toBeVisible();
+    const featured = within(
+      screen.getByRole("region", { name: /Selected work/i }),
+    );
+    const cards = () =>
+      featured
+        .getAllByRole("link", { name: /^Read about / })
+        .map((a) => a.getAttribute("href")?.split("/").pop());
+    const client = [
+      "synergize-business-group",
+      "internal-operations",
+      "easydrive-ecosystem",
+      "stadiops",
+      "yaya-driver",
+    ];
+    expect(cards()).toEqual([
+      client[0],
+      "canopy",
+      ...client.slice(1, 4),
+      "ai-call-review",
+      "yaya-driver",
+    ]);
+    expect(
+      featured.getByRole("link", { name: "Switch learners" }),
+    ).toHaveAttribute("href", "/projects/canopy#knowledge");
+    expect(featured.getByText(/Independent demo · Public code/i)).toBeVisible();
+    fireEvent.click(featured.getByRole("button", { name: "Client work" }));
+    expect(cards()).toEqual(client);
+    fireEvent.click(featured.getByRole("button", { name: "AI & demos" }));
+    expect(cards()).toEqual(["canopy", "ai-call-review"]);
+    expect(screen.getByRole("link", { name: "Client work" })).toHaveAttribute(
+      "href",
+      "/#clients",
+    );
   });
 
-  it("cycles project stories and links directly to the regression test", () => {
+  it("keeps live examples separate and links to the regression test", () => {
     renderWithProviders(<UniqueHomePage />);
-    const stories = within(
-      screen.getByRole("region", { name: "Project stories" }),
+    const demos = within(
+      screen.getByRole("region", { name: /What happens when things go wrong/ }),
     );
-    const next = stories.getByRole("button", { name: "Next story" });
-    expect(stories.getByRole("article")).toHaveTextContent("Synergize");
-    fireEvent.click(next);
-    expect(stories.getByRole("article")).toHaveTextContent("EasyDrive");
-    fireEvent.keyDown(next, { key: "ArrowRight" });
-    expect(stories.getByRole("article")).toHaveTextContent("Canopy");
-    fireEvent.click(next);
-    expect(stories.getByRole("article")).toHaveTextContent("Synergize");
-    fireEvent.click(screen.getByRole("button", { name: /All 21 projects/i }));
-    fireEvent.click(screen.getByRole("button", { name: /Company Watch/i }));
+    fireEvent.click(demos.getByText("Apply correction"));
+    fireEvent.click(demos.getByText("Approve old version"));
+    expect(demos.getByRole("status")).toHaveTextContent("Nothing was approved");
+    fireEvent.click(demos.getByText("Review changes"));
+    fireEvent.click(demos.getByText("Approve 38 hours"));
+    expect(demos.getByRole("status")).toHaveTextContent(
+      "Only the revised submission",
+    );
+    fireEvent.click(demos.getByText("Inventory"));
+    expect(demos.getByText("Partial feed")).toBeVisible();
+    fireEvent.click(demos.getByText("Approvals"));
+    expect(demos.getByText("36 hours")).toBeVisible();
     expect(
-      screen.getByRole("link", { name: "Regression test" }),
+      screen.getByRole("link", { name: /Company Watch.*Read test/i }),
     ).toHaveAttribute(
       "href",
       expect.stringMatching(/tests\/worker\.test\.ts#L185$/),
     );
   });
 
-  it("keeps dialog keystrokes and swipes inside the active story", () => {
+  it("preserves workflow state when opening and closing the archive", () => {
     renderWithProviders(<UniqueHomePage />);
-    const stories = within(
-      screen.getByRole("region", { name: "Project stories" }),
-    );
-    fireEvent.click(stories.getByRole("button", { name: "Next story" }));
-    fireEvent.click(
-      stories.getByRole("button", { name: "Compare two listings" }),
-    );
-    const stock = screen.getByLabelText("Stock number");
-    expect(fireEvent.keyDown(stock, { key: "ArrowLeft" })).toBe(true);
+    fireEvent.click(screen.getByText("Apply correction"));
+    fireEvent.click(screen.getByText("All 23 projects"));
+    const filter = screen.getByRole("searchbox");
+    fireEvent.change(filter, { target: { value: "timesheet" } });
+    expect(fireEvent.keyDown(filter, { key: "ArrowLeft" })).toBe(true);
     const touches = [{ clientX: 220, clientY: 150 }];
-    fireEvent.touchStart(stock, { touches, changedTouches: touches });
-    fireEvent.touchEnd(stock, {
+    fireEvent.touchStart(filter, { touches, changedTouches: touches });
+    fireEvent.touchEnd(filter, {
       changedTouches: [{ clientX: 50, clientY: 150 }],
     });
+    expect(
+      screen.getByRole("link", { name: /Operations & reporting/i }),
+    ).toHaveAttribute("href", "/projects/internal-operations");
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
-    expect(stories.getByRole("article")).toHaveTextContent("EasyDrive");
+    expect(screen.getByText("Approve old version")).toBeVisible();
+  });
+
+  it.each([
+    [
+      "ai-call-review",
+      [
+        "Correct speaker",
+        "Review new transcript",
+        "Reassess question",
+        "Try AI suggestion",
+      ],
+      "Review kept",
+    ],
+    [
+      "yaya-driver",
+      [
+        "Approve employer",
+        "Move to Tuesday",
+        "Accept old offer",
+        "Review Tuesday",
+        "Accept Tuesday",
+      ],
+      "Accepted",
+    ],
+    [
+      "internal-operations",
+      ["KPI edits", "Try as teammate", "Try as Sam", "Remove duplicate"],
+      "Corrected",
+    ],
+    [
+      "easydrive-ecosystem",
+      ["Appointments", "Book 10 AM", "Book 10 AM again", "Book 10:30 AM"],
+      "Two people, two separate appointments.",
+    ],
+    [
+      "synergize-business-group",
+      ["Complete both", "Inspect receipt", "Retry first order"],
+      "Already completed",
+    ],
+  ] as const)("handles and resets the %s example", (slug, actions, result) => {
+    renderWithProviders(<DemoTen slug={slug} />);
+    for (const name of actions)
+      fireEvent.click(screen.getByRole("button", { name }));
+    expect(document.body).toHaveTextContent(result);
+    fireEvent.click(screen.getByRole("button", { name: "Reset" }));
+    expect(document.body).not.toHaveTextContent(result);
   });
 
   it("avoids a redundant form handoff when already on the contact page", () => {
@@ -192,9 +254,9 @@ describe("hiring-focused portfolio content", () => {
     const text = "Can we discuss bookings & fees? #team";
     fireEvent.change(input, { target: { value: text } });
     fireEvent.click(screen.getByText("Preview message"));
-    expect(within(screen.getByRole("dialog")).getByRole("status")).toHaveTextContent(
-      "Nothing has been sent",
-    );
+    expect(
+      within(screen.getByRole("dialog")).getByRole("status"),
+    ).toHaveTextContent("Nothing has been sent");
     const url = new URL(
       screen.getByText("Open email draft").getAttribute("href")!,
     );
@@ -209,22 +271,25 @@ describe("hiring-focused portfolio content", () => {
 
   it("filters the project picker and opens an interactive ledger", () => {
     renderWithProviders(<UniqueHomePage />);
-    fireEvent.click(screen.getByText("All 21 projects"));
+    fireEvent.click(screen.getByText("All 23 projects"));
     const filter = screen.getByRole("searchbox");
     fireEvent.change(filter, { target: { value: "unmatched-query-xyz" } });
     expect(screen.getByText(/No matching projects/)).toBeVisible();
     fireEvent.click(screen.getByText("Clear search"));
-    expect(within(screen.getByRole("dialog")).getByRole("status")).toHaveTextContent("21 of 21");
+    expect(
+      within(screen.getByRole("dialog")).getByRole("status"),
+    ).toHaveTextContent("23 of 23");
     fireEvent.change(filter, { target: { value: "Synergize" } });
-    fireEvent.click(
-      screen.getByRole("button", { name: /Synergize Business Group/ }),
-    );
-    fireEvent.click(screen.getByRole("button", { name: "Ledger" }));
-    expect(within(screen.getByRole("dialog")).getByRole("status")).toHaveTextContent(/first success/);
-    expect(screen.getByText("Full project")).toHaveAttribute(
-      "href",
-      "/projects/synergize-business-group",
-    );
+    expect(
+      screen.getByRole("link", { name: /Synergize Business Group/ }),
+    ).toHaveAttribute("href", "/projects/synergize-business-group");
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    renderWithProviders(<Lab ledger />);
+    fireEvent.click(screen.getByText("Add 25 credits"));
+    fireEvent.click(screen.getByText("Retry request"));
+    expect(screen.getByText("125 credits")).toBeVisible();
+    fireEvent.click(screen.getByText("Reuse ID for 30 credits"));
+    expect(screen.getByText(/Conflict/)).toBeVisible();
   });
 
   it("builds an editable email draft for the selected service", () => {
@@ -285,13 +350,19 @@ describe("hiring-focused portfolio content", () => {
         </MemoryRouter>
       </QueryClientProvider>,
     );
-    expect(screen.getByRole("heading", { name: "Learning platform · Team contract" })).toHaveFocus();
+    expect(
+      screen.getByRole("heading", {
+        name: "Learning platform · Team contract",
+      }),
+    ).toHaveFocus();
   });
 
   it("connects the dated learning platform role to the three engineering studies", () => {
     renderWithProviders(<ExperiencePage />);
     expect(
-      screen.getByRole("heading", { name: "Learning platform · Team contract" }),
+      screen.getByRole("heading", {
+        name: "Learning platform · Team contract",
+      }),
     ).toBeVisible();
     expect(screen.getByText(/June – December 2026/)).toBeVisible();
     for (const slug of ["canopy", "ai-onboarding", "ai-evaluation"]) {

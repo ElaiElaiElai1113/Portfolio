@@ -1,3 +1,5 @@
+import { VerificationNote } from "@/components/VerificationNote";
+import {DemoTen} from "@/components/DemoTen";
 import { createPortal } from "react-dom";
 import { Lab, Proof } from "@/components/Lab";
 import { ContactDialog } from "@/components/ContactDialog";
@@ -32,6 +34,9 @@ import { SEO } from "@/components/SEO";
 import { parseCaseStudy } from "@/lib/caseStudy";
 
 const topics = {
+  "internal-operations":["Web application","Discuss internal tools"],
+  "ai-call-review":["Existing system","Discuss AI review"],
+  "yaya-driver":["Web application","Discuss a marketplace"],
   "leadflow-ai": ["LeadFlow · Failed handoff","Discuss a failed handoff"],
   "leadflow-onboardnow": ["LeadFlow · Failed handoff","Discuss a failed handoff"],
   canopy: ["Canopy · AI project","Discuss an AI project"],
@@ -286,6 +291,7 @@ export default function ProjectDetailPage() {
           {/* Action Buttons */}
           <div className="flex flex-wrap gap-3">
             {topic&&<ContactDialog topic={topic[0]}><Button>{topic[1]} <ArrowRight/></Button></ContactDialog>}
+            {!["canopy","zazasync","leadflow-ai"].includes(project.slug)&&<Button asChild variant="outline"><Link to="#experiment">Try the example</Link></Button>}
             {slug==="easydrive-ecosystem"&&<Button asChild variant="outline"><Link to="#compare">Compare two listings</Link></Button>}
             {slug==="synergize-business-group"&&<Button asChild variant="outline"><Link to="#ledger">Try a credit adjustment</Link></Button>}
             {caseStudyBody&&<Button asChild variant="outline"><Link to="#case-study">Read case study</Link></Button>}
@@ -337,7 +343,10 @@ export default function ProjectDetailPage() {
 
       )}
 
+      <DemoTen slug={project.slug} key={project.slug}/>
+      <VerificationNote slug={project.slug} key={"checks-"+project.slug}/>
       {slug==="easydrive-ecosystem"&&<div className="portfolio" id="compare"><div className="study inline9" data-panel="demo"><InventoryExample inline><Link className="text" to="#inventory-matching">Read about inventory matching <ArrowRight/></Link></InventoryExample></div></div>}
+      {slug==="leadflow-ai"&&<div className="portfolio"><Lab crm/></div>}
       {slug==="synergize-business-group"&&<div id="ledger" className="grid lg:grid-cols-2 gap-6 items-center"><div><h2 className="text-3xl font-bold mb-3">One adjustment, even after a retry</h2><p>I built the member marketplace and its private credit ledger. If a response goes missing, repeating the same adjustment must leave one traceable entry. Try it with an illustrative account.</p></div><Lab ledger/></div>}
       {inlineDemo ? (
         <Walkthrough
@@ -349,7 +358,7 @@ export default function ProjectDetailPage() {
           showReader={isCanopy}
           ref={walkthrough}
         />
-      ) : (
+      ) : ["internal-operations","ai-call-review","yaya-driver"].includes(project.slug) ? null : (
         <ScrollReveal delay={0.2}>
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}

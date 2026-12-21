@@ -1,0 +1,260 @@
+.portfolio .cover10 img.scene10 {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+.portfolio .cover10 .scene10 {
+  width: 100%;
+}
+.portfolio .cover3 strong,
+.portfolio .cover5 strong {
+  font-size: clamp(25px, 3vw, 43px);
+}
+.cover4 {
+  background: #843318;
+}
+.cover5 {
+  background: #671536;
+}
+.portfolio .extra10 {
+  margin: 20px 0 0;
+}
+.mobileFeature {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  border: 1px solid var(--line);
+  margin-top: 28px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--panel);
+}
+.mobileFeature > div {
+  padding: 26px 30px;
+}
+.mobileFeature .phoneArt {
+  display: block;
+  position: relative;
+  background: #105968;
+  min-height: 195px;
+}
+.mobileFeature img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right;
+}
+.portfolio .mobileFeature h3 {
+  font-size: 29px;
+  letter-spacing: -0.04em;
+  margin: 6px 0;
+}
+.portfolio .mobileFeature p {
+  font-size: 17px;
+  max-width: 63ch;
+}
+.portfolio .mobileFeature > div a {
+  font-size: 15px;
+  color: var(--blue);
+  margin-top: 8px;
+}
+.auditScenarios {
+  scroll-margin-top: 15px;
+  color: var(--ink);
+  font-family: DM, sans-serif;
+}
+.auditScenarios .examples10 {
+  margin: 0 0 14px;
+}
+.auditScenarios:focus {
+  outline: 0;
+}
+.sim10 {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.record10 {
+  padding: 14px 16px;
+  border-radius: 15px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+.record10 > div,
+.record10 b {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.record10 span {
+  font-size: 13px;
+  color: var(--portfolio-muted);
+}
+.record10 b i {
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 12px;
+  width: 30px;
+  height: 30px;
+  border-radius: 100%;
+  color: #fff;
+  background: #6447c9;
+}
+.record10 .week10 {
+  margin-top: 12px;
+  gap: 5px;
+}
+.week10 > div {
+  border-radius: 8px;
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  padding: 6px 0;
+  background: var(--soft);
+}
+.week10 .revised {
+  box-shadow: inset 0 0 0 1px var(--blue);
+  color: var(--blue);
+}
+.record10 .wave10 {
+  gap: 2px;
+  margin: 8px 0;
+  height: 47px;
+}
+.wave10 i {
+  width: 100%;
+  border-radius: 5px;
+  background: var(--blue);
+}
+.wave10 i:nth-child(-n + 23) {
+  opacity: 0.45;
+}
+@media (max-width: 800px) {
+  .sim10 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mobileFeature {
+    grid-template-columns: 1fr;
+    margin-top: 22px;
+  }
+  .mobileFeature .phoneArt {
+    min-height: auto;
+    aspect-ratio: 2.3;
+    overflow: hidden;
+  }
+  .mobileFeature img {
+    object-position: 50% 47%;
+  }
+  .mobileFeature .phoneArt:before {
+    content: "Mobile + web";
+    position: absolute;
+    z-index: 1;
+    left: 6%;
+    top: 40%;
+    font-size: clamp(20px, 6vw, 31px);
+    font-weight: 700;
+    color: white;
+    letter-spacing: -0.04em;
+  }
+  .mobileFeature > div {
+    padding: 19px;
+  }
+  .portfolio .mobileFeature h3 {
+    font-size: 23px;
+  }
+  .portfolio .mobileFeature p {
+    font-size: 16px;
+  }
+  .portfolio .cover3 strong,
+  .portfolio .cover5 strong {
+    font-size: clamp(23px, 6.8vw, 37px);
+  }
+  .record10 {
+    padding: 11px;
+  }
+  .auditScenarios .examples10 button {
+    font-size: 13px;
+    padding: 6px 9px;
+  }
+  .auditScenarios .examples10 {
+    gap: 4px;
+  }
+}
+@media (max-width: 380px) {
+  .portfolio .filters10 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .filters10 button {
+    padding: 6px 4px;
+  }
+  .record10 span {
+    font-size: 12px;
+  }
+  .record10 {
+    font-size: 14px;
+  }
+  .portfolio .cover10 small {
+    font-size: 12px;
+  }
+  .record10 > div {
+    gap: 3px;
+  }
+  .record10 b i {
+    display: none;
+  }
+  .auditScenarios .examples10 button {
+    font-size: 12px;
+    padding: 5px 6px;
+  }
+}
+
+.verification10 {
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font:
+    16px/1.6 DM,
+    sans-serif;
+  border-radius: 16px;
+  padding: 0 21px;
+}
+.verification10 summary {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 650;
+  cursor: pointer;
+  min-height: 58px;
+  list-style: none;
+}
+.verification10 summary::-webkit-details-marker {
+  display: none;
+}
+.verification10 summary svg:first-child {
+  color: var(--blue);
+}
+.verification10 summary svg:last-child {
+  margin-left: auto;
+}
+.verification10[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.verification10 p {
+  max-width: 73ch;
+  color: var(--portfolio-muted);
+  padding: 3px 0 20px;
+}
+.verification10 h3 {
+  font-size: 20px;
+  letter-spacing: -0.03em;
+  font-weight: 650;
+}
+@media (max-width: 410px) {
+  .verification10 {
+    font-size: 15px;
+    padding: 0 13px;
+  }
+}

@@ -7,14 +7,23 @@
     "start_date": "2026-03-01",
     "end_date": null,
     "current": true,
-    "description": "Building web applications, AI integrations and workflow automation for clients.",
+    "description": "Building marketplaces, internal reporting tools and workflow integrations for clients.",
     "bullets": [
       "Owned architecture, frontend, backend, data, integrations, deployment, and maintenance as the sole full-stack developer for the majority of engagements",
-      "Added checks for duplicate and incomplete inventory records at EasyDrive and wrote Playwright tests for appointment management",
-      "Built the Synergize Business Group marketplace as sole full-stack developer, including its retry-safe credit ledger and admin history",
+      "Built inventory imports, appointment APIs and monthly and biweekly quote calculations for EasyDrive",
+      "Built Synergize credit workflows with database transactions and retry handling for administrative adjustments",
+      "Developed timesheet approvals, KPI corrections and Shopify signup reconciliation for a private operations team",
       "Automated FormBay submissions for pvDOCS with Playwright, including validation and duplicate prevention"
     ],
-    "skills": ["React", "TypeScript", "Next.js", "Supabase", "PostgreSQL", "Shopify", "Playwright"],
+    "skills": [
+      "React",
+      "TypeScript",
+      "Next.js",
+      "Supabase",
+      "PostgreSQL",
+      "Shopify",
+      "Playwright"
+    ],
     "sort_order": 0
   },
   {
@@ -31,7 +40,16 @@
       "Built a Django Locator Slip system and contributed to a Flutter/Supabase fleet management application",
       "Collaborated with stakeholders on requirements, implementation, testing, and documentation"
     ],
-    "skills": ["Django", "Python", "Flutter", "Dart", "Supabase", "Requirements", "Testing", "Documentation"],
+    "skills": [
+      "Django",
+      "Python",
+      "Flutter",
+      "Dart",
+      "Supabase",
+      "Requirements",
+      "Testing",
+      "Documentation"
+    ],
     "sort_order": 1
   },
   {
@@ -47,7 +65,12 @@
     "bullets": [
       "Held a project-management role supporting planning, delivery coordination, and stakeholder communication for Ateneo SAMAHAN initiatives"
     ],
-    "skills": ["Project Management", "Stakeholder Communication", "Documentation", "Team Coordination"],
+    "skills": [
+      "Project Management",
+      "Stakeholder Communication",
+      "Documentation",
+      "Team Coordination"
+    ],
     "sort_order": 2
   },
   {
@@ -64,7 +87,13 @@
       "Managed production workflows and documentation systems",
       "Coordinated with various teams for successful event execution"
     ],
-    "skills": ["Event Management", "Documentation", "Team Coordination", "Logistics", "Agile"],
+    "skills": [
+      "Event Management",
+      "Documentation",
+      "Team Coordination",
+      "Logistics",
+      "Agile"
+    ],
     "sort_order": 3
   },
   {
@@ -81,7 +110,13 @@
       "Coordinated tenant and vendor communications",
       "Improved workflow organization and reporting accuracy"
     ],
-    "skills": ["Administrative Support", "Data Entry", "Communication", "Research", "Organization"],
+    "skills": [
+      "Administrative Support",
+      "Data Entry",
+      "Communication",
+      "Research",
+      "Organization"
+    ],
     "sort_order": 4
   }
 ]

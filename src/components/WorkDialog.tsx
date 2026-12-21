@@ -136,7 +136,9 @@ export function WorkDialog({
 
 function ProjectSearch() {
   const [query, setQuery] = useState("");
-  const matches = published.filter(p => matchesProject(p as Project, query, "All"));
+  const matches = published.filter((p) =>
+    matchesProject(p as Project, query, "All"),
+  );
   return (
     <>
       <div className="label">Portfolio · {published.length} projects</div>
@@ -171,25 +173,19 @@ function ProjectSearch() {
         {matches.length === 0 &&
           "No matching projects. Try a different name or tool."}
         {matches.map((p) => {
-          const study = (Object.keys(studies) as Study[]).find(
-            (key) => studies[key].slug === p.slug,
-          );
           const summary = (
             <>
               <span>
                 {p.title}
                 <small>
-                  {[p.category, ...(p.additional_categories ?? [])].join(" · ")} · {p.delivery_label ?? p.role}
+                  {[p.category, ...(p.additional_categories ?? [])].join(" · ")}{" "}
+                  · {p.delivery_label ?? p.role}
                 </small>
               </span>
               <ArrowRight aria-hidden="true" />
             </>
           );
-          return study && study !== "draft" ? (
-            <WorkDialog key={p.slug} study={study}>
-              <button>{summary}</button>
-            </WorkDialog>
-          ) : (
+          return (
             <Link key={p.slug} to={"/projects/" + p.slug}>
               {summary}
             </Link>

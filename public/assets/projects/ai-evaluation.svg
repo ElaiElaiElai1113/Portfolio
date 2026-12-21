@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img">
-<title>Spoken word counts across three script samples</title>
+<title>Script review</title>
 <defs>
  <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#9edbc5" opacity=".19"/></pattern>
  <radialGradient id="light"><stop stop-color="#9edbc5" stop-opacity=".15"/><stop offset="1" stop-color="#9edbc5" stop-opacity="0"/></radialGradient>
@@ -7,14 +7,8 @@
 <rect width="960" height="540" fill="#111720"/>
 <rect width="960" height="540" fill="url(#dots)"/>
 <ellipse cx="520" cy="260" rx="520" ry="340" fill="url(#light)"/>
-<g font-family="Arial,sans-serif" fill="#f4f6fa" font-size="32" color="#9edbc5">
-<text x="114" y="198" font-size="34" fill="white">Original</text>
-<rect x="284" y="166" width="437.61" height="38" rx="6" fill="currentColor" opacity="0.6"/><text x="770" y="198" font-size="36" fill="currentColor">503</text>
-<text x="114" y="290" font-size="34" fill="white">Timed</text>
-<rect x="284" y="258" width="407.16" height="38" rx="6" fill="currentColor" opacity="0.4"/><text x="770" y="290" font-size="36" fill="currentColor">468</text>
-<text x="114" y="382" font-size="34" fill="white">Replay</text>
-<rect x="284" y="350" width="455.88" height="38" rx="6" fill="currentColor" opacity="1"/><text x="770" y="382" font-size="36" fill="currentColor">524</text>
-<text x="326" y="465" font-size="28" fill="currentColor">Spoken words per script</text>
-
-</g>
-</svg>
+<g font-family="Arial,sans-serif" font-size="34" fill="#f4f6fa">
+<text x="95" y="168" fill="#98eace">Script review</text>
+<text x="95" y="256" fill="#adbad2">[ Cut to a close-up ]</text>
+<text x="95" y="320">“Here’s what we learned.”</text>
+<text x="95" y="414" fill="#98eace" font-size="24">Count the narration only</text></g></svg>

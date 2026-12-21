@@ -8,6 +8,11 @@
   "installCommand": "npm install --legacy-peer-deps",
   "redirects": [
     {
+      "source": "/projects/sebtravels",
+      "destination": "/projects",
+      "permanent": false
+    },
+    {
       "source": "/projects/draft-recovery",
       "destination": "/projects/canopy",
       "permanent": true

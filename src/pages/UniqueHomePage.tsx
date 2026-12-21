@@ -2,21 +2,16 @@ import pageMeta from "@/data/pageMeta.json";
 import { useLayoutEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Code, Workflow, Layers } from "lucide-react";
-import { testURL } from "@/lib/canopy";
-import { ProjectStories } from "@/components/ProjectStories";
-import { UniqueHero } from "@/components/UniqueHero";
-import { ArchiveDialog, WorkDialog } from "@/components/WorkDialog";
+import {HeroTen,SelectedTen} from "@/components/FrontTen";
 import { ContactDialog } from "@/components/ContactDialog";
 import { ResumeActions } from "@/components/ResumeActions";
 import { SEO } from "@/components/SEO";
-import { canopy, synergy, studies, leadFlow, easy } from "@/lib/featuredWork";
-
 export default function UniqueHomePage() {
   const { hash, key } = useLocation();
   useLayoutEffect(() => {
     if (!hash) return;
     const target = document.getElementById(
-      hash === "#work" ? "selected-work" : hash.slice(1),
+      hash === "#clients" || hash === "#work" ? "selected-work" : hash.slice(1),
     );
     target?.focus({ preventScroll: true });
     target?.scrollIntoView?.();
@@ -25,178 +20,7 @@ export default function UniqueHomePage() {
     <div className="portfolio">
       <SEO {...pageMeta["/"]} />
       <div className="wrap">
-        <UniqueHero />
-        <section
-          id="selected-work"
-          tabIndex={-1}
-          className="section projects"
-          aria-labelledby="selected"
-        >
-          <div className="row">
-            <h2 id="selected">
-              <Link
-                to="/projects"
-                aria-label="Selected work, open project archive"
-              >
-                Selected work
-              </Link>
-            </h2>
-            <ArchiveDialog />
-          </div>
-          <article className="flagship">
-            <div className="flag-main">
-              <div className="label">{canopy.delivery_label}</div>
-              <h3>
-                <Link to="/projects/canopy">
-                  Canopy
-                  <ArrowUpRight aria-hidden />
-                </Link>
-              </h3>
-              <p>
-                I built course publishing and progress tracking on a learning
-                platform team. I created Canopy independently to show how I
-                protect learner data and recover interrupted work.
-              </p>
-              <Link className="flag-tech" to="/projects/canopy#architecture">
-                React · Node.js · PostgreSQL · WebRTC{" "}
-                <ArrowUpRight aria-hidden />
-              </Link>
-              <div className="flag-links">
-                <Link to="/projects/canopy#knowledge">
-                  Explore the learning platform <ArrowRight aria-hidden />
-                </Link>
-                <a href={testURL} target="_blank" rel="noreferrer">
-                  Read the retry test <ArrowUpRight aria-hidden />
-                </a>
-              </div>
-            </div>
-            <div className="flag-menu">
-              <Link
-                className="flag-art"
-                to="/projects/canopy"
-                aria-label="Open the Canopy case study"
-              >
-                <img
-                  src={canopy.cover_image_url}
-                  alt={canopy.cover_alt}
-                  width="1280"
-                  height="720"
-                />
-              </Link>
-            </div>
-          </article>
-          <div className="cards">
-            <article>
-              <WorkDialog study="synergy">
-                <button
-                  className="visual gold"
-                  aria-label="Open the Synergize Business Group case study"
-                >
-                  <img
-                    src={synergy.cover_image_url}
-                    width="1265"
-                    height="712"
-                    alt="Synergize business credit marketplace"
-                  />
-                </button>
-              </WorkDialog>
-              <div className="label">Sole full-stack developer</div>
-              <h3>
-                <Link to={"/projects/" + studies.synergy.slug}>
-                  Synergize Business Group
-                </Link>
-              </h3>
-              <p>
-                Admins can trace every balance change in the marketplace I
-                built. Retrying the same adjustment leaves the balance
-                unchanged.
-              </p>
-              <Link
-                className="text"
-                to="/projects/synergize-business-group#ledger"
-              >
-                Try a credit adjustment <ArrowRight aria-hidden />
-              </Link>
-              <Link
-                className="text"
-                to="/projects/synergize-business-group#reliability-and-security"
-              >
-                Read the case study <ArrowRight aria-hidden />
-              </Link>
-            </article>
-            <article>
-              <Link
-                className="visual violet"
-                to="/projects/leadflow-ai"
-                aria-label="Open the LeadFlow walkthrough"
-              >
-                <img
-                  src={leadFlow.cover_image_url}
-                  alt={leadFlow.cover_alt}
-                  width="1280"
-                  height="720"
-                />
-              </Link>
-              <div className="label">Independent demo · AI automation</div>
-              <h3>
-                <Link to="/projects/leadflow-ai">LeadFlow / RentalOps</Link>
-              </h3>
-              <p>
-                If the CRM goes offline, the dashboard saves each rental inquiry
-                for retry. I built nine n8n workflows, from lead intake to
-                tenant onboarding.
-              </p>
-              <Link className="text" to="/projects/leadflow-onboardnow">
-                See the move-in handoff <ArrowRight aria-hidden />
-              </Link>
-              <div className="linkrow">
-                <Link className="text" to="/projects/leadflow-ai">
-                  See the workflow <ArrowRight aria-hidden="true" />
-                </Link>
-                <a
-                  href={leadFlow.repo_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  GitHub <ArrowUpRight aria-hidden="true" />
-                </a>
-              </div>
-            </article>
-            <article>
-              <Link
-                className="visual mint"
-                to="/projects/easydrive-ecosystem"
-                aria-label="Open EasyDrive Canada"
-              >
-                <img
-                  src={easy.cover_image_url}
-                  alt="EasyDrive Canada marketplace"
-                  width="1274"
-                  height="717"
-                />
-              </Link>
-              <div className="label">Client work · Inventory sync</div>
-              <h3>
-                <Link to="/projects/easydrive-ecosystem">EasyDrive Canada</Link>
-              </h3>
-              <p>
-                Two cars can share a stock number. I added checks to keep one
-                listing from overwriting another and wrote browser tests for
-                dealer bookings.
-              </p>
-              <Link className="text" to="/projects/easydrive-ecosystem#compare">
-                Compare two listings <ArrowRight aria-hidden />
-              </Link>
-              <Link
-                className="text"
-                to="/projects/easydrive-ecosystem#inventory-matching"
-              >
-                Inventory matching <ArrowRight aria-hidden />
-              </Link>
-            </article>
-          </div>
-        </section>
-        <ProjectStories />
+<HeroTen/><SelectedTen/>
         <section className="section career" id="experience" tabIndex={-1}>
           <div className="row">
             <h2>
@@ -227,8 +51,7 @@ export default function UniqueHomePage() {
               <small>Full-stack developer · Contract</small>
             </div>
             <p>
-              I built course publishing and lesson progress tools, helped ship
-              database migrations and checked that content counts stayed intact.
+              I improved lesson search, learner progress tracking and voice playback. I also connected reviewed business information to AI writing tools.
             </p>
           </div>
           <div className="job">
@@ -242,9 +65,7 @@ export default function UniqueHomePage() {
               <small>Software developer · Contract</small>
             </div>
             <p>
-              On a three-developer team, I built booking and checkout features
-              and fixed a bug that selected the wrong participant when two IDs
-              matched.
+              I worked on group bookings, coach schedules and package management. I fixed a booking mix-up between a parent and a dependent.
             </p>
           </div>
           <div className="endrow">
@@ -263,8 +84,7 @@ export default function UniqueHomePage() {
               <Layers aria-hidden="true" />
               <h3>Full-stack applications</h3>
               <p>
-                Give customers a portal to manage bookings, or build a private
-                workspace for your operations team.
+                Manage bookings, approve timesheets or reconcile signups in a workspace built for your team.
               </p>
               <ContactDialog topic="Web application">
                 <button className="text">
@@ -280,7 +100,7 @@ export default function UniqueHomePage() {
                 interrupted work without submitting it twice.
               </p>
               <Link className="text" to="/projects/leadflow-onboardnow">
-                Watch LeadFlow + OnboardNow <ArrowRight aria-hidden="true" />
+                Explore LeadFlow + OnboardNow <ArrowRight aria-hidden="true" />
               </Link>
               <Link className="text" to="/projects/onboardnow">
                 Watch OnboardNow <ArrowRight aria-hidden="true" />
@@ -386,10 +206,7 @@ export default function UniqueHomePage() {
                   that the presenter never reads aloud.
                 </p>
                 <p>
-                  In one offline evaluation, the original script had 503 spoken
-                  words. Adding timing instructions brought it down to 468. I
-                  added a check that counted just the words the presenter would
-                  say. A reviewer accepted the next version at 524 words.
+                  I checked only the text the presenter would actually read. A draft with too little narration could then go back for revision before recording.
                 </p>
                 <p>
                   This gave us a quick way to flag short drafts. We still needed

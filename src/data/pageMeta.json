@@ -1,6 +1,6 @@
 {
   "/": {
-    "description": "I build web apps and AI tools that catch reporting errors, prevent duplicate credits and keep work safe when connections drop."
+    "description": "I build marketplaces, internal tools and AI workflows with React, TypeScript and PostgreSQL. Explore working examples of bookings, approvals and credit transactions."
   },
   "/experience": {
     "title": "Experience",

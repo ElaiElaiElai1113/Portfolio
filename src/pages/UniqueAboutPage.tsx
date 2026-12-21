@@ -63,7 +63,7 @@ export default function UniqueAboutPage() {
                     de Davao University in June 2026 while working.
                   </p>
                   <p>
-                    At EasyDrive, I added checks for duplicate vehicle listings and wrote tests for appointment management.
+                    At EasyDrive, I built inventory imports, appointment APIs and fleet quote calculations. I also built <Link className="text-primary underline underline-offset-4" to="/projects/internal-operations">internal reporting tools</Link> for timesheets and subscriber records.
                     On <Link to="/experience" className="text-primary underline underline-offset-4">a learning platform team</Link>,
                     I built tools for publishing courses and tracking lesson progress.
                     I also helped the team release database changes and evaluate AI workflows.
@@ -129,14 +129,14 @@ export default function UniqueAboutPage() {
                 icon: Users,
                 title: "Lead & Collaborate",
                 description:
-                  "I set up a shared Git workflow for three developers and helped release 18 database migrations. I checked that content counts matched before and after the release.",
+                  "I set up a shared Git workflow for three developers and helped release database migrations. I checked that content counts matched before and after the release.",
                 color: "text-indigo",
               },
               {
                 icon: BookOpen,
                 title: "Evaluate AI Workflows",
                 description:
-                  "I helped evaluate 45 AI workflows offline. For a narration script, I counted only the words a presenter would read aloud to catch scripts that ran short.",
+                  "I helped evaluate AI workflows offline. For a narration script, I counted only the words a presenter would read aloud to catch scripts that ran short.",
                 color: "text-primary",
               },
             ].map((item, index) => (

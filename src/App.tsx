@@ -73,6 +73,7 @@ function App() {
           <Route path="automation" element={<AutomationPage />} />
           <Route path="projects" element={<ProjectsPage />} />
           <Route path="projects/draft-recovery" element={<LegacyRecoveryRedirect />} />
+          <Route path="projects/sebtravels" element={<Navigate replace to="/projects" />} />
           <Route path="projects/:slug" element={<ProjectDetailPage />} />
           <Route path="experience" element={<ExperiencePage />} />
           <Route path="certifications" element={<CertificationsPage />} />

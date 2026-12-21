@@ -9,6 +9,8 @@ import { MotionConfig } from "framer-motion";
 import "./index.css";
 import "./portfolio.css";
 import "./v9.css";
+import "./v10.css";
+import "./audited.css";
 document.querySelectorAll("[data-route-meta]").forEach(node => node.remove());
 
 const queryClient = new QueryClient({

@@ -57,7 +57,7 @@ export function UniqueNavigation() {
         trigger.current?.focus();
       }
     };
-    const breakpoint = window.matchMedia("(max-width: 850px)");
+    const breakpoint = window.matchMedia("(max-width: 1000px)");
     const firstLink = breakpoint.matches ? ".mobile-sections a" : "#pages > a";
     directory.current?.querySelector<HTMLAnchorElement>(firstLink)?.focus();
     const close = () => setOpen(false);
@@ -131,11 +131,7 @@ export function UniqueNavigation() {
     <>
       <Link
         to={work}
-        aria-current={
-          active === "selected-work"
-            ? "location"
-            : undefined
-        }
+        aria-current={active === "selected-work" ? "location" : undefined}
       >
         Work
       </Link>
@@ -143,7 +139,7 @@ export function UniqueNavigation() {
         to="/#stories"
         aria-current={active === "stories" ? "location" : undefined}
       >
-        Stories
+        Demos
       </Link>
       <Link
         to="/#experience"
@@ -157,6 +153,13 @@ export function UniqueNavigation() {
       >
         Services
       </Link>
+      <a
+        href="/elijah-de-los-santos-resume.pdf"
+        target="_blank"
+        rel="noreferrer"
+      >
+        Résumé <ArrowUpRight aria-hidden />
+      </a>
       <a href={GITHUB_URL} target="_blank" rel="noopener">
         GitHub <ArrowUpRight aria-hidden="true" />
       </a>
@@ -221,7 +224,7 @@ export function UniqueNavigation() {
                     {name === "Experience" ? "Full experience" : name}
                   </Link>
                 ))}
-                <Link to="/#notes">Engineering notes</Link>
+                <Link to="/#proof">Code &amp; tests</Link>
                 <button onClick={help}>Keyboard shortcuts</button>
               </nav>
             </div>

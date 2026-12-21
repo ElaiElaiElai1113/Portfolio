@@ -85,6 +85,10 @@ export function matchesProject(
   const normalized = query.trim().toLowerCase();
   if (!normalized) return true;
   const synonyms: Record<string, string> = {
+    "medellin-rewards":"medellin gift cards qr loyalty checkout mobile",
+    "innerfire-co":"checkout subscriptions",
+    "rewardme":"loyalty checkout business rewards",
+    "dailymacros":"checkout orders",
     stadiops:
       "booking bookings checkout participant participants dependent appointment",
     "easydrive-ecosystem":

@@ -79,12 +79,12 @@ export default function ExperiencePage() {
           <p className="mt-5 max-w-3xl text-lg leading-relaxed">
             I built Supabase tools for administrators to organize courses, modules and
             lessons. I connected the published lessons to the member classroom and
-            added progress tracking so learners could see what they had completed.
+            added progress tracking so learners could see what they had completed. I also worked on LiveKit playback recovery, reviewed context for AI tools and onboarding. I built <Link to="/projects/canopy" className="underline">Canopy</Link> separately to demonstrate related ideas with sample data.
           </p>
           <dl className="mt-8 grid gap-7">
             {[
-              ["Move work out of lesson searches","I precomputed PostgreSQL search vectors when lessons changed. This costs storage and makes edits more expensive. In eight hosted administrator timings per version, the mean fell and sampled results matched. Learner access checks passed, but the timings only describe those admin samples.","faster-search-with-the-same-access-rules"],
-              ["Keep interrupted saves recoverable","I helped members recover drafts after a lost reply or an account switch. Six local PostgreSQL checks covered cases including concurrent writes and missing confirmations. I rebuilt the retry scenario separately in Canopy.","the-ambiguous-save"],
+              ["Move work out of lesson searches","I precomputed PostgreSQL search vectors when lessons changed. This costs storage and makes edits more expensive. I checked that search results matched and learner access rules still held.","faster-search-with-the-same-access-rules"],
+              ["Keep interrupted saves recoverable","I helped members recover drafts after a lost reply or an account switch. Local PostgreSQL checks covered cases including concurrent writes and missing confirmations. I rebuilt the retry scenario separately in Canopy.","the-ambiguous-save"],
               ["Check reports against saved counts","I tied reports to recorded counts and added recovery for interrupted runs. I tested a real model with synthetic worksheets, including missing records and a target that disagreed with the result.","testing-a-model-against-evidence"],
             ].map(([title,copy,section])=><div key={section}>
               <dt className="font-semibold">{title}</dt>

@@ -54,11 +54,12 @@ const samples = [
     mark: Wallet,
     path: "synergize-business-group",
     subtitle: "Credit adjustment",
-    action: ["Add 25 credits", "Retry request"],
+    action: ["Add 25 credits", "Retry request", "Reuse ID for 30 credits"],
     note: [
       "An admin adds 25 credits to a member account.",
       "The reply was lost. Can we retry safely?",
       "Retry matched the original receipt. One entry, 125 credits.",
+      "Conflict. Receipt A17 already records 25 credits. The changed amount was refused.",
     ],
   },
   {
@@ -210,8 +211,14 @@ function CanopyMenu() {
     </div>
   );
 }
-export function Lab({ ledger = false }: { ledger?: boolean }) {
-  const [index, choose] = useState(ledger ? 1 : -1);
+export function Lab({
+  ledger = false,
+  crm = false,
+}: {
+  ledger?: boolean;
+  crm?: boolean;
+}) {
+  const [index, choose] = useState(ledger ? 1 : crm ? 2 : -1);
   const sample = samples[index];
   return (
     <section

@@ -1,0 +1,506 @@
+import { useState, useEffect } from "react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ArrowDown,
+  Code2,
+  Github,
+  ChartColumn,
+  AudioLines,
+  Gauge,
+  Layers,
+  Leaf,
+  CalendarDays,
+  GitPullRequest,
+  LayoutGrid,
+} from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
+import { StackArt } from "./StackArt";
+import { testURL } from "@/lib/canopy";
+import { ResumeActions } from "./ResumeActions";
+import { ArchiveDialog } from "./WorkDialog";
+import { DemoTen } from "./DemoTen";
+const work = [
+  {
+    art: 1,
+    slug: "synergize-business-group",
+    name: "Synergize",
+    label: "B2B marketplace",
+    scope: "Client work · Full-stack developer",
+    desc: "What if two orders compete for one balance? I built a ledger that checks the buyer’s balance as each purchase posts.",
+    action: "Race two purchases",
+    anchor: "experiment",
+    tool: Layers,
+  },
+  {
+    art: 0,
+    slug: "canopy",
+    name: "Canopy",
+    label: "AI learning platform",
+    scope: "Independent demo · Public code",
+    desc: "I built this lab to show how learning software decides which lessons an AI tutor can use. Switch learners to see the answer change.",
+    action: "Switch learners",
+    anchor: "knowledge",
+    tool: Leaf,
+  },
+  {
+    art: 3,
+    slug: "internal-operations",
+    name: "Operations",
+    label: "Reporting & approvals",
+    scope: "Private client · Anonymized",
+    desc: "I built timesheet approvals, KPI corrections and Shopify reporting. Try approving hours after a teammate edits them.",
+    action: "Review a timesheet",
+    anchor: "experiment",
+    tool: ChartColumn,
+  },
+  {
+    art: 4,
+    slug: "easydrive-ecosystem",
+    name: "EasyDrive",
+    label: "Dealership software",
+    scope: "Client work · Full-stack developer",
+    desc: "I connected inventory imports, appointment scheduling and finance quotes. See how a dealer handles a feed that stops halfway.",
+    action: "Interrupt an import",
+    anchor: "experiment",
+    tool: Gauge,
+  },
+  {
+    art: 2,
+    slug: "stadiops",
+    name: "Stadiops",
+    label: "Sports booking",
+    scope: "Team contribution · Frontend",
+    desc: "I built group booking and coach scheduling features. I fixed a checkout bug where two people shared the same numeric ID.",
+    action: "Choose a participant",
+    anchor: "experiment",
+    tool: CalendarDays,
+  },
+  {
+    art: 5,
+    slug: "ai-call-review",
+    name: "Call review",
+    label: "Applied AI",
+    scope: "Assessment prototype",
+    desc: "I separated transcript evidence from scoring. Correct an AI speaker label to see which assessment needs another look.",
+    action: "Correct a speaker",
+    anchor: "experiment",
+    tool: AudioLines,
+  },
+];
+function Scene({ id }: { id: number }) {
+  if (id >= 3)
+    return (
+      <img
+        className="scene10"
+        alt=""
+        src={
+          "/assets/projects/" +
+          ["internal-operations", "fleet-audit", "ai-call-review"][id - 3] +
+          ".svg"
+        }
+      />
+    );
+  return (
+    <svg
+      className="scene10"
+      viewBox="0 0 560 220"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden
+    >
+      {id === 0 ? (
+        <g transform="translate(418 116) rotate(-29)" fill="none">
+          {Array.from({ length: 48 }, (_, i) => (
+            <path
+              key={i}
+              transform={
+                "rotate(" + i * 2 + ") scale(" + (0.13 + i * 0.029) + ")"
+              }
+              d="M0 -122C95 -126 81 -71 147 -36S181 65 96 74S67 155 -36 148S-88 89 -147 65S-178 -46 -111 -58S-74 -120 0 -122Z"
+              stroke="#a6ffd1"
+              strokeWidth="1.2"
+              opacity={0.82 - i * 0.012}
+            />
+          ))}
+          <circle r="9" fill="#e3faad" />
+          <circle r="18" stroke="#deff9e" fill="none" />
+        </g>
+      ) : id === 1 ? (
+        <g transform="translate(405 99) rotate(-18)">
+          <defs>
+            <linearGradient id="tkn" x2="1" y2=".3">
+              <stop stopColor="#f2b65a" />
+              <stop offset=".25" stopColor="#fff2bf" />
+              <stop offset=".53" stopColor="#ec9e32" />
+              <stop offset=".76" stopColor="#ffc454" />
+              <stop offset="1" stopColor="#ffe5a4" />
+            </linearGradient>
+          </defs>
+          {[4, 3, 2, 1, 0].map((a) => (
+            <g
+              key={a}
+              transform={"translate(" + a * -10 + " " + (a * 29 - 50) + ")"}
+            >
+              <path d="M-94 0v10a94 46 0 0 0 188 0v-10" fill="url(#tkn)" />
+              <ellipse
+                rx="94"
+                ry="46"
+                fill="#fbbe50"
+                stroke="#ffe9ad"
+                strokeWidth="2"
+              />
+              <ellipse
+                rx="79"
+                ry="36"
+                fill="url(#tkn)"
+                stroke="#da8c25"
+                strokeWidth="1.5"
+              />
+              <path
+                d="M-32 7H16L6 15M32 -7H-16L-6 -15"
+                fill="none"
+                stroke="#bc7029"
+                strokeWidth="6"
+                strokeLinejoin="round"
+              />
+            </g>
+          ))}
+        </g>
+      ) : id === 2 ? (
+        <g transform="translate(396 92) rotate(-28)">
+          <rect
+            x="-100"
+            y="-171"
+            width="205"
+            height="360"
+            fill="#c8ee51"
+            stroke="white"
+            strokeWidth="3"
+          />
+          <path
+            d="M-85 -171V189M90 -171V189M-85 -95H90M-85 110H90M2 -95V110M-110 7H115"
+            fill="none"
+            stroke="white"
+            strokeWidth="3"
+          />
+          <circle cx="40" cy="7" r="23" fill="#224728" />
+          <path
+            d="M21 -5q25 15 12 33M47 -15q-13 21 11 32"
+            fill="none"
+            stroke="#c9f979"
+            strokeWidth="2.8"
+          />
+        </g>
+      ) : (
+        <g transform="translate(391 103)">
+          {Array.from({ length: 30 }, (_, i) => (
+            <path
+              key={i}
+              d="M-173 169C-111 -33 113 110 180 -176"
+              transform={"translate(" + (i * 3 - 41) + " " + (i * 3 - 42) + ")"}
+              stroke="#eee3ff"
+              strokeWidth="1"
+              fill="none"
+              opacity=".65"
+            />
+          ))}
+          {[-68, 60].map((x, i) => (
+            <g key={x} transform={"translate(" + x + " " + (i ? -9 : 39) + ")"}>
+              <rect
+                x="-26"
+                y="-26"
+                width="52"
+                height="52"
+                rx="15"
+                fill="#fefaff"
+              />
+              <path
+                stroke="#6242b2"
+                strokeWidth="4"
+                d="M-10 0L-3 8L12 -9"
+                fill="none"
+              />
+            </g>
+          ))}
+        </g>
+      )}
+    </svg>
+  );
+}
+export function HeroTen() {
+  return (
+    <section className="hello10">
+      <div className="intro10">
+        <div className="by10">
+          <img src="/assets/v3/elijah.webp" alt="" width="58" height="58" />
+          <div>
+            <strong>
+              <Link to="/about">Elijah De Los Santos</Link>
+            </strong>
+            <span>
+              <i />
+              Open to remote work <em>·</em> Philippines, UTC+8
+            </span>
+          </div>
+        </div>
+        <h1>
+          Full-stack
+          <br />
+          <span>developer.</span>
+        </h1>
+        <p>
+          I build marketplaces, internal tools and AI workflows for teams that
+          manage bookings, credits and approvals.
+        </p>
+        <div className="paths10">
+          <Link className="btn blue" to="/#clients">
+            Client work <ArrowDown />
+          </Link>
+          <Link className="btn outline10" to="/#proof">
+            <Code2 /> Code &amp; tests
+          </Link>
+        </div>
+        <div className="tools10">
+          <span>
+            <b>⚛</b>React
+          </span>
+          <span>
+            <i>TS</i>TypeScript
+          </span>
+          <span>
+            <i>N</i>Next.js
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" aria-hidden>
+              <ellipse cx="12" cy="5" rx="9" ry="3" />
+              <path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0" />
+            </svg>
+            PostgreSQL
+          </span>
+        </div>
+      </div>
+      <StackArt />
+    </section>
+  );
+}
+export function SelectedTen() {
+  const { hash, key } = useLocation();
+  const [mode, filter] = useState(hash === "#clients" ? 1 : 0);
+  useEffect(() => {
+    if (hash === "#clients" || hash === "#selected-work")
+      filter(hash === "#clients" ? 1 : 0);
+  }, [key, hash]);
+  const [example, choose] = useState("internal-operations");
+  return (
+    <>
+      <section
+        className="selected10"
+        id="selected-work"
+        aria-labelledby="work-title"
+        tabIndex={-1}
+      >
+        <div className="row">
+          <h2 id="work-title">Selected work</h2>
+          <ArchiveDialog />
+        </div>
+        <div className="filters10" role="group" aria-label="Filter highlights">
+          {["All highlights", "Client work", "AI & demos"].map((label, i) => (
+            <button
+              key={label}
+              aria-pressed={mode === i}
+              onClick={() => filter(i)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <div className="tiles10">
+          {work.map(
+            ({
+              art,
+              slug,
+              name,
+              label,
+              scope,
+              desc,
+              action,
+              anchor,
+              tool: Icon,
+            }) =>
+              (mode === 1 && [0, 5].includes(art)) ||
+              (mode === 2 && ![0, 5].includes(art)) ? null : (
+                <article key={slug}>
+                  <Link
+                    className={"cover10 cover" + art}
+                    to={"/projects/" + slug}
+                    aria-label={"Read about " + name}
+                  >
+                    <Scene id={art} />
+                    <small>
+                      <Icon />
+                      {label}
+                    </small>
+                    <strong>{name}</strong>
+                  </Link>
+                  <div className="descr10">
+                    <small>{scope}</small>
+                    <p>{desc}</p>
+                    <div>
+                      <Link to={"/projects/" + slug + "#" + anchor}>
+                        {action} <ArrowRight />
+                      </Link>
+                      {art === 0 ? (
+                        <a href={testURL} target="_blank" rel="noreferrer">
+                          Retry test <ArrowUpRight />
+                        </a>
+                      ) : (
+                        <Link to={"/projects/" + slug + "#case-study"}>
+                          Case study <ArrowUpRight />
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              ),
+          )}
+        </div>
+        {mode !== 2 ? (
+          <article className="mobileFeature" id="mobile-work">
+            <Link
+              className="phoneArt"
+              aria-label="Read about Yaya and Driver"
+              to="/projects/yaya-driver"
+            >
+              <img alt="" src="/assets/projects/yaya-driver.svg" />
+            </Link>
+            <div>
+              <small className="kicker10">
+                Mobile &amp; web · Staging project
+              </small>
+              <h3>Yaya &amp; Driver</h3>
+              <p>
+                I extended an existing hiring app with worker profiles, employer
+                approvals and private offers. See what happens when an offer
+                changes mid-reply.
+              </p>
+              <Link to="/projects/yaya-driver#experiment">
+                Review an offer <ArrowRight />
+              </Link>
+            </div>
+          </article>
+        ) : (
+          <div className="client10 extra10">
+            <Link to="/projects/leadflow-onboardnow#experiment">
+              LeadFlow + OnboardNow <ArrowUpRight />
+            </Link>
+            <Link to="/projects/company-watch">
+              Company Watch <ArrowUpRight />
+            </Link>
+          </div>
+        )}
+        {mode === 1 && (
+          <div className="client10 extra10">
+            <Link to="/projects/pvdocs#experiment">
+              pvDOCS · Automation <ArrowUpRight />
+            </Link>
+            <Link to="/projects/medellin-rewards#experiment">
+              Medellín · Rewards <ArrowUpRight />
+            </Link>
+            <Link to="/projects/innerfire-co#experiment">
+              Innerfire · Shopify <ArrowUpRight />
+            </Link>
+          </div>
+        )}
+      </section>
+      <section
+        className="deep10"
+        id="stories"
+        aria-labelledby="examples-title"
+        tabIndex={-1}
+      >
+        <span className="kicker10">Interactive examples</span>
+        <h2 id="examples-title">What happens when things go wrong?</h2>
+        <p>
+          Try a failure, then see how the system responds. These examples run in
+          your browser with sample data.
+        </p>
+        <div className="examples10" role="group" aria-label="Choose a sample">
+          {[
+            ["internal-operations", "Approvals"],
+            ["medellin-rewards", "Rewards"],
+            ["report", "Reporting"],
+            ["easydrive-ecosystem", "Inventory"],
+            ["pvdocs", "Form recovery"],
+            ["mobile", "Mobile checkout"],
+            ["ai-call-review", "AI review"],
+          ].map(([key, label]) => (
+            <button
+              key={key}
+              aria-pressed={key === example}
+              onClick={() => choose(key)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <DemoTen key={example} slug={example} home />
+      </section>
+      <section id="proof" className="proof10" tabIndex={-1}>
+        <div className="row">
+          <h2>Code &amp; tests</h2>
+          <a
+            href="https://github.com/ElaiElaiElai1113"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Github /> GitHub <ArrowUpRight />
+          </a>
+        </div>
+        {[
+          [
+            "Canopy",
+            "16 simultaneous requests, two saved notes and 14 replays.",
+            testURL,
+          ],
+          [
+            "Company Watch",
+            "Keep the previous feed when a refresh fails.",
+            "https://github.com/ElaiElaiElai1113/company-watch/blob/4869f0e25f8d1581a5177b667b3376b55c3d3ca7/tests/worker.test.ts#L185",
+          ],
+          [
+            "LeadFlow",
+            "Retry a move-in handoff without creating another project.",
+            "https://github.com/ElaiElaiElai1113/leadflow-rentalops-ai/blob/2612f9375ccc3f480264ef2d24362434999488b4/tests/test_rental.py#L447",
+          ],
+        ].map(([name, description, url]) => (
+          <a
+            className="git10"
+            key={name}
+            href={url}
+            rel="noreferrer"
+            target="_blank"
+          >
+            <strong>
+              <GitPullRequest />
+              {name}
+            </strong>
+            <span>{description}</span>
+            <b>
+              Read test <ArrowUpRight />
+            </b>
+          </a>
+        ))}
+        <div className="browse10">
+          <Link
+            to="/projects"
+            aria-label="Browse the archive · open project archive"
+          >
+            <LayoutGrid />
+            Browse the archive <ArrowRight />
+          </Link>
+          <ResumeActions compact="view" viewClassName="resume10" />
+        </div>
+      </section>
+    </>
+  );
+}

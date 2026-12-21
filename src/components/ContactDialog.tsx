@@ -46,7 +46,7 @@ function ContactOptions({ initial }: { initial: Topic }) {
 
   if (!context) throw new Error("ContactOptions requires InquiryProvider");
   const [draft, setDraft] = context;
-  const starter = (key: Topic) => (key.includes(" · ") ? messages[key][1] : "");
+  const starter = (key: Topic) => messages[key][1];
   const { topic, message } = draft ?? {
     topic: selected,
     message: starter(selected),
@@ -86,12 +86,12 @@ function ContactOptions({ initial }: { initial: Topic }) {
       <div className="label">Remote roles &amp; freelance work</div>
       <Dialog.Title>Let’s talk</Dialog.Title>
       <p className="contact-tip">
-        {starter(topic)
+        {topic.includes(" · ")
           ? "For fixes, I’ll reproduce the issue, share an estimate and give you a preview before release. "
           : ""}
         Send from your email app or copy the draft.
       </p>
-      {topic !== initial && starter(initial) && (
+      {topic !== initial && initial.includes(" · ") && starter(initial) && (
         <button
           className="text"
           onClick={() => {

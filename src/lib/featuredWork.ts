@@ -27,7 +27,7 @@ const source =
 export const regressionTestUrl = source + "tests/worker.test.ts#L185";
 export const studies = {
   synergy: {
-    label: "Sole full-stack developer · React & PostgreSQL",
+    label: "Full-stack developer · React & PostgreSQL",
     title: "Synergize Business Group",
     intro:
       "I built a private marketplace where businesses exchange services for credit. If a request times out, the member needs to know whether their balance already changed.",

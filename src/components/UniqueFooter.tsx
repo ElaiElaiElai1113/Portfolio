@@ -27,6 +27,9 @@ export function UniqueFooter() {
               <a href={LINKEDIN_URL} target="_blank" rel="noopener">
                 LinkedIn <ArrowUpRight aria-hidden="true" />
               </a>
+              <Link to="/about">About</Link>
+              <Link to="/certifications">Certifications</Link>
+              <Link to="/#notes">Notes</Link>
               <Link to="/contact">Contact form</Link>
             </div>
             <a href="#home">Back to top ↑</a>
