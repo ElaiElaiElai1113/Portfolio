@@ -46,17 +46,6 @@ const work = [
     tool: Leaf,
   },
   {
-    art: 3,
-    slug: "internal-operations",
-    name: "Operations",
-    label: "Timesheets",
-    scope: "Private client · Anonymized",
-    desc: "I built timesheet approvals, KPI corrections and Shopify reporting. Try approving hours after a teammate edits them.",
-    action: "Review a timesheet",
-    anchor: "experiment",
-    tool: ChartColumn,
-  },
-  {
     art: 4,
     slug: "easydrive-ecosystem",
     name: "EasyDrive",
@@ -66,6 +55,17 @@ const work = [
     action: "Interrupt an import",
     anchor: "experiment",
     tool: Gauge,
+  },
+  {
+    art: 3,
+    slug: "internal-operations",
+    name: "Operations",
+    label: "Timesheets",
+    scope: "Private client · Anonymized",
+    desc: "I built timesheet approvals, KPI corrections and Shopify reporting. Try approving hours after a teammate edits them.",
+    action: "Review a timesheet",
+    anchor: "experiment",
+    tool: ChartColumn,
   },
   {
     art: 2,
@@ -252,7 +252,7 @@ export function HeroTen() {
           <span>developer.</span>
         </h1>
         <p>
-          I build marketplaces, internal tools and AI workflows, both independently and <Link className="teamLink" to="/#experience" aria-label="On product teams — see my experience">on product teams</Link>.
+          I build booking systems, marketplaces and AI tools that keep records consistent when requests overlap. I work independently and <Link className="teamLink" to="/#experience" aria-label="On product teams — see my experience">on product teams</Link>.
         </p>
         <div className="paths10">
           <Link className="btn blue" to="/#clients">

@@ -49,7 +49,21 @@ export default function UniqueHomePage() {
               <small>Full-stack developer · Contract</small>
             </div>
             <p>
-              I set up a shared Git workflow for three developers, helped release database migrations and checked that content counts matched before and after release.
+              I built course publishing and progress tracking, improved lesson search and verified content counts across 18 database migrations.
+            </p>
+          </div>
+          <div className="job">
+            <div>May – Oct 2026</div>
+            <div>
+              <h3>
+                <Link to="/projects/easydrive-ecosystem">
+                  EasyDrive Canada <ArrowUpRight aria-hidden />
+                </Link>
+              </h3>
+              <small>Full-stack developer · Client work</small>
+            </div>
+            <p>
+              I fixed a vehicle import that could merge two cars, prevented double bookings and built pricing and printable contracts for WarrantyHub.
             </p>
           </div>
           <div className="job">

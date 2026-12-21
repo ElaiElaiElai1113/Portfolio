@@ -28,6 +28,16 @@ function renderWithProviders(ui: React.ReactNode) {
 }
 
 describe("hiring-focused portfolio content", () => {
+  it("links the dated EasyDrive role to its case study", () => {
+    const { container } = renderWithProviders(<UniqueHomePage />);
+    const jobs = within(container.querySelector<HTMLElement>("#experience")!);
+    expect(jobs.getByRole("link", { name: "EasyDrive Canada" })).toHaveAttribute(
+      "href", "/projects/easydrive-ecosystem",
+    );
+    expect(jobs.getByText("May – Oct 2026")).toBeVisible();
+    expect(jobs.getByText(/WarrantyHub/)).toBeVisible();
+  });
+
   it("links the opening to experience and the résumé, and the handoff to the receiver test", () => {
     const { container } = renderWithProviders(<UniqueHomePage />);
     const intro = container.querySelector(".intro10")!;
@@ -157,7 +167,7 @@ describe("hiring-focused portfolio content", () => {
     check("Keep both listings");
   });
 
-  it("separates the six highlights, client work and independent examples", () => {
+  it("separates the seven highlights, client work and independent examples", () => {
     renderWithProviders(<UniqueHomePage />);
     const featured = within(
       screen.getByRole("region", { name: /Selected work/i }),
@@ -168,8 +178,8 @@ describe("hiring-focused portfolio content", () => {
         .map((a) => a.getAttribute("href")?.split("/").pop());
     const client = [
       "synergize-business-group",
-      "internal-operations",
       "easydrive-ecosystem",
+      "internal-operations",
       "stadiops",
       "yaya-driver",
     ];
