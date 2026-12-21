@@ -76,9 +76,9 @@ export default function ExperiencePage() {
             Learning platform · Team contract
           </h2>
           <p className="mt-5 max-w-3xl text-lg leading-relaxed">
-            I built Supabase tools for administrators to organize courses, modules and
+            At Setterlun University, I built Supabase tools for administrators to organize courses, modules and
             lessons. I connected the published lessons to the member classroom and
-            added progress tracking so learners could see what they had completed. I also worked on LiveKit playback recovery, reviewed context for AI tools and onboarding. I built <Link to="/projects/canopy" className="underline">Canopy</Link> separately to demonstrate related ideas with sample data.
+            added progress tracking so learners could see what they had completed. In an earlier version, I implemented AI search over documents and transcripts and checked citations. I added server-side voice usage tracking, tested concurrent requests in PostgreSQL and worked on LiveKit playback recovery. I built <Link to="/projects/canopy" className="underline">Canopy</Link> separately to demonstrate related ideas with sample data.
           </p>
           <dl className="mt-8 grid gap-7">
             {[
@@ -92,7 +92,7 @@ export default function ExperiencePage() {
           </dl>
           <div className="releaseNote">
             <h3>How we checked a database release</h3>
-            <p>I set up a shared Git workflow for three developers and helped the team ship database migrations. I compared content counts before and after release to check for missing records.</p>
+            <p>I set up a shared Git workflow for three developers and helped the team release 18 database migrations. I compared content counts before and after release to check for missing records.</p>
             <p>Counts alone can’t tell us whether each learner sees the right lesson. I checked access rules separately when I changed lesson search.</p>
           </div>
           <nav aria-label="Learning platform case studies" className="mt-8 flex flex-wrap gap-x-6 gap-y-4">
@@ -106,6 +106,24 @@ export default function ExperiencePage() {
               </Link>
             ))}
           </nav>
+        </section>
+
+        <section aria-labelledby="easydrive-role" className="border-b border-border pb-8 sm:pb-10">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm font-medium text-primary">
+            <p>Full-Stack Developer · Client work</p>
+            <p>May – October 2026</p>
+          </div>
+          <h2 id="easydrive-role" className="mt-3 font-serif text-3xl font-semibold sm:text-5xl">EasyDrive Canada</h2>
+          <p className="mt-5 max-w-3xl text-lg leading-relaxed">
+            I built vehicle imports and scheduling tools in Next.js and Supabase. I fixed a sync rule that could merge two vehicles with the same stock number and added a PostgreSQL constraint to prevent double bookings.
+          </p>
+          <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
+            I connected insurance inquiries to the dealer CRM, calculated fleet payments and built customer document packages. On WarrantyHub, I worked on pricing, printable contracts and provider onboarding.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
+            <Link to="/projects/easydrive-ecosystem" className="text-primary underline underline-offset-4">Dealership tools and WarrantyHub</Link>
+            <Link to="/projects/zazasync" className="text-primary underline underline-offset-4">ZazaSync inventory alerts</Link>
+          </div>
         </section>
 
         <ScrollReveal delay={0.05}>
@@ -124,7 +142,7 @@ export default function ExperiencePage() {
                   </h2>
                   <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
                     On a three-developer team, I built participant selection and checkout
-                    features with Next.js and a Laravel API. I fixed a booking error
+                    features with Next.js and a Laravel API, including coach availability overrides, package adjustments and tax calculations after discounts. I fixed a booking error
                     involving matching participant IDs and added a regression test.
                   </p>
                 </div>

@@ -17,7 +17,7 @@ describe("professional experience", () => {
     expect(experiences[0].bullets.join(" ")).toContain(
       "sole full-stack developer",
     );
-    expect(experiences[0].bullets.join(" ")).toContain("EasyDrive");
+    expect(experiences[0].bullets.join(" ")).toContain("Shopify checkout");
   });
 
   it("includes the resume-backed DICT software development internship", () => {

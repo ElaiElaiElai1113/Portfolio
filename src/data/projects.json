@@ -388,10 +388,10 @@
     "id": "easydrive-ecosystem",
     "title": "EasyDrive Ecosystem",
     "slug": "easydrive-ecosystem",
-    "summary": "I built dealer inventory imports, appointment APIs and fleet finance quotes. I also connected insurance inquiries to the dealership’s lead system.",
+    "summary": "I built vehicle imports, appointment scheduling and fleet quotes for EasyDrive Canada. On WarrantyHub, I worked on pricing, printable contracts and provider onboarding.",
     "role": "Full-Stack Developer",
     "problem": "A stock number alone can match two listings from different source URLs. Matching on that number can merge the wrong vehicles during an inventory update.",
-    "solution": "I added checks for missing data and duplicate records. A regression test covers listings that share a stock number but come from different URLs.",
+    "solution": "I matched vehicles by source identifiers, handled conflicting records and added a database rule to prevent double bookings. I connected insurance inquiries to the dealer CRM and built fleet quote calculations.",
     "category": "Business Systems",
     "project_state": "live-product",
     "year": 2026,
@@ -410,7 +410,11 @@
       "Fintech",
       "Marketplace",
       "Dealer Operations",
-      "Lead Automation"
+      "Lead Automation",
+      "WarrantyHub",
+      "BridgeWork",
+      "CRM",
+      "e-signatures"
     ],
     "featured_order": 4,
     "featured": true,
@@ -432,11 +436,12 @@
     ],
     "case_study_why": "Dealers rely on the inventory record when they follow up with a buyer. An incorrect match can attach an update to the wrong vehicle.",
     "case_study_contributions": [
-      "Batched vehicle imports, handled conflicting identifiers and logged synchronization runs.",
-      "Built appointment APIs with scheduling conflict checks and Playwright coverage.",
-      "Implemented monthly and biweekly quotes, including optional protection costs."
+      "Batched inventory imports, logged sync runs and handled duplicate stock numbers.",
+      "Built scheduling APIs, a staff calendar and Playwright coverage for creating and cancelling appointments.",
+      "Calculated monthly and biweekly payments, assembled purchase documents and restricted signature fields to each buyer.",
+      "Matched warranty add-ons to the selected tier and term and built tools for provider teams."
     ],
-    "case_study_md": "## Two listings, one stock number\n\nEasyDrive Canada lets customers browse vehicles and contact a dealership. [EasyDrive Finance](https://easydrivefinance.ca/) handles financing inquiries. My work included inventory synchronization and dealer appointment management.\n\n## Inventory matching\n\nConsider two listings that share a stock number but have different source URLs. If the sync treats the number as a unique identifier, an update could overwrite the wrong listing. I added checks for duplicate and incomplete records. A regression test verifies that the shared stock number alone cannot trigger a match.\n\n## Appointment testing\n\nI wrote Playwright tests for the appointment workflow. This let me check what staff could do in the browser alongside the checks on inventory data.\n\n## When the feed stops early\n\nA partially loaded inventory cannot establish which cars sold. The sync only flags absent vehicles after a complete listing run. It also checks for manual edits made since the previous sync.\n\n## Three connected workflows\n\nI added quote forwarding and email notifications for insurance leads. On an earlier finance build I added lead qualification and required confirmation of spreadsheet delivery. That server workflow belongs to the earlier version.\n\n## After the import\n\nI worked on appointment scheduling, settlement calculations for trade-in liens and quote comparisons. The examples illustrate a booking collision and a payment schedule using sample values."
+    "case_study_md": "## Two listings, one stock number\n\nEasyDrive Canada lets customers browse vehicles and contact a dealership. [EasyDrive Finance](https://easydrivefinance.ca/) handles financing inquiries. My work included inventory synchronization and dealer appointment management.\n\n## Inventory matching\n\nConsider two listings that share a stock number but have different source URLs. If the sync treats the number as a unique identifier, an update could overwrite the wrong listing. I added checks for duplicate and incomplete records. A regression test verifies that the shared stock number alone cannot trigger a match.\n\n## Appointment testing\n\nI wrote Playwright tests for the appointment workflow. This let me check what staff could do in the browser alongside the checks on inventory data.\n\n## When the feed stops early\n\nA partially loaded inventory cannot establish which cars sold. The sync only flags absent vehicles after a complete listing run. It also checks for manual edits made since the previous sync.\n\n## Three connected workflows\n\nI added quote forwarding and email notifications for insurance leads. On an earlier finance build I added lead qualification and required confirmation of spreadsheet delivery. That server workflow belongs to the earlier version.\n\n## After the import\n\nI worked on appointment scheduling, settlement calculations for trade-in liens and quote comparisons. The examples illustrate a booking collision and a payment schedule using sample values.\n\n## WarrantyHub\n\nA warranty quote depends on the coverage tier, term and vehicle. I worked on pricing rules that distinguish a base plan from optional coverage. For an included add-on, the contract needs to show the benefit without adding a charge.\n\nI built printable contracts that preserve the selected product and provider terms. I also worked on provider onboarding, team access and dealer remittances.\n\n## Purchase documents and signatures\n\nI grouped purchase documents into a customer package. When two buyers sign the same deal, each should edit only the fields assigned to them. I fixed how the signing workflow separates those fields and added audit reporting.\n\n## Other projects for the same client\n\nOn BridgeWork, I moved selected booking, quote and payment routes to Supabase Edge Functions while keeping older routes available during migration. On [ZazaSync](/projects/zazasync), I worked on distinguishing incomplete inventory scans from actual stock changes."
   },
   {
     "id": "stadiops",
@@ -659,10 +664,10 @@
     "id": "medellin-rewards",
     "title": "Medellín Rewards",
     "slug": "medellin-rewards",
-    "summary": "I worked on a bilingual rewards platform where balances and gift-card activity stay tied to the right program and business. Staff can verify a purchase and inspect its history.",
+    "summary": "I worked on localized membership signup and QR verification across a shared rewards platform.",
     "role": "Full-Stack Developer",
-    "problem": "Local reward programs needed one dependable product for member acquisition, business operations, QR transactions, administration, and multilingual delivery across web and mobile contexts.",
-    "solution": "Built bilingual member, business and admin workflows with QR verification, scoped balances, gift cards, a PWA and mobile wrappers.",
+    "problem": "Members and merchants need to confirm the same transaction while working from different screens.",
+    "solution": "I connected a verified member QR code to the merchant sale screen and localized the signup flow.",
     "category": "Commerce",
     "project_state": "client-work",
     "year": 2026,
@@ -705,17 +710,15 @@
       }
     ],
     "case_study_takeaways": [
-      "Built member, business, administrator, and platform-operator surfaces.",
-      "Protected reward and gift-card operations with database-backed invariants.",
-      "Delivered one product across responsive web, PWA, and native wrappers."
+      "Members and merchants see different steps of a purchase.",
+      "Checkout uses demonstration data."
     ],
-    "case_study_why": "Demonstrates a production system with multiple roles, localized tenants, transaction integrity, deployment automation, and mobile delivery.",
+    "case_study_why": "Several branded sites share a membership platform. Each needs its own language and branding.",
     "case_study_contributions": [
-      "Designed the multi-role rewards architecture and tenant-aware domain model.",
-      "Implemented QR, reward, membership, gift-card, reporting, and onboarding flows.",
-      "Built deployment, migration, monitoring, and cross-tenant quality gates."
+      "Implemented a member QR transaction flow.",
+      "Added staged onboarding and localized signup."
     ],
-    "case_study_md": "# The shared rewards platform / Medellín Rewards\n\n## Overview\n\nThe shared rewards platform is a full-stack rewards foundation delivered publicly through programs including Medellín Rewards. I owned the majority of development across member, business, administrator, platform, deployment, and mobile surfaces.\n\n## Business Problem\n\nA real program must coordinate customer identity, business participation, balances, redemptions, reporting, localization, and support. Ad-hoc points tracking cannot provide the isolation or auditability required for multiple programs.\n\n## Solution\n\nI built a tenant-aware platform and localized Medellín experience with bilingual acquisition, member accounts, business workflows, QR transactions, memberships, gift cards, administrative reporting, and program configuration.\n\n## Key Workflows\n\nMembers join, discover businesses, use QR credentials, earn value, and redeem rewards. Businesses manage activity and reports. Administrators control operations without crossing tenant boundaries.\n\n## Architecture and Integrations\n\nThe React and TypeScript client uses Supabase, PostgreSQL, server-side services, storage, email, and deployment automation. It ships as a PWA with Capacitor wrappers.\n\n## Reliability and Security\n\nRow-level policies, tenant-scoped services, idempotent redemption, atomic fulfillment, migrations, health checks, and cross-tenant tests protect financial-like records.\n\n## Challenges and Trade-offs\n\nThe challenge was growing from one program into a reusable platform without leaking brand, language, data, or permissions. Shared behavior moved into tenant-aware services.\n\n## Outcome\n\nMedellín Rewards brought member sign-up, QR transactions and reporting into a bilingual program that runs on the web and mobile devices.\n\n## Repeat a receipt\n\nA gift card belongs to a specific business and program. Partial redemption records a sale and the remaining balance together. A matching retry returns the original result. The mobile wrappers are separate from app store distribution.",
+    "case_study_md": "## A shared membership platform\n\nMedellín Rewards and [RewardMe](/projects/rewardme) share the same underlying application. I localized the membership form and helped update how the app clears stale branding when a tenant changes.\n\n## From signup to verification\n\nI worked on staged onboarding and QR verification. Members show a code to identify their account. A merchant uses the sale screen to review the selected member before recording a purchase.\n\nThe checkout is a demo. It does not process real payments.",
     "additional_categories": [
       "Mobile"
     ],
@@ -725,10 +728,10 @@
     "id": "rewardme",
     "title": "RewardMe",
     "slug": "rewardme",
-    "summary": "I built member and merchant workflows for a rewards product. Members see the offer terms, and participating businesses can verify purchases and track activity.",
+    "summary": "I built a QR purchase flow for members and merchants, with staged onboarding and verification.",
     "role": "Full-Stack Developer",
-    "problem": "Local rewards programs often make value unclear to members and create operational ambiguity for businesses around offers, verification, settlement, and participation terms.",
-    "solution": "Delivered a two-sided member and business experience with transparent reward offers, membership tiers, purchase verification, QR-assisted flows, multilingual content, and separate business participation journeys.",
+    "problem": "Members and merchants need to confirm the same transaction while working from different screens.",
+    "solution": "I connected a verified member QR code to the merchant sale screen and localized the signup flow.",
     "category": "Commerce",
     "project_state": "live-product",
     "year": 2026,
@@ -783,17 +786,15 @@
       }
     ],
     "case_study_takeaways": [
-      "Designed separate member and business journeys around one commercial model.",
-      "Made reward terms, membership value, and purchase verification explicit.",
-      "Delivered multilingual and QR-assisted workflows for real-world use."
+      "Members and merchants see different steps of a purchase.",
+      "Checkout uses demonstration data."
     ],
-    "case_study_why": "Demonstrates product thinking across marketplace incentives, role-specific UX, operational workflows, and a live commercial launch.",
+    "case_study_why": "Several branded sites share a membership platform. Each needs its own language and branding.",
     "case_study_contributions": [
-      "Built member acquisition, membership, offer, and business participation experiences.",
-      "Implemented role-aware navigation, multilingual content, and QR-assisted verification.",
-      "Translated commercial rules into clear product states and operator workflows."
+      "Implemented a member QR transaction flow.",
+      "Added staged onboarding and localized signup."
     ],
-    "case_study_md": "# RewardMe\n\n## Overview\n\nRewardMe is a rewards platform serving members and participating businesses. I translated the commercial model into a coherent public and operational experience.\n\n## Business Problem\n\nMembers needed to understand how they earn and use rewards. Businesses needed a practical way to publish offers, verify eligible activity, and choose participation terms without confusing rewards with advertising.\n\n## Solution\n\nI built distinct member and business journeys connected by clear offer terms, membership tiers, verified purchase activity, and reward balances.\n\n## Key Workflows\n\nMembers discover offers, create an account, use QR credentials, and track rewards. Businesses review benefits, apply, publish terms, verify purchases, and work from a dedicated portal.\n\n## Architecture and Integrations\n\nThe delivered experience uses role-aware application boundaries, reusable offer and membership rules, QR-assisted identity and purchase flows, localized English, Tagalog, and Spanish content, and auditable records.\n\n## Reliability and Security\n\nRole separation, explicit transaction states, validated offer terms, and traceable verification reduce ambiguity around recording or redeeming value.\n\n## Challenges and Trade-offs\n\nThe hardest decision was explaining a novel model without overloading either audience. I separated the journeys and repeated important terms at decision points.\n\n## Outcome\n\nRewardMe is a polished two-sided product with a credible member proposition, concrete business onboarding, and workflows designed for real activity.\n\n## Shared platform\n\nRewardMe and Medellín share a foundation. The member sees offers and the merchant verifies a purchase. Checkout is a demo and does not process a real payment.",
+    "case_study_md": "## One purchase, two screens\n\nI built a QR transaction flow for members and merchants. A member opens their code after onboarding. The merchant identifies the member and reviews the sale on a separate screen.\n\n## Shared platform\n\nThe same codebase supports [Medellín Rewards](/projects/medellin-rewards). I worked on the membership steps and localized signup so each program can present the flow in its own language.\n\nThe checkout is a demo. It does not process real payments.",
     "featured_order": 10
   },
   {
@@ -801,11 +802,12 @@
     "slug": "pvdocs",
     "title": "pvDOCS",
     "category": "Automation",
-    "summary": "I automated FormBay submissions with Playwright. When a submission’s outcome is uncertain, the workflow checks the external record before deciding how to proceed.",
+    "summary": "I automated FormBay submissions with TypeScript and Playwright. When a submission’s outcome is uncertain, the workflow checks the external record before deciding how to proceed.",
     "role": "Automation Developer",
     "problem": "A form can reach the portal even when the browser loses its confirmation. Repeating the whole workflow risks a duplicate submission.",
     "solution": "I built input validation, submission safeguards and status checks into the browser workflow, including recovery from session interruptions.",
     "stack": [
+      "TypeScript",
       "Playwright",
       "Browser automation",
       "Form validation"
@@ -825,20 +827,21 @@
     "id": "innerfire-co",
     "title": "Innerfire Co.",
     "slug": "innerfire-co",
-    "summary": "A premium Shopify commerce experience combining product discovery, subscription merchandising, research-backed education, sourcing transparency, and a distinctive cacao brand story.",
+    "summary": "I built Shopify subscription and cart experiences and integrated checkout with a separate Flutter rewards app. I tested what happens when the basket changes or an order is refunded.",
     "role": "Full-Stack Developer",
-    "problem": "A premium ceremonial cacao brand needed to communicate product value, ethical sourcing, education, and recurring purchase options without losing conversion clarity or its distinctive visual identity.",
-    "solution": "Delivered a responsive Shopify storefront that combines strong product merchandising, bundles and subscriptions, educational content, trust-building sourcing detail, and an editorial brand narrative.",
+    "problem": "A shopper can change their cart after receiving a rewards quote. A refund can also arrive after points have been recorded.",
+    "solution": "I checked the basket against the quote before applying the discount and tested how a refund or cancellation reverses the reward.",
     "category": "Commerce",
     "project_state": "live-product",
     "year": 2026,
     "client_work": true,
     "stack": [
       "Shopify",
-      "Responsive Commerce",
-      "Subscription Merchandising",
-      "Content Architecture",
-      "SEO"
+      "Liquid",
+      "JavaScript",
+      "Flutter",
+      "Dart",
+      "Webhooks"
     ],
     "tags": [
       "E-Commerce",
@@ -881,17 +884,16 @@
       }
     ],
     "case_study_takeaways": [
-      "Balanced immersive brand storytelling with direct purchase paths.",
-      "Structured products, bundles, subscriptions, research, and sourcing as one journey.",
-      "Delivered a distinctive, responsive commerce experience on Shopify."
+      "A changed cart needs a new quote.",
+      "Pending points and available points have different meanings."
     ],
-    "case_study_why": "Demonstrates turning a strong brand direction into a commercial experience with real merchandising and content requirements.",
+    "case_study_why": "A change in the basket or order status can invalidate an earlier reward calculation.",
     "case_study_contributions": [
-      "Built and refined the end-to-end storefront experience.",
-      "Structured product discovery, subscription merchandising, and education.",
-      "Implemented responsive layouts and conversion-focused calls to action."
+      "Connected subscription choices to the Shopify cart.",
+      "Integrated Shopify checkout with the Flutter rewards app.",
+      "Tested changes to the basket, order cancellations and refunds."
     ],
-    "case_study_md": "# Innerfire Co.\n\n## Overview\n\nInnerfire Co. is a live premium commerce experience for ceremonial cacao. I connected its product, subscription, educational, and brand-story surfaces into one customer journey.\n\n## Business Problem\n\nCustomers had to understand the ritual, sourcing, research, preparation, and subscription value before feeling confident enough to buy.\n\n## Solution\n\nI built a distinctive Shopify experience with a clear value proposition supported by product detail, starter options, bundles, subscriptions, stockists, research, and a transparent founder story.\n\n## Key Workflows\n\nVisitors can understand the category, compare ways to start, browse products, select recurring or one-time purchase, learn preparation, find stockists, and move into checkout.\n\n## Architecture and Integrations\n\nThe storefront uses Shopify commerce, reusable responsive content sections, structured merchandising, subscription-aware calls to action, account and cart flows, and search-friendly editorial content.\n\n## Reliability and Security\n\nCommerce, account, and checkout remain on the established Shopify platform while the custom experience focuses on presentation and responsive behavior.\n\n## Challenges and Trade-offs\n\nThe trade-off was cinematic storytelling versus fast decisions. I preserved the identity while repeating concrete purchase paths at natural points.\n\n## Outcome\n\nInnerfire presents as a credible premium brand with a memorable visual system and a complete path from explanation to repeat purchase.\n\n## Product to cart\n\nA shopper choosing a subscription needs to see the same purchase frequency in the cart. The theme uses Shopify selling plans to carry the option through.",
+    "case_study_md": "## From a product page to the cart\n\nI built subscription choices in Shopify Liquid. When a shopper selects a variant, the page checks which selling plans apply. The cart carries the selected plan alongside the product.\n\n## When a shopper changes the basket\n\nA rewards quote describes one basket. I added checks that compare the current cart with that quote. If the contents change, the old discount cannot be applied. I tested unavailable plans, conflicting discounts and mismatched quotes.\n\n## A separate Flutter rewards app\n\nI integrated Shopify checkout with the mobile app and worked on account switching and recovery. I kept one customer’s cached rewards from appearing while a different account loaded.\n\n## Refunds and cancellations\n\nThe rewards engine distinguishes pending points from spendable points. I tested the reversal entry created after a refund or cancellation. These were local checks of the accounting logic.",
     "featured_order": 12
   },
   {
@@ -1224,26 +1226,25 @@
     "slug": "zazasync",
     "title": "ZazaSync",
     "category": "Automation",
-    "summary": "I built an inventory monitor that compares scheduled snapshots and records restock alerts in D1 for email dispatch.",
-    "role": "Developer · Independent project",
+    "summary": "I worked on inventory monitoring for ZazaSync. A partial check preserves what we know and leaves missing stock information unresolved.",
+    "role": "Full-Stack Developer · Client project",
     "problem": "A single product listing tells you what is available now. To identify a restock, you also need the previous observation.",
-    "solution": "I scheduled a Cloudflare Worker to collect inventory, record crawl status and store snapshots in D1. The workflow queues alerts for restocks.",
+    "solution": "I tracked incomplete scans separately and built a repeatable alert key for each product, subscription and snapshot day.",
     "stack": [
       "TypeScript",
-      "Cloudflare Workers",
-      "D1",
-      "Database-backed alerts"
+      "Playwright",
+      "Inventory monitoring"
     ],
     "tags": [],
-    "project_state": "independent-build",
+    "project_state": "client-work",
     "year": 2026,
-    "client_work": false,
+    "client_work": true,
     "featured_order": 18,
     "featured": false,
     "status": "published",
     "cover_image_url": "/assets/projects/zazasync.svg",
     "cover_alt": "Two inventory checks two hours apart",
-    "case_study_md": "## Collect observations\n\nA scheduled Cloudflare Worker checks the catalog every two hours. Periodic checks give a history of observed availability. A change between checks can go unobserved.\n\n## Keep the history\n\nI stored snapshots in D1 and tracked crawl status. The distinction matters when a product cannot be read. A failed check alone tells us nothing about how many units remain.\n\n## Queue the alert\n\nThe workflow queues restock alerts separately from collecting inventory. The interactive walkthrough uses a fictional product to show how two observations affect the alert decision."
+    "case_study_md": "## When a scan stops early\n\nIf the first page of a catalog loads and the next page fails, we can still use the products we saw. I worked on sync logic that keeps those records and marks the scan as partial. Missing availability stays unknown.\n\n## Which changes deserve an alert\n\nI added a check for confirmed availability and a stable key based on the alert preference, product, channel and snapshot day. It lets the system recognize repeated notification candidates.\n\n## What I checked\n\nLocal tests cover incomplete pages, missing availability and repeated alert keys. The [interactive example](/automation) uses sample stock records to show why a failed check cannot confirm a restock."
   },
   {
     "id": "dailymacros",

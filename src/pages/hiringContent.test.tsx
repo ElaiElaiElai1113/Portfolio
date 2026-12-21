@@ -397,6 +397,9 @@ describe("hiring-focused portfolio content", () => {
     const experience = renderWithProviders(<ExperiencePage />);
     expect(await screen.findByText(/March 2026 - Present/)).toBeInTheDocument();
     expect(screen.getByText(/April – September 2026/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "EasyDrive Canada" })).toBeVisible();
+    expect(screen.getByText("May – October 2026")).toBeVisible();
+    expect(screen.getByRole("link", { name: /Dealership tools/ })).toHaveAttribute("href", "/projects/easydrive-ecosystem");
     experience.unmount();
     renderWithProviders(<CertificationsPage />);
     expect(await screen.findAllByText("October 2025")).toHaveLength(2);

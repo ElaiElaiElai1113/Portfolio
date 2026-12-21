@@ -92,7 +92,7 @@ export function matchesProject(
     stadiops:
       "booking bookings checkout participant participants dependent appointment",
     "easydrive-ecosystem":
-      "bookings booking appointments listings duplicates inventory",
+      "bookings booking appointments listings duplicates inventory warranty warrantyhub contracts crm bridgework",
     "synergize-business-group": "business credits retry ledger balances",
     "leadflow-ai": "crm outages rental automation handoff",
     "leadflow-onboardnow": "crm move-in handoff",

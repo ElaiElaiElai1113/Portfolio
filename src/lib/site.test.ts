@@ -176,7 +176,8 @@ describe("site identity", () => {
     const pdf=readFileSync(resumePath,"latin1");
     expect(pdf.startsWith("%PDF-")).toBe(true);
     expect(pdf.trimEnd().endsWith("%%EOF")).toBe(true);
-    expect(pdf).toContain("canopy-learning-lab");
+    expect(pdf).toContain("projects/easydrive-ecosystem");
+    expect(pdf).toContain("experience#learning-platform");
     expect(pdf).toContain(CONTACT_EMAIL);
   });
 

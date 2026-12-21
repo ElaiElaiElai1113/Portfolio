@@ -10,10 +10,10 @@
     "description": "Building marketplaces, internal reporting tools and workflow integrations for clients.",
     "bullets": [
       "Owned architecture, frontend, backend, data, integrations, deployment, and maintenance as the sole full-stack developer for the majority of engagements",
-      "Built inventory imports, appointment APIs and monthly and biweekly quote calculations for EasyDrive",
+      "Integrated a Flutter rewards app with Shopify checkout and tested discount handling after cart changes and refunds",
       "Built Synergize credit workflows with database transactions and retry handling for administrative adjustments",
       "Developed timesheet approvals, KPI corrections and Shopify signup reconciliation for a private operations team",
-      "Automated FormBay submissions for pvDOCS with Playwright, including validation and duplicate prevention"
+      "Automated FormBay submissions for pvDOCS with TypeScript and Playwright, including validation and duplicate prevention"
     ],
     "skills": [
       "React",

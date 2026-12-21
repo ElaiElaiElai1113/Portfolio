@@ -81,6 +81,9 @@ export function StaticPage({ pathname }: { pathname: string }) {
       {pathname === "/experience" && (
         <ul>
           <li>
+            <a href="/projects/easydrive-ecosystem">EasyDrive Canada · WarrantyHub and dealership software</a>
+          </li>
+          <li>
             <a href="/projects/stadiops">
               Stadiops · Group bookings and scheduling
             </a>
