@@ -35,9 +35,7 @@ export default function UniqueHomePage() {
               <small>Full-stack developer · Freelance</small>
             </div>
             <p>
-              I’ve been the sole full-stack developer on most of my client
-              projects, from designing the database to deploying and maintaining
-              the app.
+              Alongside my team contracts, I’ve been the sole full-stack developer on most of my client projects, from database design through deployment and maintenance.
             </p>
           </div>
           <div className="job">
@@ -51,7 +49,7 @@ export default function UniqueHomePage() {
               <small>Full-stack developer · Contract</small>
             </div>
             <p>
-              I improved lesson search, learner progress tracking and voice playback. I also connected reviewed business information to AI writing tools.
+              I set up a shared Git workflow for three developers, helped release database migrations and checked that content counts matched before and after release.
             </p>
           </div>
           <div className="job">
@@ -65,7 +63,7 @@ export default function UniqueHomePage() {
               <small>Software developer · Contract</small>
             </div>
             <p>
-              I worked on group bookings, coach schedules and package management. I fixed a booking mix-up between a parent and a dependent.
+              I fixed a checkout bug that mixed up parents and dependents with matching IDs. I added a regression test for that exact booking.
             </p>
           </div>
           <div className="endrow">
@@ -136,16 +134,16 @@ export default function UniqueHomePage() {
             <ol>
               {[
                 [
-                  "Reproduce the issue",
-                  "Tell me what went wrong and what you expected. I’ll trace where the workflow breaks.",
+                  "Start with one workflow",
+                  "For a new app, we’ll choose the first task a user should complete. For a fix, I’ll reproduce the issue.",
                 ],
                 [
                   "Agree on the scope",
-                  "I’ll share a proposed fix and an estimate so you can decide what to approve.",
+                  "I’ll outline the work, estimate it and agree with you on how we’ll know it works.",
                 ],
                 [
                   "Try it before release",
-                  "You’ll get a preview, the test steps and a chance to approve the fix before it goes live.",
+                  "You’ll get a working preview and steps to try it yourself before you approve release.",
                 ],
               ].map(([title, copy], i) => (
                 <li key={title}>

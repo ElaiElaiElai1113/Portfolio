@@ -51,8 +51,8 @@ function ContactOptions({ initial }: { initial: Topic }) {
     topic: selected,
     message: starter(selected),
   };
-  const [prompt, template] = messages[topic];
-  const body = "Hi Elijah,\n\n" + (message.trim() || template);
+  const [prompt] = messages[topic];
+  const body = "Hi Elijah,\n\n" + message.trim();
   const href =
     "mailto:" +
     CONTACT_EMAIL +
@@ -86,18 +86,21 @@ function ContactOptions({ initial }: { initial: Topic }) {
       <div className="label">Remote roles &amp; freelance work</div>
       <Dialog.Title>Let’s talk</Dialog.Title>
       <p className="contact-tip">
-        {topic.includes(" · ")
-          ? "For fixes, I’ll reproduce the issue, share an estimate and give you a preview before release. "
-          : ""}
-        Send from your email app or copy the draft.
+        {preview ? "Open your email app to send this, or copy the message." : "Edit the draft below. You’ll send it from your email app."}
       </p>
-      {topic !== initial && initial.includes(" · ") && starter(initial) && (
+      {topic !== initial && initial !== "General inquiry" && (
         <button
           className="text"
           onClick={() => {
+            editor.current?.setCustomValidity("");
             setSelected(initial);
             setDraft({ topic: initial, message: starter(initial) });
-            changeView(false);
+            if (preview) {
+              changeView(false);
+            } else {
+              setFeedback("");
+              editor.current?.focus();
+            }
           }}
         >
           Replace draft with {initial}
@@ -118,11 +121,11 @@ function ContactOptions({ initial }: { initial: Topic }) {
           <p ref={letter} className="letter">
             {body}
           </p>
-          <button
-            className="btn blue"
-            onClick={() => copy(letter.current, "Message")}
-          >
-            Copy message <Copy aria-hidden="true" />
+          <a id="draft" className="btn blue" href={href}>
+            <Mail aria-hidden="true" /> Open email draft <ArrowUpRight aria-hidden="true" />
+          </a>
+          <button className="plain copyDraft" onClick={() => copy(letter.current, "Message")}>
+            <Copy aria-hidden="true" /> Copy message
           </button>
         </div>
       ) : (
@@ -143,21 +146,22 @@ function ContactOptions({ initial }: { initial: Topic }) {
               id="topic"
               value={topic}
               onChange={(event) => {
+                editor.current?.setCustomValidity("");
                 const topic = event.target.value as Topic;
                 setSelected(topic);
                 setDraft({
                   topic,
                   message:
-                    message === starter(selected) || !message
+                    message === starter(selected) || !message.trim()
                       ? starter(topic)
                       : message,
                 });
                 setFeedback("");
               }}
             >
-              {Object.keys(messages).map((t) => (
-                <option key={t}>{t}</option>
-              ))}
+              {Object.keys(messages)
+                .filter((t) => !t.includes(" · ") || t === initial || t === topic)
+                .map((t) => <option key={t}>{t}</option>)}
             </select>
           </label>
           <label className="topic" htmlFor="note">
@@ -184,10 +188,11 @@ function ContactOptions({ initial }: { initial: Topic }) {
           </button>
         </form>
       )}
-      <a id="draft" className="plain" href={href}>
-        <Mail aria-hidden="true" /> Open email draft{" "}
-        <ArrowUpRight aria-hidden="true" />
-      </a>
+      {!preview && message.trim() && (
+        <a id="draft" className="plain" href={href}>
+          <Mail aria-hidden="true" /> Open email draft <ArrowUpRight aria-hidden="true" />
+        </a>
+      )}
       <div className="copybox">
         <span ref={address}>{CONTACT_EMAIL}</span>
         <button

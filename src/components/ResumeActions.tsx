@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 interface ResumeActionsProps {
+  label?: "Résumé" | "View résumé";
   compact?: "view" | "download";
   resumeUrl?: string;
   downloadName?: string;
@@ -30,6 +31,7 @@ function trackResumeAction(eventName: "resume_view" | "resume_download") {
 
 export function ResumeActions({
   compact,
+  label = "View résumé",
   resumeUrl = "/elijah-de-los-santos-resume.pdf",
   downloadName = "Elijah-De-Los-Santos-Resume.pdf",
   size = "default",
@@ -42,9 +44,9 @@ export function ResumeActions({
 
   if (compact === "view") {
     return (
-      <a className={viewClassName || "btn blue"} href={resumeUrl} aria-label="View resume PDF in a new tab"
+      <a className={viewClassName || "btn blue"} href={resumeUrl} aria-label={label === "Résumé" ? "Résumé PDF, opens in a new tab" : "View resume PDF in a new tab"}
         target="_blank" rel="noreferrer" onClick={() => trackResumeAction("resume_view")}>
-        View résumé <ArrowUpRight aria-hidden="true" />
+        {label} <ArrowUpRight aria-hidden="true" />
       </a>
     );
   }
@@ -65,7 +67,7 @@ export function ResumeActions({
             href={resumeUrl}
             target="_blank"
             rel="noreferrer"
-            aria-label="View resume PDF in a new tab"
+            aria-label={label === "Résumé" ? "Résumé PDF, opens in a new tab" : "View resume PDF in a new tab"}
             onClick={() => trackResumeAction("resume_view")}
           >
             <FileText aria-hidden="true" />

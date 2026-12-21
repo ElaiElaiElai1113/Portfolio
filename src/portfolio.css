@@ -1091,7 +1091,9 @@ html.dark {
 .portfolio #draft {
   width: 100%;
 }
-.portfolio #draft {
+.portfolio .copyDraft,
+.portfolio #draft.plain {
+  width: 100%;
   color: var(--blue);
   margin-top: 8px;
 }

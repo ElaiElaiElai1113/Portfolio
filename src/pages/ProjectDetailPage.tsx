@@ -36,9 +36,9 @@ const ModelCheck = lazy(async()=>({default:(await import("@/components/ModelChec
 const studies = __STUDY_HTML__;
 
 const topics = {
-  "internal-operations":["Web application","Discuss internal tools"],
-  "ai-call-review":["Existing system","Discuss AI review"],
-  "yaya-driver":["Web application","Discuss a marketplace"],
+  "internal-operations":["Operations · Internal tools","Discuss internal tools"],
+  "ai-call-review":["Call review · AI scoring","Discuss AI review"],
+  "yaya-driver":["Yaya & Driver · Offers","Discuss a marketplace"],
   "leadflow-ai": ["LeadFlow · Failed handoff","Discuss a failed handoff"],
   "leadflow-onboardnow": ["LeadFlow · Failed handoff","Discuss a failed handoff"],
   canopy: ["Canopy · AI project","Discuss an AI project"],

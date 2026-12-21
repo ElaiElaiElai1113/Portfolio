@@ -15,12 +15,13 @@ type Case = {
   title: string;
   labels: [string, string];
   states: Screen[];
-  topic?: Topic;
+  topic: Topic;
   cta?: string;
   more?: [string, string][];
 };
 const demo: Record<string, Case> = {
   "internal-operations": {
+    topic: "Operations · Approvals",
     title: "Which timesheet are you approving?",
     labels: ["Week of June 8", "Review status"],
     cta: "Discuss approvals",
@@ -72,6 +73,7 @@ const demo: Record<string, Case> = {
     ],
   },
   kpi: {
+    topic: "Operations · KPI changes",
     title: "Who can correct last week’s KPI?",
     labels: ["Recorded demos", "Permission"],
     states: [
@@ -106,10 +108,10 @@ const demo: Record<string, Case> = {
     ],
   },
   "yaya-driver": {
+    topic: "Yaya & Driver · Offers",
     title: "An offer changed mid-reply",
     labels: ["Offer", "Conversation"],
-    cta: "Discuss an app",
-    topic: "Web application",
+    cta: "Discuss offers",
     states: [
       {
         a: "Private",
@@ -163,6 +165,7 @@ const demo: Record<string, Case> = {
     ],
   },
   slot: {
+    topic: "EasyDrive · Appointments",
     title: "Two people want the same appointment",
     labels: ["10 AM", "10:30 AM"],
     states: [
@@ -194,6 +197,7 @@ const demo: Record<string, Case> = {
     ],
   },
   quote: {
+    topic: "EasyDrive · Finance quotes",
     title: "Same total, different payments",
     labels: ["Schedule", "Per payment"],
     states: [
@@ -213,6 +217,7 @@ const demo: Record<string, Case> = {
   },
 
   dailymacros: {
+    topic: "DailyMacros · Nutrition",
     title: "What changes with a second scoop?",
     labels: ["Powder", "Total weight"],
     states: [
@@ -246,6 +251,7 @@ const demo: Record<string, Case> = {
     ],
   },
   "godavao-rideshare": {
+    topic: "GoDavao · Rides",
     title: "Compare the same trip after dark",
     labels: ["Shared trip", "Sample fare"],
     states: [
@@ -264,6 +270,7 @@ const demo: Record<string, Case> = {
     ],
   },
   "developer-outreach-skills": {
+    topic: "Outreach · Review",
     title: "Is the contact ready for review?",
     labels: ["Evidence", "Decision"],
     states: [
@@ -293,6 +300,7 @@ const demo: Record<string, Case> = {
     ],
   },
   "ai-tweet-generator": {
+    topic: "AI writing · Drafts",
     title: "Replace an in-progress draft",
     labels: ["First draft", "Second draft"],
     states: [
@@ -317,6 +325,7 @@ const demo: Record<string, Case> = {
     ],
   },
   pokebuddy: {
+    topic: "Pokebuddy · Fallbacks",
     title: "What if the language model is offline?",
     labels: ["Question", "Retrieved record"],
     states: [
@@ -344,6 +353,7 @@ const demo: Record<string, Case> = {
     ],
   },
   "ai-onboarding": {
+    topic: "AI onboarding · Goals",
     title: "Review a suggested goal",
     labels: ["Audience", "Profile"],
     states: [
@@ -368,6 +378,7 @@ const demo: Record<string, Case> = {
     ],
   },
   "ai-evaluation": {
+    topic: "AI evaluation · Narration",
     title: "Which words are spoken?",
     labels: ["All words", "Narration"],
     states: [
@@ -386,6 +397,7 @@ const demo: Record<string, Case> = {
     ],
   },
   "company-watch": {
+    topic: "Company Watch · Refresh",
     title: "Which version should you keep?",
     labels: ["Earlier update", "New update"],
     states: [
@@ -543,6 +555,7 @@ const demo: Record<string, Case> = {
     ],
   },
   "medellin-rewards": {
+    topic: "Rewards · Gift cards",
     title: "One gift card, two stores",
     labels: ["Store A balance", "Receipts"],
     more: [
@@ -594,6 +607,7 @@ const demo: Record<string, Case> = {
     ],
   },
   report: {
+    topic: "Operations · Shopify reporting",
     title: "Can you trust a falling count?",
     labels: ["Published total", "Incoming records"],
     states: [
@@ -660,6 +674,7 @@ const demo: Record<string, Case> = {
     ],
   },
   pvdocs: {
+    topic: "pvDOCS · Form recovery",
     title: "Did the form go through?",
     labels: ["Portal response", "Next step"],
     states: [
@@ -701,6 +716,7 @@ const demo: Record<string, Case> = {
     ],
   },
   mobile: {
+    topic: "Rewards · Mobile checkout",
     title: "Should an expired reward be restored?",
     labels: ["Reward", "Restored"],
     states: [
@@ -742,6 +758,7 @@ const demo: Record<string, Case> = {
     ],
   },
   "ai-call-review": {
+    topic: "Call review · AI scoring",
     title: "Who asked the question?",
     labels: ["Speaker", "AI assessment"],
     states: [
@@ -779,6 +796,7 @@ const demo: Record<string, Case> = {
     ],
   },
   onboardnow: {
+    topic: "OnboardNow · Reminders",
     title: "A reminder that changes before it goes out",
     labels: ["Client checklist", "Reminder"],
     states: [
@@ -797,6 +815,7 @@ const demo: Record<string, Case> = {
     ],
   },
   "innerfire-co": {
+    topic: "Innerfire · Subscriptions",
     title: "From product page to cart",
     labels: ["Product", "Cart"],
     states: [
@@ -969,7 +988,7 @@ function Scenario({
             </Link>
           )}
           {home && !["report", "mobile", "medellin-rewards"].includes(key) && (
-            <Link to={"/projects/" + key}>
+            <Link to={"/projects/" + key + "#case-study"}>
               Case study <ArrowRight />
             </Link>
           )}
@@ -979,7 +998,7 @@ function Scenario({
               <ArrowRight />
             </Link>
           ))}
-          <ContactDialog topic={data.topic ?? "Existing system"}>
+          <ContactDialog topic={data.topic}>
             <button>
               {data.cta || "Discuss a similar issue"} <ArrowRight />
             </button>

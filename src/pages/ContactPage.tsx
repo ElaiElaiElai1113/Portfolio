@@ -78,7 +78,7 @@ export default function ContactPage() {
             </div>
             <h1 className="text-4xl md:text-5xl font-bold">Get In Touch</h1>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              For a new role, tell me about the team. For a fix, tell me what went wrong and what you expected. I’ll reproduce the issue and share a scope and estimate. You can try the fix before it goes live.
+              Hiring? Tell me about the team. Planning an app? Describe the first task a user needs to complete. For a fix, tell me what happened and what you expected.
             </p>
           </div>
         </ScrollReveal>

@@ -957,3 +957,77 @@ html.dark {
     min-height: 44px;
   }
 }
+
+/* V11. Keep quick access to the résumé alongside the name when navigation collapses. */
+.portfolio .quickResume {
+  display: none;
+}
+.portfolio .job h3 a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 0;
+}
+.portfolio .job h3 a svg {
+  width: 18px;
+  height: 18px;
+}
+.portfolio .intro10 .teamLink {
+  display: inline;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--blue);
+  text-underline-offset: .19em;
+}
+.portfolio .intro10 .teamLink:hover {
+  color: var(--blue);
+}
+.releaseNote {
+  margin-top: 1.65rem;
+  padding: 0 0 0 1.25rem;
+  border-inline-start: 3px solid var(--blue);
+  max-width: 46rem;
+}
+.releaseNote h3 {
+  font-size: 1.15rem;
+  font-weight: 670;
+  letter-spacing: -.025em;
+}
+.releaseNote p {
+  margin-top: .5rem;
+  line-height: 1.65;
+}
+.portfolio .contact-tip, .portfolio .intro10 p {
+  text-wrap: pretty;
+}
+@media (max-width: 1000px) {
+  .by10 > div { flex: 1; }
+  .by10 strong {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 12px;
+  }
+  .portfolio .by10 .quickResume {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: var(--blue);
+    font-weight: 640;
+    font-size: 14px;
+    letter-spacing: -.015em;
+    min-height: 36px;
+    margin-block: -5px;
+  }
+  .quickResume svg { width: 15px; height: 15px; }
+}
+@media (max-width: 380px) {
+  .by10 strong { font-size: 15px; gap: 0 8px; }
+  .portfolio .by10 .quickResume { font-size: 13px; }
+}
+@media (max-width: 355px) {
+  .portfolio .by10 img { width: 39px; height: 39px; }
+  .by10 { gap: 9px; }
+  .portfolio .by10 .quickResume svg { display: none; }
+}

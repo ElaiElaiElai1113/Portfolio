@@ -28,7 +28,58 @@ function renderWithProviders(ui: React.ReactNode) {
 }
 
 describe("hiring-focused portfolio content", () => {
-  it("links V10 to the archive, featured studies and both résumé actions", () => {
+  it("links the opening to experience and the résumé, and the handoff to the receiver test", () => {
+    const { container } = renderWithProviders(<UniqueHomePage />);
+    const intro = container.querySelector(".intro10")!;
+    expect(intro.querySelector(".quickResume")).toHaveAttribute("href", "/elijah-de-los-santos-resume.pdf");
+    expect(intro.querySelector(".teamLink")).toHaveAttribute("href", "/#experience");
+    expect(screen.getByRole("link", { name: /OnboardNow.*five simultaneous.*queued one invitation/i })).toHaveAttribute(
+      "href", expect.stringMatching(/onboardnow\/blob\/.+\/tests\/test_workflow.py#L488-L550/),
+    );
+  });
+
+  it.each([
+    ["internal-operations", "Discuss approvals", "timesheet"],
+    ["ai-call-review", "Discuss a similar issue", "speaker"],
+    ["yaya-driver", "Discuss offers", "offer"],
+    ["report", "Discuss a similar issue", "Shopify"],
+  ])("keeps the %s example in both the preview and email", (slug, trigger, clue) => {
+    renderWithProviders(<DemoTen slug={slug} />);
+    fireEvent.click(screen.getByRole("button", { name: trigger }));
+    expect((screen.getByLabelText("Message") as HTMLTextAreaElement).value).toContain(clue);
+    fireEvent.click(screen.getByText("Preview message"));
+    const draft = screen.getByText("Open email draft");
+    expect(draft).toHaveClass("blue");
+    expect(new URL(draft.getAttribute("href")!).searchParams.get("body")).not.toMatch(/I tried|I saw/);
+    expect(new URL(draft.getAttribute("href")!).searchParams.get("body")).toContain(clue);
+    expect(screen.getByText("Copy message")).toBeVisible();
+  });
+
+  it("keeps an edited draft when moving between examples until replacement is requested", () => {
+    renderWithProviders(<><DemoTen slug="internal-operations" /><DemoTen slug="ai-call-review" /></>);
+    fireEvent.click(screen.getByText("Discuss approvals"));
+    fireEvent.change(screen.getByLabelText("Message"), {target: {value: "Please keep my custom text"}});
+    fireEvent.click(screen.getByRole("button", {name: "Close"}));
+    fireEvent.click(screen.getByText("Discuss a similar issue"));
+    expect(screen.getByLabelText("Message")).toHaveValue("Please keep my custom text");
+    const replace = screen.getByText(/Replace draft with Call review/);
+    replace.focus();
+    fireEvent.click(replace);
+    expect(screen.getByLabelText("Message")).toHaveFocus();
+    expect((screen.getByLabelText("Message") as HTMLTextAreaElement).value).toContain("speaker");
+  });
+
+  it.each(["internal-operations", "pvdocs", "easydrive-ecosystem", "ai-call-review"])(
+    "opens the %s case study directly from the homepage example",
+    (slug) => {
+      renderWithProviders(<DemoTen slug={slug} home />);
+      expect(screen.getByRole("link", { name: "Case study" })).toHaveAttribute(
+        "href", "/projects/" + slug + "#case-study",
+      );
+    },
+  );
+
+  it("links V11 to the archive, featured studies and both résumé actions", () => {
     const { container } = renderWithProviders(<UniqueHomePage />);
     const hrefs = Array.from(container.querySelectorAll("a"), (a) =>
       a.getAttribute("href"),

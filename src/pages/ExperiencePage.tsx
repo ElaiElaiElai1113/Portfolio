@@ -62,8 +62,7 @@ export default function ExperiencePage() {
           <div className="space-y-4">
             <h1 className="text-4xl md:text-5xl font-bold">Experience</h1>
             <p className="text-xl text-muted-foreground">
-              I’ve delivered client products independently and worked on teams building
-              booking software, conversational AI and database recovery flows.
+              I took on independent client projects alongside team contracts in sports booking and online learning.
             </p>
           </div>
         </ScrollReveal>
@@ -91,7 +90,11 @@ export default function ExperiencePage() {
               <dd className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">{copy} <Link className="text-primary underline underline-offset-4" to={"/projects/canopy#"+section}>Read the details</Link></dd>
             </div>)}
           </dl>
-          <p className="mt-6 max-w-3xl">I also set up a shared Git workflow, helped ship migrations and compared content counts before and after release.</p>
+          <div className="releaseNote">
+            <h3>How we checked a database release</h3>
+            <p>I set up a shared Git workflow for three developers and helped the team ship database migrations. I compared content counts before and after release to check for missing records.</p>
+            <p>Counts alone can’t tell us whether each learner sees the right lesson. I checked access rules separately when I changed lesson search.</p>
+          </div>
           <nav aria-label="Learning platform case studies" className="mt-8 flex flex-wrap gap-x-6 gap-y-4">
             {[
               ["canopy", "Canopy · Independent demo"],

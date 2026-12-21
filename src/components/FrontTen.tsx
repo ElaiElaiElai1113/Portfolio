@@ -236,6 +236,7 @@ export function HeroTen() {
           <div>
             <strong>
               <Link to="/about">Elijah De Los Santos</Link>
+              <ResumeActions compact="view" viewClassName="quickResume" label="Résumé" />
             </strong>
             <span>
               <i />
@@ -249,8 +250,7 @@ export function HeroTen() {
           <span>developer.</span>
         </h1>
         <p>
-          I build marketplaces, internal tools and AI workflows for teams that
-          manage bookings, credits and approvals.
+          I build marketplaces, internal tools and AI workflows, both independently and <Link className="teamLink" to="/#experience" aria-label="On product teams — see my experience">on product teams</Link>.
         </p>
         <div className="paths10">
           <Link className="btn blue" to="/#clients">
@@ -474,7 +474,7 @@ export function SelectedTen() {
         {[
           [
             "Canopy",
-            "16 simultaneous requests, two saved notes and 14 replays.",
+            "Two learners used the same request ID. 16 simultaneous requests saved two notes and returned 14 replays.",
             testURL,
           ],
           [
@@ -483,13 +483,14 @@ export function SelectedTen() {
             "https://github.com/ElaiElaiElai1113/company-watch/blob/4869f0e25f8d1581a5177b667b3376b55c3d3ca7/tests/worker.test.ts#L185",
           ],
           [
-            "LeadFlow",
-            "Retry a move-in handoff without creating another project.",
-            "https://github.com/ElaiElaiElai1113/leadflow-rentalops-ai/blob/2612f9375ccc3f480264ef2d24362434999488b4/tests/test_rental.py#L447",
+            "OnboardNow",
+            "Five simultaneous requests for the same move-in created one project and queued one invitation.",
+            "https://github.com/ElaiElaiElai1113/onboardnow/blob/66a298ed63391e2af9423f14607dddcfbf3717e6/tests/test_workflow.py#L488-L550",
           ],
         ].map(([name, description, url]) => (
           <a
             className="git10"
+            aria-label={name + " — " + description + " Read test on GitHub"}
             key={name}
             href={url}
             rel="noreferrer"
