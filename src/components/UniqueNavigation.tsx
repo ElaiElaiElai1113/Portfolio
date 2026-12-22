@@ -212,7 +212,13 @@ export function UniqueNavigation() {
                 hidden={!open}
                 onClick={() => setOpen(false)}
               >
-                <div className="mobile-sections">{sections}</div>
+                <div className="mobile-sections">
+                  {sections}
+                  <Link to="/#proof">Code &amp; tests</Link>
+                  <Link to="/projects">All projects</Link>
+                  <Link to="/about">About</Link>
+                  <Link to="/contact">Contact</Link>
+                </div>
                 {navigation.map(({ name, href }) => (
                   <Link
                     key={href}

@@ -1,4 +1,5 @@
-import { useState, useEffect, lazy, Suspense, useRef } from "react";
+import { rememberWork, useWorkReturn } from "@/lib/workReturn";
+import { useState, useEffect, useLayoutEffect, lazy, Suspense, useRef } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -62,7 +63,7 @@ const work = [
     name: "Operations",
     label: "Timesheets",
     scope: "Private client · Anonymized",
-    desc: "I built timesheet approvals, KPI corrections and Shopify reporting. Try approving hours after a teammate edits them.",
+    desc: "I built approval and reporting tools. In a live check, every eligible Shopify signup matched the internal report, with no missing or extra IDs.",
     action: "Review a timesheet",
     anchor: "experiment",
     tool: ChartColumn,
@@ -242,7 +243,7 @@ export function HeroTen() {
             </strong>
             <span>
               <i />
-              Open to remote work <em>·</em> Philippines, UTC+8
+              Open to remote work <em>·</em> <span>Philippines, UTC+8</span>
             </span>
           </div>
         </div>
@@ -252,8 +253,11 @@ export function HeroTen() {
           <span>developer.</span>
         </h1>
         <p>
-          I build booking systems, marketplaces and AI tools that keep records consistent when requests overlap. I work independently and <Link className="teamLink" to="/#experience" aria-label="On product teams — see my experience">on product teams</Link>.
+          I build booking systems, marketplaces and AI tools that keep records consistent when requests overlap.
         </p>
+        <Link className="teamLink" to="/#experience">
+          Experience <span>Freelance &amp; team contracts</span> <ArrowDown aria-hidden="true" />
+        </Link>
         <div className="paths10">
           <Link className="btn blue" to="/#clients">
             Client work <ArrowDown />
@@ -293,11 +297,27 @@ export function HeroTen() {
 }
 export function SelectedTen() {
   const { hash, key } = useLocation();
-  const [mode, filter] = useState(hash === "#clients" ? 1 : 0);
-  useEffect(() => {
-    if (hash === "#clients" || hash === "#selected-work")
-      filter(hash === "#clients" ? 1 : 0);
-  }, [key, hash]);
+  const origin = useWorkReturn();
+  const [mode, filter] = useState(origin?.mode ?? (hash === "#clients" ? 1 : 0));
+  const workSection = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    if (!origin) {
+      if (hash === "#clients" || hash === "#selected-work")
+        filter(hash === "#clients" ? 1 : 0);
+      return;
+    }
+    filter(origin.mode);
+    const frame = requestAnimationFrame(() => {
+      const link = Array.from(workSection.current?.querySelectorAll("a") ?? [])
+        .find(a => a.getAttribute("href") === origin.href);
+      if (!link) return;
+      link.focus({ preventScroll: true });
+      const rect = link.getBoundingClientRect();
+      const top = Math.max(82, Math.min(origin.top, window.innerHeight - rect.height - 60));
+      window.scrollBy({ top: rect.top - top, behavior: "instant" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [key, hash, origin]);
   const [example, choose] = useState("internal-operations");
   const examples = useRef<HTMLElement>(null);
   const [ready, load] = useState(false);
@@ -314,6 +334,14 @@ export function SelectedTen() {
     <>
       <section
         className="selected10"
+        ref={workSection}
+        onClickCapture={event => {
+          if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="/projects/"]');
+          // Dialog portals bubble through this section, but their links are outside the list.
+          if (link && !link.target && event.currentTarget.contains(link))
+            rememberWork(key, link, mode);
+        }}
         id="selected-work"
         aria-labelledby="work-title"
         tabIndex={-1}
@@ -363,7 +391,7 @@ export function SelectedTen() {
               (mode === 1 && [0, 5].includes(art)) ||
               (mode === 2 && ![0, 5].includes(art)) ? null : (
                 <article key={slug}>
-                  <Link
+                  <Link state={{ workOrigin: key }}
                     className={"cover10 cover" + art}
                     to={"/projects/" + slug}
                     aria-label={"Read about " + name}
@@ -379,15 +407,19 @@ export function SelectedTen() {
                     <small>{scope}</small>
                     <p>{desc}</p>
                     <div>
-                      <Link to={"/projects/" + slug + "#" + anchor}>
+                      <Link state={{ workOrigin: key }} to={"/projects/" + slug + "#" + anchor}>
                         {action} <ArrowRight />
                       </Link>
                       {art === 0 ? (
                         <a href={testURL} target="_blank" rel="noreferrer">
                           Retry test <ArrowUpRight />
                         </a>
+                      ) : slug === "internal-operations" ? (
+                        <Link state={{ workOrigin: key }} to="/projects/internal-operations#checking-the-live-signup-report">
+                          Report check <ArrowUpRight />
+                        </Link>
                       ) : (
-                        <Link to={"/projects/" + slug + "#case-study"}>
+                        <Link state={{ workOrigin: key }} to={"/projects/" + slug + "#case-study"}>
                           Case study <ArrowUpRight />
                         </Link>
                       )}
@@ -399,7 +431,7 @@ export function SelectedTen() {
         </div>
         {mode !== 2 ? (
           <article className="mobileFeature" id="mobile-work">
-            <Link
+            <Link state={{ workOrigin: key }}
               className="phoneArt"
               aria-label="Read about Yaya and Driver"
               to="/projects/yaya-driver"
@@ -416,30 +448,30 @@ export function SelectedTen() {
                 approvals and private offers. See what happens when an offer
                 changes mid-reply.
               </p>
-              <Link to="/projects/yaya-driver#experiment">
+              <Link state={{ workOrigin: key }} to="/projects/yaya-driver#experiment">
                 Review an offer <ArrowRight />
               </Link>
             </div>
           </article>
         ) : (
           <div className="client10 extra10">
-            <Link to="/projects/leadflow-onboardnow#experiment">
+            <Link state={{ workOrigin: key }} to="/projects/leadflow-onboardnow#experiment">
               LeadFlow + OnboardNow <ArrowUpRight />
             </Link>
-            <Link to="/projects/company-watch">
+            <Link state={{ workOrigin: key }} to="/projects/company-watch">
               Company Watch <ArrowUpRight />
             </Link>
           </div>
         )}
         {mode === 1 && (
           <div className="client10 extra10">
-            <Link to="/projects/pvdocs#experiment">
+            <Link state={{ workOrigin: key }} to="/projects/pvdocs#experiment">
               pvDOCS · Automation <ArrowUpRight />
             </Link>
-            <Link to="/projects/medellin-rewards#experiment">
+            <Link state={{ workOrigin: key }} to="/projects/medellin-rewards#experiment">
               Medellín · Rewards <ArrowUpRight />
             </Link>
-            <Link to="/projects/innerfire-co#experiment">
+            <Link state={{ workOrigin: key }} to="/projects/innerfire-co#experiment">
               Innerfire · Shopify <ArrowUpRight />
             </Link>
           </div>

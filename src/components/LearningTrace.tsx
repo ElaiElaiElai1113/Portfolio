@@ -1,3 +1,4 @@
+import { testURL } from "@/lib/canopy";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -143,11 +144,11 @@ export function LearningTrace() {
           test runs against PostgreSQL.
         </p>
         <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 underline">
-          <a href="https://github.com/ElaiElaiElai1113/canopy-learning-lab/blob/a8fefd27d217f48a1d83a0aa07f387474da63d9b/lab.test.js#L54-L64">
+          <a href={testURL}>
             Read the test
           </a>
           <a href="https://github.com/ElaiElaiElai1113/canopy-learning-lab/actions/runs/50645656700">
-            See the CI run
+            See the earlier CI run
           </a>
           <a href="https://github.com/ElaiElaiElai1113/canopy-learning-lab/blob/main/CASE-STUDY.md#how-the-independent-lab-works">
             Architecture diagrams

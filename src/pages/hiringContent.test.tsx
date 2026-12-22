@@ -49,12 +49,33 @@ describe("hiring-focused portfolio content", () => {
     );
   });
 
+  it("connects the credit example and booking repair to the right workflows", () => {
+    renderWithProviders(<UniqueHomePage />);
+    expect(screen.getByRole("link", { name: /Try the Synergize credit race/ })).toHaveAttribute(
+      "href", "/projects/synergize-business-group#experiment",
+    );
+    expect(screen.getByRole("link", { name: /Try the EasyDrive booking fix/ })).toHaveAttribute(
+      "href", "/projects/easydrive-ecosystem#appointments",
+    );
+    expect(screen.getByText(/every eligible Shopify signup/)).toBeVisible();
+  });
+
+  it("lets a repair prospect reproduce a conflict and choose a free slot", () => {
+    renderWithProviders(<DemoTen slug="easydrive-ecosystem" initialWorkflow="slot" />);
+    expect(screen.getByRole("button", { name: "Appointments" })).toHaveAttribute("aria-pressed", "true");
+    for (const name of ["Book 10 AM", "Book 10 AM again", "Book 10:30 AM"]) {
+      fireEvent.click(screen.getByRole("button", { name }));
+    }
+    expect(screen.getByText(/Two people, two separate appointments/)).toBeVisible();
+  });
+
   it("offers an existing-system fix next to new apps and keeps the topic in the email", () => {
     renderWithProviders(<UniqueHomePage />);
     const work = screen.getByRole("region", { name: "Selected work" });
     fireEvent.click(within(work).getByRole("button", { name: "Need a fix?" }));
     expect(screen.getByRole("combobox")).toHaveValue("Existing system");
     expect(screen.getByText(/what goes wrong/i)).toBeVisible();
+    expect(screen.getByText(/one business day.*first review is free.*price before any paid diagnosis/i)).toBeVisible();
     expect(screen.getByText("Open email draft")).toHaveAttribute("href", expect.stringContaining("Existing%20system"));
   });
 

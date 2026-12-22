@@ -1,3 +1,4 @@
+import { useWorkReturn } from "@/lib/workReturn";
 import pageMeta from "@/data/pageMeta.json";
 import { useLayoutEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
@@ -8,14 +9,15 @@ import { ResumeActions } from "@/components/ResumeActions";
 import { SEO } from "@/components/SEO";
 export default function UniqueHomePage() {
   const { hash, key } = useLocation();
+  const origin = useWorkReturn();
   useLayoutEffect(() => {
-    if (!hash) return;
+    if (!hash || origin) return;
     const target = document.getElementById(
       hash === "#clients" || hash === "#work" ? "selected-work" : hash.slice(1),
     );
     target?.focus({ preventScroll: true });
     target?.scrollIntoView?.();
-  }, [hash, key]);
+  }, [hash, key, origin]);
   return (
     <div className="portfolio">
       <SEO {...pageMeta["/"]} />
@@ -133,6 +135,9 @@ export default function UniqueHomePage() {
                 Trace a recurring bug, repair a data issue and add regression
                 tests so the next release is easier to trust.
               </p>
+              <Link className="text" to="/projects/easydrive-ecosystem#appointments">
+                Try the EasyDrive booking fix <ArrowRight aria-hidden="true" />
+              </Link>
               <Link className="text" to="/projects/company-watch">
                 Explore Company Watch <ArrowRight aria-hidden="true" />
               </Link>
@@ -148,12 +153,12 @@ export default function UniqueHomePage() {
             <ol>
               {[
                 [
-                  "Start with one workflow",
-                  "For a new app, we’ll choose the first task a user should complete. For a fix, I’ll reproduce the issue.",
+                  "Start with a free review",
+                  "Send the goal or the steps that trigger the problem. I’ll reply within one business day with what I’d check first.",
                 ],
                 [
                   "Agree on the scope",
-                  "I’ll outline the work, estimate it and agree with you on how we’ll know it works.",
+                  "We’ll agree on the cost and what success looks like before any paid diagnosis or development begins.",
                 ],
                 [
                   "Try it before release",

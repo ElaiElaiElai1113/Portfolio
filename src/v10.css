@@ -73,6 +73,7 @@ html.dark {
   font-size: 14px;
   margin-top: 2px;
 }
+.by10 span span { margin: 0; font-size: inherit; }
 .by10 i {
   width: 8px;
   height: 8px;
@@ -137,7 +138,7 @@ html.dark .tools10 span svg {
   width: 18px;
   height: 18px;
   border-radius: 2px;
-  background: #2d79ca;
+  background: #2166b0;
   text-align: center;
 }
 .tools10 span:nth-child(3) i {
@@ -886,6 +887,7 @@ html.dark .tools10 span svg {
   background: var(--panel);
 }
 .portfolio .stackTip {
+  scroll-margin: 90px 0 24px;
   z-index: 3;
 }
 @media (max-width: 600px) {
@@ -949,9 +951,6 @@ html.dark .tools10 span svg {
   .workActions .text {
     font-size: 13px;
     gap: 3px;
-  }
-  .portfolio .tools10 span {
-    font-size: 10.5px;
   }
   .portfolio .intro10 .paths10 .btn {
     gap: 5px;
@@ -1035,15 +1034,22 @@ html.dark .tools10 span svg {
   height: 18px;
 }
 .portfolio .intro10 .teamLink {
-  display: inline;
-  color: inherit;
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: var(--blue);
-  text-underline-offset: .19em;
-}
-.portfolio .intro10 .teamLink:hover {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  margin: 5px 0 -10px;
+  font-size: 14px;
   color: var(--blue);
+  font-weight: 650;
+}
+.teamLink span {
+  font-weight: 480;
+  color: var(--portfolio-muted);
+}
+.portfolio .intro10 .teamLink:hover, .creditRace figcaption a:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
 .releaseNote {
   margin-top: 1.65rem;
@@ -1092,4 +1098,76 @@ html.dark .tools10 span svg {
   .portfolio .by10 img { width: 39px; height: 39px; }
   .by10 { gap: 9px; }
   .portfolio .by10 .quickResume svg { display: none; }
+}
+
+.creditRace {
+  margin: 0;
+  min-width: 0;
+}
+.creditRace figcaption {
+  text-align: center;
+}
+.portfolio .creditRace figcaption a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 610;
+}
+.portfolio .machine .call10 {
+  transform: translateY(-50%);
+  min-height: 44px;
+  font-variant-numeric: tabular-nums;
+}
+.machine .call0, .machine .call2 {
+  left: auto;
+  right: 0;
+}
+.machine .call1 { left: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .creditRace .call10 span { animation: creditCheck .95s ease-out; }
+  .creditRace .signal circle { animation: creditSignal .95s ease-out; }
+  .creditRace .call1 span, .creditRace .signal1 circle { animation-delay: .85s; }
+  .creditRace .call2 span, .creditRace .signal2 circle { animation-delay: 1.7s; }
+}
+@keyframes creditCheck {
+  40% { border-color: var(--blue); transform: translateY(-4px); box-shadow: 0 5px 18px #275cff30; }
+}
+@keyframes creditSignal {
+  40% { stroke-width: 8; stroke: #6595ff99; }
+}
+@media (max-width: 1000px) {
+  .portfolio #pages > :is(a,button) { display: none; }
+  .portfolio #pages .mobile-sections {
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+  .portfolio #pages .mobile-sections a { min-height: 44px; }
+  .portfolio .tools10 span, .portfolio .machine .call10 { font-size: 12px; }
+  .portfolio .descr10 small { font-size: 13px; }
+}
+@media (max-width: 380px) {
+  .portfolio .intro10 .teamLink { font-size: 13px; gap: 5px; }
+  .portfolio .by10 > div > span {
+    display: grid;
+    grid-template-columns: 8px auto;
+    justify-content: start;
+    gap: 0 7px;
+    font-size: 12px;
+  }
+  .portfolio .by10 em { display: none; }
+  .portfolio .by10 span span { grid-column: 2; }
+  .portfolio .tools10 { font-size: 12px; gap: 9px; }
+  .portfolio #pages .mobile-sections a { padding: 0 6px; }
+}
+@media (max-width: 360px) {
+  .portfolio .tools10 { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 28px; }
+
+}
+
+@media (min-width: 381px) and (max-width: 800px) {
+  .portfolio .by10 > div > span, .portfolio .tools10 span { font-size: 13px; }
 }

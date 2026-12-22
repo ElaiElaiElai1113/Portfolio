@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useLayoutEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Plus, ArrowUpRight, X } from "lucide-react";
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
@@ -8,22 +8,25 @@ const slab =
   "M-186.5 0L-186.5 16Q-186.5 24 -172 32 L-16 118Q0 126 16 118 L172 32Q186.5 24 186.5 16L186.5 0Z";
 const layers = [
   [
-    "Frontend",
-    "Stadiops",
-    "Two people share ID 42. Which one gets the booking?",
-    "stadiops#experiment",
-  ],
-  [
-    "Backend",
-    "Operations & reporting",
-    "Can a manager approve a timesheet after the hours change?",
-    "internal-operations#experiment",
-  ],
-  [
-    "Database",
-    "Synergize",
-    "What happens when two purchases compete for the same credit?",
+    "2 orders × 80",
+    "Two orders arrive together",
+    "A printer and a courier each want to collect 80 credits from the same buyer.",
     "synergize-business-group#experiment",
+    "Try both orders",
+  ],
+  [
+    "100 credits",
+    "Check the balance again",
+    "Both orders fit individually. The second must check the balance after the first posts. I use a similar check for edited timesheets.",
+    "internal-operations#experiment",
+    "Compare timesheet approvals",
+  ],
+  [
+    "1 posted · 20 left",
+    "One payment goes through",
+    "The printer receives 80 credits. The courier’s order stays open and the buyer keeps the remaining 20.",
+    "synergize-business-group#experiment",
+    "Run the transaction",
   ],
 ];
 function Board({ i, y }: { i: number; y: number }) {
@@ -185,12 +188,26 @@ export function StackArt() {
   const [active, set] = useState(-1);
   const [hover, over] = useState(-1);
   const focus = hover < 0 ? active : hover;
+  const tip = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement | null>(null);
+  const close = () => {
+    set(-1);
+    trigger.current?.focus({ preventScroll: true });
+  };
+
+  useLayoutEffect(() => {
+    if (active < 0 || !tip.current) return;
+    tip.current.focus({ preventScroll: true });
+    tip.current.scrollIntoView?.({ block: "nearest", behavior: "instant" });
+  }, [active]);
+
   return (
+    <figure className="creditRace">
     <div
       className="machine"
       data-focus={focus}
-      onKeyDown={(e) => {
-        if (e.key === "Escape") set(-1);
+      onKeyDown={e => {
+        if (e.key === "Escape" && active >= 0) close();
       }}
     >
       <svg className="boards" viewBox="0 0 620 500" aria-hidden>
@@ -289,7 +306,7 @@ export function StackArt() {
         <Board i={0} y={145} />
         {["M409 121l51 -45h48", "M185 252l-40 -46H82", "M414 364l64 45h45"].map(
           (d, i) => (
-            <g key={i}>
+            <g key={i} className={"signal signal" + i}>
               <path d={d} fill="none" stroke="var(--blue)" strokeWidth="1.3" />
               <circle
                 cx={[409, 185, 414][i]}
@@ -309,7 +326,10 @@ export function StackArt() {
           key={name}
           onMouseEnter={() => over(i)}
           onMouseLeave={() => over(-1)}
-          onClick={() => set(i === active ? -1 : i)}
+          onClick={event => {
+            trigger.current = event.currentTarget;
+            set(i === active ? -1 : i);
+          }}
           aria-expanded={active === i}
         >
           <span>
@@ -319,17 +339,23 @@ export function StackArt() {
         </button>
       ))}
       {active >= 0 && (
-        <div className="stackTip" role="region" aria-live="polite">
-          <button aria-label="Close layer" onClick={() => set(-1)}>
+        <div ref={tip} className="stackTip" role="region" tabIndex={-1} aria-label={layers[active][1]}>
+          <button aria-label="Close explanation" onClick={close}>
             <X />
           </button>
           <strong>{layers[active][1]}</strong>
           <p>{layers[active][2]}</p>
           <Link to={"/projects/" + layers[active][3]}>
-            Try the example <ArrowUpRight />
+            {layers[active][4]} <ArrowUpRight />
           </Link>
         </div>
       )}
     </div>
+    <figcaption>
+      <Link to="/projects/synergize-business-group#experiment">
+        Try the Synergize credit race <ArrowUpRight aria-hidden />
+      </Link>
+    </figcaption>
+    </figure>
   );
 }

@@ -1,3 +1,4 @@
+import { hasWorkOrigin } from "@/lib/workReturn";
 import { VerificationNote } from "@/components/VerificationNote";
 import {lazy, Suspense} from "react";
 import { createPortal } from "react-dom";
@@ -61,9 +62,12 @@ export default function ProjectDetailPage() {
   const walkthrough = useRef<WalkthroughHandle>(null);
   const { slug } = useParams<{ slug: string }>();
   const [expanded, setExpanded] = useState(false);
-  const {hash,key} = useLocation();
+  const {hash,key,state} = useLocation();
   const navigate = useNavigate();
-  const anchor = hash.slice(1);
+  // Keep links to the original reporting section working after the title change.
+  const anchor = slug === "internal-operations" && hash === "#follow-a-signup-into-a-report"
+    ? "checking-the-live-signup-report"
+    : hash.slice(1);
   const topic = topics[slug as keyof typeof topics];
   const caseStudyCardRef = useRef<HTMLDivElement | null>(null);
   const [readingProgress, setReadingProgress] = useState(0);
@@ -98,7 +102,8 @@ export default function ProjectDetailPage() {
   const active = atSection || anchor === "case-study" ? "case-study" : anchor==="tab-gallery" ? "gallery":"overview";
   useEffect(()=>{
     if(!anchor || !project) return;
-    const id = project.slug==="canopy" && demoFor(anchor) ? "canopy-studio" : ["tab-overview","case-study","tab-gallery"].includes(anchor) ? "reader9" : anchor;
+    const id = project.slug === "easydrive-ecosystem" && anchor === "appointments" ? "experiment"
+      : project.slug==="canopy" && demoFor(anchor) ? "canopy-studio" : ["tab-overview","case-study","tab-gallery"].includes(anchor) ? "reader9" : anchor;
     // Wait for any deferred content above the anchor to acquire its real height.
     let handle = 0;
     const observer = new MutationObserver(align);
@@ -215,11 +220,15 @@ export default function ProjectDetailPage() {
       </article>,document.body)}
       {/* Back button */}
       <ScrollReveal>
-        <Button variant="ghost" className="group" asChild>
+        {state?.workOrigin && hasWorkOrigin(state.workOrigin) ? (
+          <Button variant="ghost" onClick={() => navigate(-1)}>
+            <ArrowLeft className="mr-2 h-4 w-4" /> Back to selected work
+          </Button>
+        ) : <Button variant="ghost" className="group" asChild>
           <Link to="/projects">
             <ArrowLeft className="mr-2 h-4 w-4 group-hover:-translate-x-1 transition-transform" /> Back to Projects
           </Link>
-        </Button>
+        </Button>}
       </ScrollReveal>
 
       {/* Hero */}
@@ -356,7 +365,8 @@ export default function ProjectDetailPage() {
       )}
 
       {hasExample && <Suspense fallback={<div data-demo-loading role="status" aria-busy="true">Loading example…</div>}>
-        <DemoTen slug={project.slug} key={project.slug}/>
+        <DemoTen slug={project.slug} key={project.slug + (anchor === "appointments" ? "-appointments" : "")}
+          initialWorkflow={anchor === "appointments" ? "slot" : undefined} />
       </Suspense>}
       <VerificationNote slug={project.slug} key={"checks-"+project.slug}/>
       {slug==="easydrive-ecosystem"&&<div className="portfolio" id="compare"><div className="study inline9" data-panel="demo"><InventoryExample inline><Link className="text" to="#inventory-matching">Read about inventory matching <ArrowRight/></Link></InventoryExample></div></div>}

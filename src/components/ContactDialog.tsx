@@ -89,7 +89,11 @@ function ContactOptions({ initial }: { initial: Topic }) {
       <div className="label">Remote roles &amp; freelance work</div>
       <Dialog.Title>Let’s talk</Dialog.Title>
       <p className="contact-tip">
-        {preview ? "Open your email app to send this, or copy the message." : "Edit the draft below. You’ll send it from your email app."}
+        {preview
+          ? "Open your email app to send this, or copy the message."
+          : topic === "Existing system" || topic === "EasyDrive · Appointments"
+            ? "I’ll reply within one business day. The first review is free. We’ll agree on a price before any paid diagnosis."
+            : "Edit the draft below. You’ll send it from your email app."}
       </p>
       {topic !== initial && initial !== "General inquiry" && (
         <button

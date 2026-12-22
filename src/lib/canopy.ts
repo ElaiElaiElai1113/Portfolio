@@ -9,7 +9,7 @@ import {
 
 export const labSource =
   "https://github.com/ElaiElaiElai1113/canopy-learning-lab/blob/a8fefd27d217f48a1d83a0aa07f387474da63d9b/";
-export const testURL = labSource + "lab.test.js#L54-L64";
+export const testURL = "https://github.com/ElaiElaiElai1113/canopy-learning-lab/blob/main/lab.test.js#L54-L79";
 export const demos = [
   {
     id: "knowledge",

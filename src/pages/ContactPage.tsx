@@ -174,7 +174,10 @@ export default function ContactPage() {
                     <div>
                       <p className="font-medium mb-1">Availability</p>
                       <p className="text-sm text-muted-foreground">
-                        Currently open to freelance projects and full-time opportunities.
+                        Open to freelance projects and full-time roles. I reply within one business day.
+                      </p>
+                      <p className="mt-2 text-sm text-muted-foreground">
+                        The initial review is free. We’ll agree on scope and price before any paid diagnosis.
                       </p>
                     </div>
                   </div>

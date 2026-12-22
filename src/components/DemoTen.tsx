@@ -858,12 +858,16 @@ const groups: Record<string, string[][]> = {
 export function DemoTen({
   slug,
   home = false,
+  initialWorkflow,
 }: {
   slug: string;
   home?: boolean;
+  initialWorkflow?: string;
 }) {
-  const [active, select] = useState(slug);
   const tabs = !home && groups[slug];
+  const [active, select] = useState(
+    () => (tabs && tabs.find(([id]) => id === initialWorkflow)?.[0]) || slug,
+  );
   if (!tabs) return <Scenario key={slug} slug={slug} home={home} />;
   return (
     <div id="experiment" className="auditScenarios" tabIndex={-1}>
