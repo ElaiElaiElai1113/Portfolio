@@ -18,11 +18,11 @@ const stories = [
     study: "demo",
   },
   {
-    project: "Canopy · Learning platform",
-    context: "Draft recovery",
-    text: "Two people share a phone. The first signs out, the second starts typing, and only then does the first save finish. I helped test that a late response can’t replace the next person’s draft.",
-    action: "See the recovery flow",
-    study: "draft",
+    project: "Canopy · Independent demo",
+    context: "Retrying saves",
+    text: "I sent 16 save requests with the same request ID across two learners. Each learner got one note. The other 14 requests returned the existing receipts.",
+    action: "Try the database demo",
+    study: "canopy",
   },
 ] as const;
 
@@ -105,11 +105,17 @@ export function ProjectStories() {
               <span>{story.context}</span>
             </h2>
             <p>{story.text}</p>
-            <WorkDialog study={story.study}>
-              <button className="text">
+            {story.study === "canopy" ? (
+              <a className="text" href="/projects/canopy#database">
                 {story.action} <ArrowRight aria-hidden="true" />
-              </button>
-            </WorkDialog>
+              </a>
+            ) : (
+              <WorkDialog study={story.study}>
+                <button className="text">
+                  {story.action} <ArrowRight aria-hidden="true" />
+                </button>
+              </WorkDialog>
+            )}
           </article>
         ))}
       </div>

@@ -149,18 +149,17 @@ export function LearningTrace() {
           <a href="https://github.com/ElaiElaiElai1113/canopy-learning-lab/actions/runs/50645656700">
             See the CI run
           </a>
-          <a href="https://github.com/ElaiElaiElai1113/canopy-learning-lab/blob/a8fefd27d217f48a1d83a0aa07f387474da63d9b/CASE-STUDY.md#how-the-independent-lab-works">
+          <a href="https://github.com/ElaiElaiElai1113/canopy-learning-lab/blob/main/CASE-STUDY.md#how-the-independent-lab-works">
             Architecture diagrams
           </a>
         </div>
       </div>
       <nav
-        aria-label="Related engineering studies"
+        aria-label="More Canopy exercises"
         className="mt-6 flex flex-wrap gap-5 border-t pt-4 underline"
       >
-        <Link to="/projects/ai-onboarding">Editable onboarding</Link>
-        <Link to="/projects/ai-evaluation">AI evaluation</Link>
-        <Link to="/experience#learning-platform">My role on the team</Link>
+        <Link to="#knowledge">Compare lesson sources</Link>
+        <Link to="#voice">Test a voice session</Link>
       </nav>
     </section>
   );

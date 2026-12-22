@@ -14,7 +14,7 @@ import {
   RotateCcw,
   Timer,
 } from "lucide-react";
-import { demoFor, demos, labSource } from "@/lib/canopy";
+import { demoFor, demos } from "@/lib/canopy";
 import { SourceLab } from "./SourceLab";
 import { LearningTrace } from "./LearningTrace";
 import "./canopy.css";
@@ -368,7 +368,7 @@ function Architecture({ jump }: { jump: Jump }) {
           </Link>
         )}
         <a
-          href={labSource + "CASE-STUDY.md#how-the-independent-lab-works"}
+          href={"https://github.com/ElaiElaiElai1113/canopy-learning-lab/blob/main/CASE-STUDY.md#how-the-independent-lab-works"}
           target="_blank"
           rel="noreferrer"
         >

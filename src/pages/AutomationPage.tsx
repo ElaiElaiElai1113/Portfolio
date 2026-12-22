@@ -28,7 +28,7 @@ export default function AutomationPage() {
           <p className="text-muted-foreground">
             A sample item, the Linen tote, sold out before the 08:00 check.
             Choose the 10:00 result to compare the snapshots. This local example uses
-            fictional data and sends no notifications.
+            sample inventory and sends no notifications.
           </p>
           <div className="flex flex-wrap gap-2" role="group" aria-label="10:00 inventory check">
             {checks.map(option => (

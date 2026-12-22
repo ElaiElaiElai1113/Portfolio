@@ -43,13 +43,13 @@ export default function UniqueHomePage() {
             <div>
               <h3>
                 <Link to="/experience#learning-platform">
-                  Learning platform · Team contract
+                  Confidential education platform
                 </Link>
               </h3>
               <small>Full-stack developer · Contract</small>
             </div>
             <p>
-              I built course publishing and progress tracking, improved lesson search and verified content counts across 18 database migrations.
+              I built course publishing and progress tracking, improved lesson search and added recovery for interrupted saves.
             </p>
           </div>
           <div className="job">

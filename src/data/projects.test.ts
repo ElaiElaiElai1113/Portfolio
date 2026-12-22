@@ -49,10 +49,11 @@ describe("project content", () => {
   it("separates client work from the original lab", async () => {
     const study = await getProjectBySlug("canopy");
     expect(getProjectBadges(study!)).toEqual([
-      "Team contribution · Independent demo",
+      "Independent demo · Public code",
     ]);
     expect(getProjectActions(study!)[0].label).toBe("View demo code");
     expect(study?.title).toContain("Canopy");
+    expect(study?.client_work).toBe(false);
     expect(study?.delivery_label).toMatch(/independent demo/i);
     expect(study?.repo_url).toBe(
       "https://github.com/ElaiElaiElai1113/canopy-learning-lab",
@@ -279,7 +280,7 @@ describe("project content", () => {
           .filter((p) => matchesProject(p, query, "All"))
           .map((p) => p.slug)
           .sort(),
-      ).toEqual(["ai-evaluation", "ai-onboarding", "canopy"]);
+      ).toEqual(query === "Canopy" ? ["canopy"] : ["ai-evaluation", "ai-onboarding", "canopy"]);
     }
   });
 

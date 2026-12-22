@@ -64,7 +64,7 @@ export default function UniqueAboutPage() {
                   </p>
                   <p>
                     At EasyDrive Canada, I built inventory imports, appointment APIs and fleet quotes. On WarrantyHub, I worked on pricing and printable contracts. I also built <Link className="text-primary underline underline-offset-4" to="/projects/internal-operations">internal reporting tools</Link> for timesheets and subscriber records.
-                    On <Link to="/experience" className="text-primary underline underline-offset-4">a learning platform team</Link>,
+                    On <Link to="/experience" className="text-primary underline underline-offset-4">an education platform team</Link>,
                     I built tools for publishing courses and tracking lesson progress.
                     I also helped the team release database changes and evaluate AI workflows.
                   </p>
@@ -168,7 +168,7 @@ export default function UniqueAboutPage() {
               ["ApplyPilot", "An application workflow with regression checks for generated text and Playwright coverage."],
               ["WayfareAI", "A travel planner with itinerary diagnostics and cached place descriptions."],
               ["ShoeScraper", "A Playwright inventory monitor that saves product sightings in SQLite."],
-              ["EventBooking", "A Davao event booking demo with fictional venues and browser-local data."],
+              ["EventBooking", "An event booking demo with sample Davao venues. Data stays in the browser."],
             ].map(([name, detail]) => (
               <li key={name} className="grid gap-1 py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
                 <a className="text-primary underline underline-offset-4 font-semibold" href={"https://github.com/ElaiElaiElai1113/" + name}>{name}</a>

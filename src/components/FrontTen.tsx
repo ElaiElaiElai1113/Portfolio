@@ -264,13 +264,19 @@ export function HeroTen() {
         </div>
         <div className="tools10">
           <span>
-            <b>⚛</b>React
+            <svg className="reactIcon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none" />
+              {[0, 60, 120].map((angle) => (
+                <ellipse key={angle} cx="12" cy="12" rx="11" ry="4.2" transform={"rotate(" + angle + " 12 12)"} />
+              ))}
+            </svg>
+            React
           </span>
           <span>
-            <i>TS</i>TypeScript
+            <i aria-hidden="true">TS</i>TypeScript
           </span>
           <span>
-            <i>N</i>Next.js
+            <i aria-hidden="true">N</i>Next.js
           </span>
           <span>
             <svg viewBox="0 0 24 24" aria-hidden>
@@ -328,11 +334,18 @@ export function SelectedTen() {
               </button>
             ))}
           </div>
-          <ContactDialog topic="Web application">
-            <button className="text">
-              Planning a new app? <ArrowRight aria-hidden="true" />
-            </button>
-          </ContactDialog>
+          <div className="workInquiries">
+            <ContactDialog topic="Web application">
+              <button className="text">
+                Planning a new app? <ArrowRight aria-hidden="true" />
+              </button>
+            </ContactDialog>
+            <ContactDialog topic="Existing system">
+              <button className="text">
+                Need a fix? <ArrowRight aria-hidden="true" />
+              </button>
+            </ContactDialog>
+          </div>
         </div>
         <div className="tiles10">
           {work.map(

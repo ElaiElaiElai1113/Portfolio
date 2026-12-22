@@ -21,7 +21,7 @@ interface SEOProps {
 const defaultSEO = {
   title: buildPageTitle(),
   description: 'Independent full-stack developer delivering production web, commerce, rewards, automotive, and business systems for clients.',
-  image: '/assets/projects/canopy.jpg',
+  image: '/assets/elijah-de-los-santos.png',
   type: 'website' as const,
 };
 

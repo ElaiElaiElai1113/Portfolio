@@ -1,7 +1,26 @@
+/* Static instances of the bundled DM Sans keep the same weights on WebKit. */
 @font-face {
   font-family: DM;
-  src: url(/assets/v3/dm-sans.woff2);
-  font-weight: 100 1000;
+  src: url(/assets/v3/dm-sans-400.woff2);
+  font-weight: 100 489;
+  font-display: swap;
+}
+@font-face {
+  font-family: DM;
+  src: url(/assets/v3/dm-sans-550.woff2);
+  font-weight: 490 624;
+  font-display: swap;
+}
+@font-face {
+  font-family: DM;
+  src: url(/assets/v3/dm-sans-700.woff2);
+  font-weight: 625 774;
+  font-display: swap;
+}
+@font-face {
+  font-family: DM;
+  src: url(/assets/v3/dm-sans-850.woff2);
+  font-weight: 775 1000;
   font-display: swap;
 }
 :root {

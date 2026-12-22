@@ -3,7 +3,8 @@ import { Lab } from "@/components/Lab";
 import { DemoTen } from "@/components/DemoTen";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, Route, Routes, useNavigate } from "react-router-dom";
+import { AnimatedContactForm } from "@/components/AnimatedContactForm";
 import { describe, expect, it } from "vitest";
 import { InquiryProvider } from "@/components/ContactDialog";
 import { UniqueFooter } from "@/components/UniqueFooter";
@@ -46,6 +47,69 @@ describe("hiring-focused portfolio content", () => {
     expect(screen.getByRole("link", { name: /OnboardNow.*five simultaneous.*queued one invitation/i })).toHaveAttribute(
       "href", expect.stringMatching(/onboardnow\/blob\/.+\/tests\/test_workflow.py#L488-L550/),
     );
+  });
+
+  it("offers an existing-system fix next to new apps and keeps the topic in the email", () => {
+    renderWithProviders(<UniqueHomePage />);
+    const work = screen.getByRole("region", { name: "Selected work" });
+    fireEvent.click(within(work).getByRole("button", { name: "Need a fix?" }));
+    expect(screen.getByRole("combobox")).toHaveValue("Existing system");
+    expect(screen.getByText(/what goes wrong/i)).toBeVisible();
+    expect(screen.getByText("Open email draft")).toHaveAttribute("href", expect.stringContaining("Existing%20system"));
+  });
+
+  it("keeps detailed edits through history and synchronizes an open form with the dialog", () => {
+    function HistoryControls() {
+      const navigate = useNavigate();
+      return <>
+        <button onClick={() => navigate(-1)}>Back</button>
+        <button onClick={() => navigate(1)}>Forward</button>
+      </>;
+    }
+    renderWithProviders(<>
+      <HistoryControls />
+      <Routes>
+        <Route path="/" element={<UniqueHomePage />} />
+        <Route path="/contact" element={<AnimatedContactForm />} />
+      </Routes>
+      <UniqueFooter />
+    </>);
+    const click = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
+    click("Planning a new app?");
+    fireEvent.click(screen.getByText("Add details to email"));
+    const details = { Subject: "Scheduling & approvals", Message: "Staff need to approve changes.", Name: "Sam", Email: "sam@example.com" };
+    for (const [label, value] of Object.entries(details)) {
+      fireEvent.change(screen.getByLabelText(label), { target: { value } });
+    }
+    click("Back");
+    click("Forward");
+    for (const [label, value] of Object.entries(details)) expect(screen.getByLabelText(label)).toHaveValue(value);
+    click("Let’s talk");
+    const dialog = within(screen.getByRole("dialog"));
+    expect(dialog.getByLabelText("Message")).toHaveValue(details.Message);
+    const mail = new URL(dialog.getByText("Open email draft").getAttribute("href")!);
+    expect(mail.searchParams.get("subject")).toContain(details.Subject);
+    expect(mail.searchParams.get("body")).toContain(details.Message);
+    expect(mail.searchParams.get("body")).toContain(details.Name);
+    expect(mail.searchParams.get("body")).toContain(details.Email);
+    fireEvent.change(dialog.getByLabelText("Message"), { target: { value: "Now we also need reminders." } });
+    click("Close");
+    expect(screen.getByLabelText("Message")).toHaveValue("Now we also need reminders.");
+    expect(screen.getByLabelText("Subject")).toHaveValue(details.Subject);
+    click("Back");
+    click("Need a fix?");
+    expect(screen.getByLabelText("Message")).toHaveValue("Now we also need reminders.");
+    click("Replace draft with Existing system");
+    expect((screen.getByLabelText("Message") as HTMLTextAreaElement).value).toContain("existing application");
+    fireEvent.click(screen.getByText("Add details to email"));
+    expect(screen.getByLabelText("Subject")).toHaveValue("Existing system");
+    expect(screen.getByLabelText("Email")).toHaveValue("");
+  });
+
+  it("shows checked release outcomes separately from the independent demo", () => {
+    renderWithProviders(<ExperiencePage />);
+    expect(screen.getByText(/The counts matched/)).toBeInTheDocument();
+    expect(screen.getByText(/overlapping retries saved one page/)).toBeInTheDocument();
   });
 
   it("starts an app inquiry directly from selected work", () => {
@@ -425,20 +489,21 @@ describe("hiring-focused portfolio content", () => {
     );
     expect(
       screen.getByRole("heading", {
-        name: "Learning platform · Team contract",
+        name: "Confidential education platform",
       }),
     ).toHaveFocus();
   });
 
-  it("connects the dated learning platform role to the three engineering studies", () => {
+  it("keeps the independent demo separate from contract work", () => {
     renderWithProviders(<ExperiencePage />);
     expect(
       screen.getByRole("heading", {
-        name: "Learning platform · Team contract",
+        name: "Confidential education platform",
       }),
     ).toBeVisible();
     expect(screen.getByText(/June – December 2026/)).toBeVisible();
-    for (const slug of ["canopy", "ai-onboarding", "ai-evaluation"]) {
+    expect(screen.queryByRole("link", { name: /Canopy/i })).toBeNull();
+    for (const slug of ["ai-onboarding", "ai-evaluation"]) {
       expect(
         screen.getAllByRole("link").map((link) => link.getAttribute("href")),
       ).toContain("/projects/" + slug);

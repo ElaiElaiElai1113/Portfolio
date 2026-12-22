@@ -1,5 +1,5 @@
-import { useContext, useRef, useState } from 'react';
-import { InquiryContext } from '@/lib/inquiry';
+import { useContext, useEffect, useRef, useState } from 'react';
+import { InquiryContext, type Inquiry } from '@/lib/inquiry';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -27,20 +27,38 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
+function formValues(draft?: Inquiry | null): FormValues {
+  return {
+    name: draft?.name ?? '',
+    email: draft?.email ?? '',
+    subject: draft?.subject ?? draft?.topic ?? '',
+    message: draft?.message ?? '',
+  };
+}
+
 export function AnimatedContactForm() {
-  const draft = useContext(InquiryContext)?.[0];
+  const inquiry = useContext(InquiryContext);
+  const draft = inquiry?.[0];
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
-      name: '',
-      email: '',
-      subject: draft?.topic ?? '',
-      message: draft?.message ?? '',
-    },
+    defaultValues: formValues(draft),
   });
 
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'manual'>('idle');
   const manual = useRef<HTMLTextAreaElement>(null);
+  // The header dialog can edit the same message while this form is mounted.
+  // Only reset for an external edit, so typing keeps the caret and validation.
+  const { getValues, reset } = form;
+  useEffect(() => {
+    if (!draft) return;
+    const next = formValues(draft);
+    const current = getValues();
+    if (next.subject !== current.subject || next.message !== current.message ||
+        next.name !== current.name || next.email !== current.email) {
+      reset(next);
+      setCopyState('idle');
+    }
+  }, [draft, getValues, reset]);
   const copyMessage = form.handleSubmit(async (data) => {
     const body = contactMessage(data);
     try {
@@ -73,7 +91,10 @@ export function AnimatedContactForm() {
         <Form {...form}>
           <form
             noValidate
-            onChange={() => setCopyState('idle')}
+            onChange={() => {
+              setCopyState('idle');
+              inquiry?.[1]({ topic: draft?.topic ?? 'General inquiry', ...getValues() });
+            }}
             onSubmit={form.handleSubmit(onSubmit)}
             className="space-y-6"
           >

@@ -89,8 +89,8 @@ export function StaticPage({ pathname }: { pathname: string }) {
             </a>
           </li>
           <li>
-            <a href="/projects/canopy">
-              Learning platform work and the independent Canopy demo
+            <a href="/projects/ai-evaluation">
+              Evaluating AI writing workflows
             </a>
           </li>
         </ul>

@@ -9,7 +9,7 @@ import {
 import { Link, useLocation } from "react-router-dom";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowUpRight, ArrowRight, Mail, Copy } from "lucide-react";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL, contactMessage } from "@/lib/site";
 import { PortfolioDialog } from "./PortfolioDialog";
 
 import {
@@ -52,12 +52,15 @@ function ContactOptions({ initial }: { initial: Topic }) {
     message: starter(selected),
   };
   const [prompt] = messages[topic];
-  const body = "Hi Elijah,\n\n" + message.trim();
+  const subject = draft?.subject?.trim() || topic;
+  const body = draft?.name?.trim() || draft?.email?.trim()
+    ? contactMessage({ name: draft.name ?? "", email: draft.email ?? "", subject, message })
+    : "Hi Elijah,\n\n" + message.trim();
   const href =
     "mailto:" +
     CONTACT_EMAIL +
     "?subject=" +
-    encodeURIComponent("Portfolio inquiry — " + topic) +
+    encodeURIComponent("Portfolio inquiry — " + subject) +
     "&body=" +
     encodeURIComponent(body);
   function changeView(show: boolean) {
@@ -109,7 +112,7 @@ function ContactOptions({ initial }: { initial: Topic }) {
       {preview ? (
         <div className="message-preview">
           <div className="row">
-            <strong>{topic}</strong>
+            <strong className="min-w-0 [overflow-wrap:anywhere]">{subject}</strong>
             <button
               ref={edit}
               className="text"
@@ -150,6 +153,8 @@ function ContactOptions({ initial }: { initial: Topic }) {
                 const topic = event.target.value as Topic;
                 setSelected(topic);
                 setDraft({
+                  ...draft,
+                  subject: draft?.subject === selected ? topic : draft?.subject,
                   topic,
                   message:
                     message === starter(selected) || !message.trim()
@@ -179,7 +184,7 @@ function ContactOptions({ initial }: { initial: Topic }) {
             onChange={(event) => {
               event.target.setCustomValidity("");
               setSelected(topic);
-              setDraft({ topic, message: event.target.value });
+              setDraft({ ...draft, topic, message: event.target.value });
               setFeedback("");
             }}
           />
@@ -210,7 +215,7 @@ function ContactOptions({ initial }: { initial: Topic }) {
         <Link
           to="/contact"
           className="text"
-          onClick={() => setDraft({ topic, message })}
+          onClick={() => setDraft({ ...draft, topic, message })}
         >
           Add details to email <ArrowRight aria-hidden="true" />
         </Link>

@@ -61,10 +61,10 @@ export const studies = {
     links: [["Visit Synergize", synergy.live_url!]],
   },
   draft: {
-    label: "Learning platform · Team contribution",
+    label: "Canopy · Independent demo",
     title: "Recovering an interrupted save",
     intro:
-      "A learner loses connection right after saving a draft. I helped the team handle overlapping edits, delayed responses and changes of account.",
+      "A learner loses connection right after saving a draft. I built a demo to test what happens when a learner retries or switches accounts.",
     name: "A save with no confirmation",
     steps: [
       [
@@ -90,9 +90,9 @@ export const studies = {
     ],
     takeaway: "What we verified",
     proof:
-      "Six local PostgreSQL checks passed, including tests for overlapping saves and denied writes. The team merged the change into development.",
+      "The PostgreSQL test issued 16 requests for two learners. It stored two notes and returned the existing notes on the other 14 attempts.",
     slug: canopy.slug,
-    links: [["Team experience", "/experience#learning-platform"]],
+    links: [["Try the demo", "/projects/canopy#database"]],
   },
   watch: {
     label: "Company Watch · Independent open source",
@@ -124,7 +124,7 @@ export const studies = {
     ],
     takeaway: "Inspect the implementation",
     proof:
-      "The regression test covers overlapping checks, a failed refresh, reopening the database and a reversal. The hosted demo uses fictional feed data.",
+      "The regression test covers overlapping checks, a failed refresh, reopening the database and a reversal. The hosted demo uses sample feed entries.",
     slug: "company-watch",
     links: [
       ["Try feed demo", watch.live_url!],

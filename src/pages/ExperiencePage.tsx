@@ -73,31 +73,21 @@ export default function ExperiencePage() {
             <p>June – December 2026</p>
           </div>
           <h2 id="learning-platform" tabIndex={-1} className="scroll-mt-20 mt-3 font-serif text-3xl font-semibold sm:text-5xl">
-            Learning platform · Team contract
+            Confidential education platform
           </h2>
           <p className="mt-5 max-w-3xl text-lg leading-relaxed">
-            At Setterlun University, I built Supabase tools for administrators to organize courses, modules and
-            lessons. I connected the published lessons to the member classroom and
-            added progress tracking so learners could see what they had completed. In an earlier version, I implemented AI search over documents and transcripts and checked citations. I added server-side voice usage tracking, tested concurrent requests in PostgreSQL and worked on LiveKit playback recovery. I built <Link to="/projects/canopy" className="underline">Canopy</Link> separately to demonstrate related ideas with sample data.
+            I built course publishing and lesson progress tools for an education platform. I improved search while keeping each learner’s results within their access permissions.
           </p>
-          <dl className="mt-8 grid gap-7">
-            {[
-              ["Move work out of lesson searches","I precomputed PostgreSQL search vectors when lessons changed. This costs storage and makes edits more expensive. I checked that search results matched and learner access rules still held.","faster-search-with-the-same-access-rules"],
-              ["Keep interrupted saves recoverable","I helped members recover drafts after a lost reply or an account switch. Local PostgreSQL checks covered cases including concurrent writes and missing confirmations. I rebuilt the retry scenario separately in Canopy.","the-ambiguous-save"],
-              ["Check reports against saved counts","I tied reports to recorded counts and added recovery for interrupted runs. I tested a real model with synthetic worksheets, including missing records and a target that disagreed with the result.","testing-a-model-against-evidence"],
-            ].map(([title,copy,section])=><div key={section}>
-              <dt className="font-semibold">{title}</dt>
-              <dd className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">{copy} <Link className="text-primary underline underline-offset-4" to={"/projects/canopy#"+section}>Read the details</Link></dd>
-            </div>)}
-          </dl>
           <div className="releaseNote">
-            <h3>How we checked a database release</h3>
-            <p>I set up a shared Git workflow for three developers and helped the team release 18 database migrations. I compared content counts before and after release to check for missing records.</p>
-            <p>Counts alone can’t tell us whether each learner sees the right lesson. I checked access rules separately when I changed lesson search.</p>
+            <h3>Recovering an interrupted save</h3>
+            <p>A lost confirmation could leave a learner unsure whether a draft was saved. I added a check for the saved result before retrying. In a regression test, overlapping retries saved one page without a second AI request.</p>
+          </div>
+          <div className="releaseNote">
+            <h3>Checking a database release</h3>
+            <p>I helped rehearse database changes and checked record counts before and after the release. The counts matched. We checked access separately, because a record can exist without being visible to the right person.</p>
           </div>
           <nav aria-label="Learning platform case studies" className="mt-8 flex flex-wrap gap-x-6 gap-y-4">
             {[
-              ["canopy", "Canopy · Independent demo"],
               ["ai-onboarding", "Conversational onboarding"],
               ["ai-evaluation", "Testing AI scripts"],
             ].map(([slug, title]) => (

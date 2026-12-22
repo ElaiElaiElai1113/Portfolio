@@ -75,7 +75,7 @@ export function SourceLab({ jump }: { jump: (seconds: number) => void }) {
           Who can read the briefing?
         </h2>
         <p className="mt-2 max-w-3xl text-sm sm:text-base">
-          Approve the briefing, then switch learners. This demo matches keywords.
+          Approve, then switch learners. Search uses keywords.
         </p>
       </div>
       <div className="grid gap-5 lg:grid-cols-2">

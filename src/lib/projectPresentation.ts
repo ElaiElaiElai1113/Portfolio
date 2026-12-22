@@ -38,11 +38,7 @@ export function projectCategoriesFor(
 }
 
 export function getProjectBadges(project: Project) {
-  if (
-    project.client_work &&
-    project.project_state === "demo" &&
-    project.delivery_label
-  ) {
+  if (project.project_state === "demo" && project.delivery_label) {
     return [project.delivery_label];
   }
   const badges = [getProjectStateLabel(project.project_state)];

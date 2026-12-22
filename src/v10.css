@@ -123,10 +123,12 @@ html.dark {
 .tools10 span {
   gap: 6px;
 }
-.tools10 b {
-  color: #1d9eca;
-  font-size: 26px;
-  line-height: 20px;
+.tools10 span .reactIcon {
+  color: #1684ae;
+  stroke-width: 1.65;
+}
+html.dark .tools10 span svg {
+  color: #78ccf4;
 }
 .tools10 i {
   font: 700 11px/18px DM;
@@ -288,6 +290,12 @@ html.dark {
 .workActions .filters10 {
   margin: 0;
 }
+.workInquiries {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
 .workActions .text {
   display: inline-flex;
   align-items: center;
@@ -307,6 +315,9 @@ html.dark {
   .workActions {
     margin: 14px 0 6px;
     row-gap: 4px;
+  }
+  .workInquiries {
+    column-gap: 16px;
   }
   .workActions .text {
     font-size: 14px;
@@ -647,8 +658,11 @@ html.dark {
     font-size: 15px;
   }
   .tools10 {
-    gap: 14px;
+    gap: clamp(8px, 3vw, 14px);
     flex-wrap: wrap;
+  }
+  .tools10 span {
+    gap: 4px;
   }
   .tiles10,
   .sim10 {
@@ -921,7 +935,20 @@ html.dark {
 }
 @media (max-width: 370px) {
   .portfolio .tools10 {
-    gap: 8px;
+    gap: 7px;
+  }
+  .portfolio .tools10 span svg,
+  .portfolio .tools10 span i {
+    width: 16px;
+    height: 16px;
+    line-height: 16px;
+  }
+  .workInquiries {
+    column-gap: 12px;
+  }
+  .workActions .text {
+    font-size: 13px;
+    gap: 3px;
   }
   .portfolio .tools10 span {
     font-size: 10.5px;

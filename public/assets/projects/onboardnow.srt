@@ -1,7 +1,7 @@
 1
 00:00:00,000 --> 00:00:03,960
 From first brief to kickoff
-See how Forma Studio onboards Kiln & Pine, a fictional ceramics shop.
+Follow a sample ceramics store from its first brief to kickoff.
 
 2
 00:00:04,000 --> 00:00:09,680

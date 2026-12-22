@@ -12,6 +12,11 @@ it("separates the lost receipt from the saved row and keeps learners isolated", 
   const click = (name: string) =>
     fireEvent.click(screen.getByRole("button", { name }));
   const state = () => screen.getByRole("status");
+  for (const link of screen.getAllByRole("link")) {
+    expect(link.getAttribute("href")).toMatch(
+      /^(\/?#(knowledge|voice)$|https:\/\/github\.com\/ElaiElaiElai1113\/canopy-learning-lab\/)/,
+    );
+  }
   expect(state()).toHaveTextContent("2 sources");
   click("Lose the reply");
   expect(state()).toHaveTextContent("1 saved note");

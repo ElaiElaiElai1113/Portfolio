@@ -113,7 +113,13 @@ export const messages = {
 };
 
 export type Topic = keyof typeof messages;
-export type Inquiry = { topic: Topic; message: string };
+export type Inquiry = {
+  topic: Topic;
+  message: string;
+  subject?: string;
+  name?: string;
+  email?: string;
+};
 
 // Keep the draft in this tab's React tree, out of URLs and browser storage.
 export const InquiryContext = createContext<

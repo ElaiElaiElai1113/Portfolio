@@ -277,7 +277,7 @@ const demo: Record<string, Case> = {
       {
         a: "Two sources",
         b: "Review",
-        body: "Two fictional sources agree on a contact route. A person still needs to check the hiring instructions.",
+        body: "Two sample records list the same contact route. A person still needs to check the hiring instructions.",
         actions: [
           ["Remove one source", 1],
           ["Add a prior bounce", 2],
