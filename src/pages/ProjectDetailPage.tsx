@@ -1,3 +1,4 @@
+import { CreditRace } from "@/components/CreditRace";
 import { hasWorkOrigin } from "@/lib/workReturn";
 import { VerificationNote } from "@/components/VerificationNote";
 import {lazy, Suspense} from "react";
@@ -314,6 +315,7 @@ export default function ProjectDetailPage() {
             {topic&&<ContactDialog topic={topic[0]}><Button>{topic[1]} <ArrowRight/></Button></ContactDialog>}
             {hasExample&&<Button asChild variant="outline"><Link to="#experiment">Try the example</Link></Button>}
             {slug==="easydrive-ecosystem"&&<Button asChild variant="outline"><Link to="#compare">Compare two listings</Link></Button>}
+            {slug==="synergize-business-group"&&<Button asChild variant="outline"><Link to="#transaction-lab">Run database race</Link></Button>}
             {slug==="synergize-business-group"&&<Button asChild variant="outline"><Link to="#ledger">Try a credit adjustment</Link></Button>}
             {caseStudyBody&&<Button asChild variant="outline"><Link to="#case-study">Read case study</Link></Button>}
             {project.slug === "zazasync" && (
@@ -368,6 +370,7 @@ export default function ProjectDetailPage() {
         <DemoTen slug={project.slug} key={project.slug + (anchor === "appointments" ? "-appointments" : "")}
           initialWorkflow={anchor === "appointments" ? "slot" : undefined} />
       </Suspense>}
+      {slug==="synergize-business-group" && <CreditRace/>}
       <VerificationNote slug={project.slug} key={"checks-"+project.slug}/>
       {slug==="easydrive-ecosystem"&&<div className="portfolio" id="compare"><div className="study inline9" data-panel="demo"><InventoryExample inline><Link className="text" to="#inventory-matching">Read about inventory matching <ArrowRight/></Link></InventoryExample></div></div>}
       {slug==="leadflow-ai"&&<div className="portfolio"><Lab crm/></div>}

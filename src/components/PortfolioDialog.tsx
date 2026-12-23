@@ -1,3 +1,4 @@
+import { track } from "@/lib/measurement";
 import * as Dialog from "@radix-ui/react-dialog";
 import { useLocation } from "react-router-dom";
 import { X } from "lucide-react";
@@ -13,7 +14,7 @@ export function PortfolioDialog({ type, trigger, children }: Props) {
   // The shared footer and header stay mounted across route changes.
   const { key } = useLocation();
   return (
-    <Dialog.Root key={key}>
+    <Dialog.Root key={key} onOpenChange={open => { if (open && type === "talk") track("contact"); }}>
       <Dialog.Trigger asChild>{trigger}</Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="portfolio study-overlay">

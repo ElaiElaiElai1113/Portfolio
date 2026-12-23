@@ -1,3 +1,5 @@
+import { track } from "@/lib/measurement";
+import { DirectSend } from "./DirectSend";
 import { useContext, useEffect, useRef, useState } from 'react';
 import { InquiryContext, type Inquiry } from '@/lib/inquiry';
 import { useForm } from 'react-hook-form';
@@ -73,6 +75,7 @@ export function AnimatedContactForm() {
   });
 
   const onSubmit = (data: FormValues) => {
+    track("email_draft");
     window.location.href = buildContactMailtoUrl(data);
   };
 
@@ -84,7 +87,7 @@ export function AnimatedContactForm() {
           Add details to your email
         </h2>
         <CardDescription>
-          Open a draft in your email app or copy the message for webmail. You choose when to send it.
+          Share the goal and any timing or budget constraints. I’ll reply within one business day.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -135,7 +138,7 @@ export function AnimatedContactForm() {
             </div>
 
             <fieldset className="grid gap-3 sm:grid-cols-2">
-              <legend className="mb-2 text-sm text-muted-foreground">Optional contact details</legend>
+              <legend className="mb-2 text-sm text-muted-foreground">Contact details</legend>
               <FormField
                 control={form.control}
                 name="name"
@@ -164,9 +167,10 @@ export function AnimatedContactForm() {
               />
             </fieldset>
 
+            <DirectSend data={form.watch()} />
             <div>
               <div className="grid gap-2 sm:grid-cols-2">
-                <Button type="submit" className="min-h-11">
+                <Button type="submit" variant="outline" className="min-h-11">
                   <Send className="mr-2 h-4 w-4" /> Open Email Draft
                 </Button>
                 <Button type="button" variant="outline" className="min-h-11" onClick={copyMessage}>

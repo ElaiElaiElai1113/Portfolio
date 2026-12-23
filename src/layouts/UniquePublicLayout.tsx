@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { track } from "@/lib/measurement";
 import { useLocation } from "react-router-dom";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { ScrollToTop } from "@/components/ScrollToTop";
@@ -10,11 +12,20 @@ export function UniquePublicLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const {pathname} = useLocation();
+  useEffect(()=>{track("visit")},[pathname]);
   const flush = ["/", "/creative", "/creative/"].includes(useLocation().pathname);
   return (
     <ErrorBoundary>
       <InquiryProvider>
-        <div id="home" className="min-h-screen bg-background">
+        <div onClickCapture={e=>{
+          const el=(e.target as Element).closest("a,button");
+          const href=el?.getAttribute("href")||"";
+          if(href.endsWith(".pdf"))track("resume");
+          else if(href.startsWith("https://github.com/"))track("github");
+          else if(href.startsWith("mailto:"))track("email_draft");
+          else if(href.includes("#experiment")||href.includes("#knowledge"))track("demo");
+        }} id="home" className="min-h-screen bg-background">
           <ScrollToTop />
           <a
             href="#main-content"

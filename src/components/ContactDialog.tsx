@@ -1,3 +1,4 @@
+import { DirectSend } from "./DirectSend";
 import {
   useContext,
   useRef,
@@ -93,7 +94,7 @@ function ContactOptions({ initial }: { initial: Topic }) {
           ? "Open your email app to send this, or copy the message."
           : topic === "Existing system" || topic === "EasyDrive · Appointments"
             ? "I’ll reply within one business day. The first review is free. We’ll agree on a price before any paid diagnosis."
-            : "Edit the draft below. You’ll send it from your email app."}
+            : "Tell me about the project or role. You can also use your email app."}
       </p>
       {topic !== initial && initial !== "General inquiry" && (
         <button
@@ -173,9 +174,10 @@ function ContactOptions({ initial }: { initial: Topic }) {
                 .map((t) => <option key={t}>{t}</option>)}
             </select>
           </label>
-          <label className="topic" htmlFor="note">
-            Message
-          </label>
+          <div className="message-head16">
+            <label className="topic" htmlFor="note">Message</label>
+            <button className="text" type="submit">Preview message <ArrowRight aria-hidden="true" /></button>
+          </div>
           <p id="prompt">{prompt}</p>
           <textarea
             ref={editor}
@@ -192,11 +194,9 @@ function ContactOptions({ initial }: { initial: Topic }) {
               setFeedback("");
             }}
           />
-          <button className="btn blue" type="submit">
-            Preview message <ArrowRight aria-hidden="true" />
-          </button>
         </form>
       )}
+      {!preview && <DirectSend onReply={email=>setDraft({...draft,topic,message,email})} data={{email:draft?.email??"", name:draft?.name??"",subject,message}}/>}
       {!preview && message.trim() && (
         <a id="draft" className="plain" href={href}>
           <Mail aria-hidden="true" /> Open email draft <ArrowUpRight aria-hidden="true" />

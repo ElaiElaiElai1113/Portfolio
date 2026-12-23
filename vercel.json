@@ -55,5 +55,10 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/race.mjs": {
+      "includeFiles": "public/labs/credit-race.mjs"
+    }
+  }
 }

@@ -1,3 +1,4 @@
+import { FilmCredits } from "../components/FilmCredits";
 import { creativeResume, films } from "./creative";
 import pages from "../data/pageMeta.json";
 import credentials from "../data/certifications.json";
@@ -105,6 +106,7 @@ export function StaticPage({ pathname }: { pathname: string }) {
           <details><summary>Transcript</summary><p>{film.transcript}</p></details>
         </section>
       ))}
+      {pathname === "/creative" && <FilmCredits />}
       {pathname === "/about" && (
         <p>
           Based in Davao, Philippines · UTC+8. I work with React, TypeScript,

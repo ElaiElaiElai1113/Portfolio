@@ -9,6 +9,7 @@
 		"lint": "eslint .",
 		"preview": "vite preview",
 		"test": "vitest run",
+		"test:api": "node --test checks/contact.mjs checks/transaction.mjs",
 		"test:watch": "vitest"
 	},
 	"dependencies": {

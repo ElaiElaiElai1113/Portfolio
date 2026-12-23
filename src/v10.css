@@ -1176,3 +1176,42 @@ html.dark .tools10 span svg {
 @media (min-width: 381px) and (max-width: 800px) {
   .portfolio .by10 > div > span, .portfolio .tools10 span { font-size: 13px; }
 }
+
+.portfolio .selected10 .reveal16{display:none}
+@media(max-width:800px){
+  .portfolio .selected10 .tiles10.compact16 article:nth-child(n+4), .portfolio .selected10 .mobileFeature.compact16{display:none}
+  .portfolio .selected10 .reveal16{display:flex;width:100%;margin-top:20px;justify-content:center;border:1px solid var(--line);background:var(--panel);color:var(--blue)}
+  .reveal16[aria-expanded=true] svg{transform:rotate(180deg)}
+}
+
+.portfolio.race16{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,6vw,80px);align-items:center;padding:42px 0;scroll-margin-top:100px}
+.race16 h2{font-size:clamp(30px,3.2vw,48px);line-height:1.07;letter-spacing:-.045em;margin:12px 0}
+.race16 p{color:var(--portfolio-muted);line-height:1.55;margin-block:14px}
+.race16 a{color:var(--blue);font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.race16 a svg{width:18px}
+.bench16{padding:clamp(18px,3vw,32px);background:var(--panel);border:1px solid var(--line);border-radius:20px}
+.bench16 legend{font-weight:650;margin-bottom:12px}
+.bench16 fieldset button{min-height:46px;width:30%;background:var(--soft);border-radius:10px;margin-right:3%}
+.bench16 fieldset [aria-pressed=true]{background:var(--ink);color:var(--page)}
+.bench16 .btn{width:100%;justify-content:center;margin:18px 0 8px}
+.bench16 [role=status]>div{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.bench16 .balance16{color:var(--blue)}
+@media(max-width:800px){.portfolio.race16{grid-template-columns:minmax(0,1fr)}}
+
+.send16{margin:12px 0;display:grid;gap:8px;font-size:15px}
+.send16 label{display:grid;gap:6px}
+.send16 input[type=email]{color:inherit;font:inherit;width:100%;min-height:44px;padding:8px 12px;border-radius:10px;background:transparent;border:1px solid currentColor}
+.send16 .btn.blue{background:#214bf4;color:white;border-radius:10px;font-weight:600;min-height:46px;justify-content:center;padding:10px 20px}
+.send16 [role=status]{font-size:14px;line-height:1.4;margin:0;text-align:left}
+.send16 button:disabled{opacity:.72}
+
+.message-head16{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.portfolio .message-head16 .topic{margin:0}
+.portfolio .message-head16 .text{font-size:14px;min-height:44px;gap:4px}
+.portfolio .message-head16 .text svg{width:15px}
+.portfolio [data-panel=talk] #note{height:92px;min-height:72px}
+.portfolio [data-panel=talk] .send16{margin:0}
+.portfolio [data-panel=talk] .send16 input{font-size:16px}
+.portfolio [data-panel=talk] .send16 + #draft.plain{margin-top:2px}
+.portfolio [data-panel=talk] .topic select{margin-bottom:2px}
+@media(max-width:365px){.portfolio .message-head16 .text svg{display:none}}

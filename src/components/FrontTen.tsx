@@ -41,7 +41,7 @@ const work = [
     name: "Canopy",
     label: "AI learning platform",
     scope: "Independent demo · Public code",
-    desc: "I built this lab to show how learning software decides which lessons an AI tutor can use. Switch learners to see the answer change.",
+    desc: "I built an AI tutor that checks lesson access. In a retry test, 16 requests from two learners saved exactly two notes.",
     action: "Switch learners",
     anchor: "knowledge",
     tool: Leaf,
@@ -52,7 +52,7 @@ const work = [
     name: "EasyDrive",
     label: "Dealership software",
     scope: "Client work · Full-stack developer",
-    desc: "I connected inventory imports, appointment scheduling and finance quotes. See how a dealer handles a feed that stops halfway.",
+    desc: "I fixed an import that could merge two cars and added a database rule to prevent double bookings.",
     action: "Interrupt an import",
     anchor: "experiment",
     tool: Gauge,
@@ -299,6 +299,7 @@ export function SelectedTen() {
   const { hash, key } = useLocation();
   const origin = useWorkReturn();
   const [mode, filter] = useState(origin?.mode ?? (hash === "#clients" ? 1 : 0));
+  const [expanded, expand] = useState(Boolean(origin));
   const workSection = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
     if (!origin) {
@@ -307,6 +308,7 @@ export function SelectedTen() {
       return;
     }
     filter(origin.mode);
+    expand(true);
     const frame = requestAnimationFrame(() => {
       const link = Array.from(workSection.current?.querySelectorAll("a") ?? [])
         .find(a => a.getAttribute("href") === origin.href);
@@ -375,7 +377,7 @@ export function SelectedTen() {
             </ContactDialog>
           </div>
         </div>
-        <div className="tiles10">
+        <div className={"tiles10" + (expanded || mode ? "" : " compact16")} id="featured-grid">
           {work.map(
             ({
               art,
@@ -430,7 +432,7 @@ export function SelectedTen() {
           )}
         </div>
         {mode !== 2 ? (
-          <article className="mobileFeature" id="mobile-work">
+          <article className={"mobileFeature" + (expanded || mode ? "" : " compact16")} id="mobile-work">
             <Link state={{ workOrigin: key }}
               className="phoneArt"
               aria-label="Read about Yaya and Driver"
@@ -463,6 +465,11 @@ export function SelectedTen() {
             </Link>
           </div>
         )}
+        {mode === 0 && <button className="reveal16 btn" aria-expanded={expanded} aria-controls="featured-grid mobile-work" onClick={() => {
+          if (!expanded) requestAnimationFrame(() => workSection.current?.querySelector<HTMLAnchorElement>(".tiles10 article:nth-child(4) a")?.focus());
+          else workSection.current?.scrollIntoView({block:"start"});
+          expand(!expanded);
+        }}>{expanded ? "Show three highlights" : "Show four more projects"} <ArrowDown /></button>}
         {mode === 1 && (
           <div className="client10 extra10">
             <Link state={{ workOrigin: key }} to="/projects/pvdocs#experiment">
@@ -476,43 +483,6 @@ export function SelectedTen() {
             </Link>
           </div>
         )}
-      </section>
-      <section
-        className="deep10"
-        id="stories"
-        ref={examples}
-        onFocus={()=>load(true)}
-        aria-labelledby="examples-title"
-        tabIndex={-1}
-      >
-        <span className="kicker10">Interactive examples</span>
-        <h2 id="examples-title">What happens when things go wrong?</h2>
-        <p>
-          Try a failure, then see how the system responds. These examples run in
-          your browser with sample data.
-        </p>
-        <div className="examples10" role="group" aria-label="Choose a sample">
-          {[
-            ["internal-operations", "Approvals"],
-            ["medellin-rewards", "Rewards"],
-            ["report", "Reporting"],
-            ["easydrive-ecosystem", "Inventory"],
-            ["pvdocs", "Form recovery"],
-            ["mobile", "Mobile checkout"],
-            ["ai-call-review", "AI review"],
-          ].map(([key, label]) => (
-            <button
-              key={key}
-              aria-pressed={key === example}
-              onClick={() => {load(true); choose(key);}}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-        <Suspense fallback={<p role="status">Loading example…</p>}>
-          {ready ? <DemoTen key={example} slug={example} home /> : <div className="min-h-96" aria-hidden="true" />}
-        </Suspense>
       </section>
       <section id="proof" className="proof10" tabIndex={-1}>
         <div className="row">
@@ -560,6 +530,16 @@ export function SelectedTen() {
             </b>
           </a>
         ))}
+        <Link className="git10" to="/projects/synergize-business-group#transaction-lab">
+          <strong><GitPullRequest/>Credit race</strong>
+          <span>Two orders, one balance. Run two simultaneous SQLite transactions and inspect the debits.</span>
+          <b>Run the lab <ArrowRight /></b>
+        </Link>
+        <Link className="git10 report16" to="/projects/internal-operations#checking-the-live-signup-report">
+          <strong><ChartColumn />Signup report</strong>
+          <span>Every eligible Shopify signup matched the internal report in a December 2026 check.</span>
+          <b>See the check <ArrowUpRight /></b>
+        </Link>
         <div className="browse10">
           <Link
             to="/projects"
@@ -570,6 +550,43 @@ export function SelectedTen() {
           </Link>
           <ResumeActions compact="view" viewClassName="resume10" />
         </div>
+      </section>
+      <section
+        className="deep10"
+        id="stories"
+        ref={examples}
+        onFocus={()=>load(true)}
+        aria-labelledby="examples-title"
+        tabIndex={-1}
+      >
+        <span className="kicker10">Interactive examples</span>
+        <h2 id="examples-title">What happens when things go wrong?</h2>
+        <p>
+          Try a failure, then see how the system responds. These examples run in
+          your browser with sample data.
+        </p>
+        <div className="examples10" role="group" aria-label="Choose a sample">
+          {[
+            ["internal-operations", "Approvals"],
+            ["medellin-rewards", "Rewards"],
+            ["report", "Reporting"],
+            ["easydrive-ecosystem", "Inventory"],
+            ["pvdocs", "Form recovery"],
+            ["mobile", "Mobile checkout"],
+            ["ai-call-review", "AI review"],
+          ].map(([key, label]) => (
+            <button
+              key={key}
+              aria-pressed={key === example}
+              onClick={() => {load(true); choose(key);}}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <Suspense fallback={<p role="status">Loading example…</p>}>
+          {ready ? <DemoTen key={example} slug={example} home /> : <div className="min-h-96" aria-hidden="true" />}
+        </Suspense>
       </section>
     </>
   );

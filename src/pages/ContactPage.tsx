@@ -103,13 +103,8 @@ export default function ContactPage() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  {contactMethods.map((method, index) => (
-                    <motion.div
-                      key={method.label}
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.3 + index * 0.05 }}
-                      className="flex items-start gap-3"
+                  {contactMethods.map(method => (
+                    <div key={method.label} className="flex items-start gap-3"
                     >
                       <div className={`p-2 rounded-lg bg-muted ${method.color}`}>
                         <method.icon className="h-4 w-4" />
@@ -127,7 +122,7 @@ export default function ContactPage() {
                           <p className="text-sm text-muted-foreground">{method.value}</p>
                         )}
                       </div>
-                    </motion.div>
+                    </div>
                   ))}
                 </CardContent>
               </Card>

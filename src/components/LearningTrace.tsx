@@ -1,4 +1,4 @@
-import { testURL } from "@/lib/canopy";
+import { testURL, labSource } from "@/lib/canopy";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -150,7 +150,7 @@ export function LearningTrace() {
           <a href="https://github.com/ElaiElaiElai1113/canopy-learning-lab/actions/runs/50645656700">
             See the earlier CI run
           </a>
-          <a href="https://github.com/ElaiElaiElai1113/canopy-learning-lab/blob/main/CASE-STUDY.md#how-the-independent-lab-works">
+          <a href={labSource + "CASE-STUDY.md#how-the-independent-lab-works"}>
             Architecture diagrams
           </a>
         </div>

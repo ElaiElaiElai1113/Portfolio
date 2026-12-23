@@ -1,3 +1,4 @@
+import { labSource } from "@/lib/canopy";
 import { useLayoutEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -175,13 +176,13 @@ export function SourceLab({ jump }: { jump: (seconds: number) => void }) {
         </div>
       </details>
       <div className="flex flex-wrap gap-x-5 gap-y-2 border-t pt-4 underline text-sm">
-        <a href="https://github.com/ElaiElaiElai1113/canopy-learning-lab/blob/a8fefd27d217f48a1d83a0aa07f387474da63d9b/evidence.test.js">
+        <a href={labSource + "evidence.test.js"}>
           Inspect the failure cases
         </a>
-        <a href="https://github.com/ElaiElaiElai1113/canopy-learning-lab/blob/a8fefd27d217f48a1d83a0aa07f387474da63d9b/inference.js">
+        <a href={labSource + "inference.js"}>
           Inspect retrieval code
         </a>
-        <a href="https://github.com/ElaiElaiElai1113/canopy-learning-lab/blob/a8fefd27d217f48a1d83a0aa07f387474da63d9b/check-model.js">
+        <a href={labSource + "check-model.js"}>
           Local model check
         </a>
         <a href="https://github.com/ElaiElaiElai1113/canopy-learning-lab/actions/runs/50645656700">

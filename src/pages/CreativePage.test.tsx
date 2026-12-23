@@ -24,6 +24,18 @@ describe("creative portfolio", () => {
     expect(screen.getByText("Open email draft")).toHaveAttribute("href", expect.stringContaining("Video%20production"));
   });
 
+  it("uses matching copy, transcript and timed captions for the selected opening", () => {
+    loadPage();
+    fireEvent.click(screen.getByRole("button",{name:"Less room? Turn it up."}));
+    const srt = screen.getByRole("link",{name:/Get timed captions/});
+    expect(decodeURIComponent(srt.getAttribute("href")!)).toContain("00:00:03,000\r\nLess room? Turn it up.");
+    fireEvent.click(screen.getByRole("button",{name:"Play this version"}));
+    expect(screen.getByLabelText(/Pulse with on-screen/)).toHaveAttribute("src","/assets/creative/pulse-b.mp4");
+    expect(screen.getByText(/^Less room\? Turn it up\. One dial/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button",{name:"Brand"}));
+    expect(screen.getByLabelText(/Pulse with on-screen/)).toHaveAttribute("src","/assets/creative/pulse-c.mp4");
+  });
+
   it("seeks the selected film and offers a transcript and retry after an error", () => {
     loadPage();
     fireEvent.click(screen.getByRole("button", { name: films[1].title }));
