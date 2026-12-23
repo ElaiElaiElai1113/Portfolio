@@ -10,7 +10,7 @@ export function UniquePublicLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const home = useLocation().pathname === "/";
+  const flush = ["/", "/creative", "/creative/"].includes(useLocation().pathname);
   return (
     <ErrorBoundary>
       <InquiryProvider>
@@ -27,7 +27,7 @@ export function UniquePublicLayout({
           <main
             id="main-content"
             tabIndex={-1}
-            className={home ? undefined : "pt-8 sm:pt-12"}
+            className={flush ? undefined : "pt-8 sm:pt-12"}
           >
             {children}
           </main>

@@ -13,6 +13,7 @@ const ProjectsPage = lazy(() => import("@/pages/ProjectsPage"));
 const ProjectDetailPage = lazy(() => import("@/pages/ProjectDetailPage"));
 const ExperiencePage = lazy(() => import("@/pages/ExperiencePage"));
 const CertificationsPage = lazy(() => import("@/pages/CertificationsPage"));
+const CreativePage = lazy(() => import("@/pages/CreativePage"));
 const ContactPage = lazy(() => import("@/pages/ContactPage"));
 
 function PageFallback() {
@@ -77,6 +78,7 @@ function App() {
           <Route path="projects/:slug" element={<ProjectDetailPage />} />
           <Route path="experience" element={<ExperiencePage />} />
           <Route path="certifications" element={<CertificationsPage />} />
+          <Route path="creative" element={<CreativePage />} />
           <Route path="contact" element={<ContactPage />} />
         </Route>
 

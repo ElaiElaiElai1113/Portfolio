@@ -2,7 +2,7 @@
 **Full Stack Application Developer**
 
 Remote | Philippines
-elijahndelos@gmail.com | [Portfolio](https://portfolio-elijah.vercel.app) | [LinkedIn](https://linkedin.com/in/elijahndelos)
+elijahndelos@gmail.com | [Portfolio](https://elijahds.vercel.app) | [LinkedIn](https://linkedin.com/in/elijahndelos)
 
 ---
 

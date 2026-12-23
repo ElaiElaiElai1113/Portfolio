@@ -6,6 +6,10 @@
     "title": "Experience",
     "description": "Full-stack development for a learning platform, Stadiops and independent clients. Explore course publishing, AI evaluation and release work."
   },
+  "/creative": {
+    "title": "AI Video Creator and Creative Automation",
+    "description": "Watch Elijah De Los Santos’s short-form ads and faceless videos. Explore his edit decisions, AI voiceovers and caption workflow, or discuss a paid video trial."
+  },
   "/about": {
     "title": "About",
     "description": "Meet Elijah De Los Santos, a full-stack developer in Davao, Philippines. Explore his work on marketplaces, internal tools and workflow automation."

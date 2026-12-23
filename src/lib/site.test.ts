@@ -18,7 +18,7 @@ import {
 
 describe("site identity", () => {
   it("uses the confirmed production identity", () => {
-    expect(SITE_URL).toBe("https://portfolio-inky-eight-48.vercel.app");
+    expect(SITE_URL).toBe("https://elijahds.vercel.app");
     expect(CONTACT_EMAIL).toBe("elaidelossantos05@gmail.com");
   });
 
@@ -35,7 +35,7 @@ describe("site identity", () => {
 
   it("builds canonical URLs and recruiter-readable titles", () => {
     expect(buildCanonicalUrl("/projects/rewardme")).toBe(
-      "https://portfolio-inky-eight-48.vercel.app/projects/rewardme",
+      "https://elijahds.vercel.app/projects/rewardme",
     );
     expect(buildPageTitle("Projects")).toBe("Projects | Elijah De Los Santos");
     expect(buildPageTitle()).toBe("Elijah De Los Santos | Full-Stack Developer");
@@ -76,10 +76,10 @@ describe("site identity", () => {
     });
     expect(
       document.querySelector('link[rel="canonical"]')?.getAttribute("href"),
-    ).toBe("https://portfolio-inky-eight-48.vercel.app/projects/rewardme");
+    ).toBe("https://elijahds.vercel.app/projects/rewardme");
     expect(
       document.querySelector('meta[property="og:url"]')?.getAttribute("content"),
-    ).toBe("https://portfolio-inky-eight-48.vercel.app/projects/rewardme");
+    ).toBe("https://elijahds.vercel.app/projects/rewardme");
   });
 
   it("contains no stale public destinations", () => {

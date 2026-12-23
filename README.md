@@ -2,7 +2,7 @@
 
 A case-study-led portfolio for Elijah De Los Santos, an independent full-stack developer building production web products, client platforms, business systems, and automation workflows.
 
-**Live site:** [portfolio-inky-eight-48.vercel.app](https://portfolio-inky-eight-48.vercel.app)
+**Live site:** [elijahds.vercel.app](https://elijahds.vercel.app) | [Creative portfolio](https://elijahds.vercel.app/creative)
 
 **Contact:** [elaidelossantos05@gmail.com](mailto:elaidelossantos05@gmail.com)
 

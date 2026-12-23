@@ -1,6 +1,7 @@
+import { creativeResume } from "@/lib/creative";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Menu, X, Sun, Moon } from "lucide-react";
+import { ArrowUpRight, Menu, MoreHorizontal, X, Sun, Moon } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";
 import { KeyboardShortcutsModal } from "@/components/KeyboardShortcutsModal";
@@ -127,7 +128,17 @@ export function UniqueNavigation() {
     };
   }, [location.pathname, location.hash, work]);
 
-  const sections = (
+  const creative = location.pathname.replace(/\/$/, "") === "/creative";
+  const sections = creative ? (
+    <>
+      <Link to="/creative#videos">Videos</Link>
+      <Link to="/creative#process">Process</Link>
+      <a href={creativeResume} target="_blank" rel="noreferrer">
+        Résumé <ArrowUpRight aria-hidden />
+      </a>
+      <Link to="/">Engineering <ArrowUpRight aria-hidden /></Link>
+    </>
+  ) : (
     <>
       <Link
         to={work}
@@ -190,7 +201,7 @@ export function UniqueNavigation() {
             >
               {dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
             </button>
-            <ContactDialog>
+            <ContactDialog topic={creative ? "Video production" : undefined}>
               <button className="btn contrast">
                 Let’s talk <ArrowUpRight aria-hidden="true" />
               </button>
@@ -204,7 +215,12 @@ export function UniqueNavigation() {
                 aria-expanded={open}
                 onClick={() => setOpen(!open)}
               >
-                {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+                {open ? <X aria-hidden /> : (
+                  <>
+                    <Menu className="phone-menu" aria-hidden />
+                    <MoreHorizontal className="desktop-menu" aria-hidden />
+                  </>
+                )}
               </button>
               <nav
                 aria-label="More pages"
@@ -214,10 +230,15 @@ export function UniqueNavigation() {
               >
                 <div className="mobile-sections">
                   {sections}
-                  <Link to="/#proof">Code &amp; tests</Link>
-                  <Link to="/projects">All projects</Link>
-                  <Link to="/about">About</Link>
-                  <Link to="/contact">Contact</Link>
+                  {!creative && (
+                    <>
+                      <Link to="/creative">Creative work</Link>
+                      <Link to="/#proof">Code &amp; tests</Link>
+                      <Link to="/projects">All projects</Link>
+                      <Link to="/about">About</Link>
+                      <Link to="/contact">Contact</Link>
+                    </>
+                  )}
                 </div>
                 {navigation.map(({ name, href }) => (
                   <Link
@@ -230,6 +251,7 @@ export function UniqueNavigation() {
                     {name === "Experience" ? "Full experience" : name}
                   </Link>
                 ))}
+                <Link to="/creative" aria-current={creative ? "page" : undefined}>Creative work</Link>
                 <Link to="/#proof">Code &amp; tests</Link>
                 <button onClick={help}>Keyboard shortcuts</button>
               </nav>

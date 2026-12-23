@@ -576,14 +576,19 @@ html.dark .tools10 span svg {
   }
 }
 @media (min-width: 1001px) {
-  .mast .directory {
+  .mast .phone-menu {
     display: none;
   }
   .portfolio .controls {
     margin-left: 22px;
   }
 }
+@media (min-width: 1001px) and (max-width: 1100px) {
+  .portfolio .navlinks { gap: 19px; }
+  .portfolio .controls { margin-left: 0; }
+}
 @media (max-width: 1000px) {
+  .mast .desktop-menu { display: none; }
   .portfolio .wrap {
     width: 91%;
   }

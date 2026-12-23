@@ -90,6 +90,10 @@ export const messages = {
   "Synergize · Credit ledger": ["When does the balance become incorrect?", "Could we discuss the credit rules for our marketplace?"],
   "Canopy · AI project": ["What task should the AI handle and how will you check the result?", "Could we discuss an AI feature for our product?"],
   "EasyDrive · Inventory sync": ["What should happen when a listing changes?", "Could we review how our inventory sync handles changes?"],
+  "Video production": [
+    "What’s the audience, platform, deadline and budget? Include a reference if you have one.",
+    "I’d like to discuss a short-form video project or a paid editing trial.",
+  ],
   "General inquiry": [
     "Tell me a little about the role or project and what you’d like to accomplish.",
     "I’d like to discuss a project. Are you available for a short call?",

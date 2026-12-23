@@ -86,7 +86,7 @@ function ContactOptions({ initial }: { initial: Topic }) {
 
   return (
     <>
-      <div className="label">Remote roles &amp; freelance work</div>
+      <div className="label">{topic === "Video production" ? "Video projects & paid trials" : "Remote roles & freelance work"}</div>
       <Dialog.Title>Let’s talk</Dialog.Title>
       <p className="contact-tip">
         {preview

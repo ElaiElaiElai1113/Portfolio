@@ -1,3 +1,4 @@
+import { creativeResume, films } from "./creative";
 import pages from "../data/pageMeta.json";
 import credentials from "../data/certifications.json";
 import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL } from "./site";
@@ -6,6 +7,7 @@ import { published, studies } from "./prebuild";
 const titles: Record<keyof typeof pages, string> = {
   "/": "Full-stack developer.",
   "/projects": "Projects",
+  "/creative": "AI video creator",
   "/about": "The story so far",
   "/automation": "ZazaSync",
   "/experience": "Experience",
@@ -95,6 +97,14 @@ export function StaticPage({ pathname }: { pathname: string }) {
           </li>
         </ul>
       )}
+      {pathname === "/creative" && films.map(film => (
+        <section key={film.id}>
+          <h2>{film.title}</h2>
+          <p>{film.kind} · {film.duration} seconds</p>
+          <a href={film.src}>Watch {film.title}</a>
+          <details><summary>Transcript</summary><p>{film.transcript}</p></details>
+        </section>
+      ))}
       {pathname === "/about" && (
         <p>
           Based in Davao, Philippines · UTC+8. I work with React, TypeScript,
@@ -103,7 +113,7 @@ export function StaticPage({ pathname }: { pathname: string }) {
       )}
       <footer>
         <a href={"mailto:" + CONTACT_EMAIL}>Email Elijah</a>
-        <a href="/elijah-de-los-santos-resume.pdf">Résumé</a>
+        <a href={pathname === "/creative" ? creativeResume : "/elijah-de-los-santos-resume.pdf"}>Résumé</a>
         <a href={GITHUB_URL}>GitHub</a>
         <a href={LINKEDIN_URL}>LinkedIn</a>
       </footer>

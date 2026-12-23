@@ -1,4 +1,4 @@
-export const SITE_URL = "https://portfolio-inky-eight-48.vercel.app";
+export const SITE_URL = "https://elijahds.vercel.app";
 export const CONTACT_EMAIL = "elaidelossantos05@gmail.com";
 export const GITHUB_URL = "https://github.com/ElaiElaiElai1113";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/elijah-delos-santos-19bb9130a/";
