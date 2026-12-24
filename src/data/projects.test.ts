@@ -288,3 +288,20 @@ describe("project content", () => {
     await expect(getProjectBySlug("issuepilot")).resolves.toBeUndefined();
   });
 });
+
+describe("scope of project evidence", () => {
+  it("distinguishes local initial portal jobs from a final rebate claim", () => {
+    const pv = projectsData.find((p) => p.slug === "pvdocs")!;
+    for (const term of ["FormBay", "GreenDeal", "PostgreSQL", "initial"]) expect(pv.summary).toContain(term);
+    expect(pv.case_study_md).toContain("eight sample jobs in local simulations");
+    expect(pv.case_study_md).toContain("Final rebate submission was outside");
+    expect(pv.case_study_md).toContain("neither test sent a second create request");
+  });
+
+  it("keeps test and team evidence separate from customer outcomes", () => {
+    expect(projectsData.find((p) => p.slug === "innerfire-co")?.summary).toContain("in staging");
+    expect(projectsData.find((p) => p.slug === "ai-call-review")?.summary).toContain("assessment");
+    expect(JSON.stringify(projectsData)).not.toMatch(/every eligible Shopify signup|both lists contained exactly|first-ad attribution|sole full-stack developer/i);
+    expect(pageMeta["/automation"].description).not.toMatch(/two hours|Cloudflare|\bD1\b/i);
+  });
+});

@@ -3,10 +3,10 @@
     "id": "synergize-business-group",
     "title": "Synergize Business Group",
     "slug": "synergize-business-group",
-    "summary": "I built a B2B credit marketplace where a buyer, seller and operator each have a role. Available credit is checked when a purchase posts.",
+    "summary": "I moved the final credit check inside the PostgreSQL transaction that records a purchase. In a local test, only one of two 80-credit orders could post against a 100-credit limit.",
     "role": "Full-stack developer",
     "problem": "Participating businesses needed a trusted way to exchange value without relying entirely on cash, while administrators needed controlled membership, clear credit rules, and an auditable operating record.",
-    "solution": "Built an invite-only B2B platform with member and administrator roles, private offers, industry discovery, credit calculations, atomic ledger adjustments and retry-safe membership approval.",
+    "solution": "I checked the balance while the database held a lock on the relevant records. I also made membership approvals and ledger adjustments safe to retry.",
     "category": "SaaS",
     "project_state": "client-work",
     "year": 2026,
@@ -43,7 +43,7 @@
       },
       {
         "label": "Status",
-        "value": "Client work in production"
+        "value": "Client project"
       },
       {
         "label": "Year",
@@ -55,13 +55,13 @@
       "A matching adjustment key returns the original entry. A second purchase completion is refused.",
       "Separated public discovery, private offers, member access, and administration."
     ],
-    "case_study_why": "Shows the ability to model financial-like rules, permissions, and auditability in a production B2B platform.",
+    "case_study_why": "A balance can change between the time an operator opens a purchase and the moment it posts.",
     "case_study_contributions": [
-      "Designed the application architecture, data model, and role boundaries.",
-      "Built private membership, offers, credit operations, and administration.",
-      "Added migration-backed invariants and automated unit and browser tests."
+      "Moved purchase checks into PostgreSQL transactions.",
+      "Kept the original adjustment key after an uncertain save.",
+      "Tested repeat approvals, concurrent orders and membership flows."
     ],
-    "case_study_md": "# Synergize Business Group\n\n## Overview\n\nSynergize is an invite-only B2B credit network where businesses earn credit from idle capacity and spend it with other members. I delivered the full-stack product from public positioning through private operations.\n\n## Business Problem\n\nA credit network needs more than a directory: membership must be controlled, balances trustworthy, private offers private, and every adjustment operationally explainable.\n\n## Solution\n\nI built invite requests, member access, private offerings, industry discovery, a value calculator, administrative tools, and an auditable credit ledger.\n\n## Key Workflows\n\nProspects request an invitation. Approved members can find businesses, browse private offers and spend credit. Administrators can review an adjustment in the ledger before deciding whether to retry it.\n\n## Architecture and Integrations\n\nThe React and TypeScript application uses Supabase and PostgreSQL, serverless endpoints for privileged actions, SQL migrations for business rules, and automated browser coverage.\n\n## Reliability and Security\n\nRole checks protect private surfaces. The database locks the accepted purchase and both member records before checking available credit. One operation records the buyer debit, seller credit and separate fee entry. A second completion is rejected.\n\nFor an administrative correction, the form retains a request key. After an uncertain save, the operator can refresh and check the ledger. A matching retry returns the same entry. Reusing the key with a changed amount returns a conflict.\n\n## Challenges and Trade-offs\n\nA balance shown in the browser can be out of date by the time a purchase completes. I put the final check inside the database transaction. A competing purchase may have to wait, but it checks the balance left by the first one.\n\n## Outcome\n\nMembers can spend credit on private offers, and operators can trace an adjustment back to one ledger entry.\n\nIn an isolated PostgreSQL test, two 80-credit purchases competed for 100 available credits. Only one purchase posted. The buyer had 20 credits left, and the second request stayed accepted for follow-up.\n\n## Further development\n\nOn a separate development branch I modeled membership history and added checks for member and administrator roles. These changes are separate from the marketplace workflow shown here."
+    "case_study_md": "# Synergize Business Group\n\n## Overview\n\nSynergize is an invite-only B2B credit network where businesses earn credit from idle capacity and spend it with other members. I worked on purchase posting, membership approval and how operators recover from an interrupted adjustment.\n\n## Business Problem\n\nTwo purchases could both look affordable until an operator posted them. A stale balance could let a buyer exceed the credit limit.\n\n## Solution\n\nI moved the final credit check into the same transaction as the purchase. I also worked on agreement acceptance and the calculator layout.\n\n## Key Workflows\n\nProspects request an invitation. Approved members can find businesses, browse private offers and spend credit. Administrators can review an adjustment in the ledger before deciding whether to retry it.\n\n## Architecture and Integrations\n\nThe React and TypeScript application uses Supabase and PostgreSQL, serverless endpoints for privileged actions, SQL migrations for business rules, and automated browser coverage.\n\n## Reliability and Security\n\nRole checks protect private surfaces. The database locks the accepted purchase and both member records before checking available credit. One operation records the buyer debit, seller credit and separate fee entry. A second completion is rejected.\n\nFor an administrative correction, the form retains a request key. After an uncertain save, the operator can refresh and check the ledger. A matching retry returns the same entry. Reusing the key with a changed amount returns a conflict.\n\n## Challenges and Trade-offs\n\nA balance shown in the browser can be out of date by the time a purchase completes. I put the final check inside the database transaction. A competing purchase may have to wait, but it checks the balance left by the first one.\n\n## Outcome\n\nThe interactive example on this page uses a separate SQLite demonstration. The original purchase checks ran in PostgreSQL.\n\nIn an isolated PostgreSQL test, two 80-credit purchases competed for 100 available credits. Only one purchase posted. The buyer had 20 credits left, and the second request stayed accepted for follow-up.\n\n## Further development\n\nOn a separate development branch I modeled membership history and added checks for member and administrator roles. These changes are separate from the marketplace workflow shown here."
   },
   {
     "id": "draft-recovery",
@@ -376,7 +376,7 @@
     "status": "published",
     "cover_image_url": "/assets/projects/internal-operations.svg",
     "cover_alt": "Operations & reporting · Illustrated sample workflow",
-    "case_study_md": "## Review the right submission\n\nA manager opens a 36-hour timesheet. While it is open, a teammate corrects it to 38. Saving the older view would approve hours the manager never checked. I kept earlier pay periods in the review queue and checked the submission again at approval.\n\n## Who can correct a number?\n\nI added checks for the metric owner and the person who recorded an earlier entry. Managers can review corrections. I also worked on parallel project tasks, preserving drafts and detecting conflicting saves.\n\n## Checking the live signup report\n\nA December 2026 check compared the eligible Shopify segment with the live signup report. **Both lists contained exactly the same IDs.** The check looked for missing and extra customers in both directions because equal totals can hide a mismatch.\n\nI reconciled Shopify form receipts with subscriber records and added first-ad attribution to signup reports. This check covered a single reporting snapshot. The mailing list has different eligibility rules.\n\nThe browser example uses an interrupted refresh to show why a partial list should never replace the last complete count.\n\n## What you can try\n\nAll names, hours, counts and screens in this walkthrough are illustrative. The client’s records and internal dashboard stay private.",
+    "case_study_md": "## Review the right submission\n\nA manager opens a 36-hour timesheet. While it is open, a teammate corrects it to 38. Saving the older view would approve hours the manager never checked. I kept earlier pay periods in the review queue and checked the submission again at approval.\n\n## Who can correct a number?\n\nI added checks for the metric owner and the person who recorded an earlier entry. Managers can review corrections. I also worked on parallel project tasks, preserving drafts and detecting conflicting saves.\n\n## Reconciling Shopify signups\n\nI compared Shopify form receipts with subscriber records and handled duplicates after review. Two lists can have the same total while containing different people, so I looked at individual records as well as counts.\n\nThe browser example uses an interrupted refresh to show why a partial list should never replace the last complete count.\n\n## What you can try\n\nAll names, hours, counts and screens in this walkthrough are illustrative. The client’s records and internal dashboard stay private.",
     "featured": true,
     "featured_order": 3
   },
@@ -384,7 +384,7 @@
     "id": "easydrive-ecosystem",
     "title": "EasyDrive Ecosystem",
     "slug": "easydrive-ecosystem",
-    "summary": "I built vehicle imports, appointment scheduling and fleet quotes for EasyDrive Canada. On WarrantyHub, I worked on pricing, printable contracts and provider onboarding.",
+    "summary": "I built vehicle imports, appointment APIs and fleet quotes for EasyDrive Canada. I also connected leads to the dealer CRM and built printable contracts for WarrantyHub.",
     "role": "Full-Stack Developer",
     "problem": "A stock number alone can match two listings from different source URLs. Matching on that number can merge the wrong vehicles during an inventory update.",
     "solution": "I matched vehicles by source identifiers, handled conflicting records and added a database rule to prevent double bookings. I connected insurance inquiries to the dealer CRM and built fleet quote calculations.",
@@ -437,18 +437,18 @@
       "Calculated monthly and biweekly payments, assembled purchase documents and restricted signature fields to each buyer.",
       "Matched warranty add-ons to the selected tier and term and built tools for provider teams."
     ],
-    "case_study_md": "## Two listings, one stock number\n\nEasyDrive Canada lets customers browse vehicles and contact a dealership. [EasyDrive Finance](https://easydrivefinance.ca/) handles financing inquiries. My work included inventory synchronization and dealer appointment management.\n\n## Inventory matching\n\nConsider two listings that share a stock number but have different source URLs. If the sync treats the number as a unique identifier, an update could overwrite the wrong listing. I added checks for duplicate and incomplete records. A regression test verifies that the shared stock number alone cannot trigger a match.\n\n## Appointment testing\n\nI wrote Playwright tests for the appointment workflow. This let me check what staff could do in the browser alongside the checks on inventory data.\n\n## When the feed stops early\n\nA partially loaded inventory cannot establish which cars sold. The sync only flags absent vehicles after a complete listing run. It also checks for manual edits made since the previous sync.\n\n## Three connected workflows\n\nI added quote forwarding and email notifications for insurance leads. On an earlier finance build I added lead qualification and required confirmation of spreadsheet delivery. That server workflow belongs to the earlier version.\n\n## After the import\n\nI worked on appointment scheduling, settlement calculations for trade-in liens and quote comparisons. The examples illustrate a booking collision and a payment schedule using sample values.\n\n## WarrantyHub\n\nA warranty quote depends on the coverage tier, term and vehicle. I worked on pricing rules that distinguish a base plan from optional coverage. For an included add-on, the contract needs to show the benefit without adding a charge.\n\nI built printable contracts that preserve the selected product and provider terms. I also worked on provider onboarding, team access and dealer remittances.\n\n## Purchase documents and signatures\n\nI grouped purchase documents into a customer package. When two buyers sign the same deal, each should edit only the fields assigned to them. I fixed how the signing workflow separates those fields and added audit reporting.\n\n## Other projects for the same client\n\nOn BridgeWork, I moved selected booking, quote and payment routes to Supabase Edge Functions while keeping older routes available during migration. On [ZazaSync](/projects/zazasync), I worked on distinguishing incomplete inventory scans from actual stock changes."
+    "case_study_md": "## Two listings, one stock number\n\nEasyDrive Canada lets customers browse vehicles and contact a dealership. [EasyDrive Finance](https://easydrivefinance.ca/) handles financing inquiries. My work included inventory synchronization and dealer appointment management.\n\n## Inventory matching\n\nConsider two listings that share a stock number but have different source URLs. If the sync treats the number as a unique identifier, an update could overwrite the wrong listing. I checked the source URL and VIN before relying on a stock number and logged sync runs so staff could investigate conflicts. A regression test verifies that the shared stock number alone cannot trigger a match.\n\n## Appointment testing\n\nI used a partial unique index in PostgreSQL to allow one booked appointment per start time. I tested booking and cancellation in Playwright.\n\n## When the feed stops early\n\nA partially loaded inventory cannot establish which cars sold. The sync only flags absent vehicles after a complete listing run. It also checks for manual edits made since the previous sync.\n\n## Three connected workflows\n\nI connected insurance inquiries to the dealer CRM. On an earlier finance build I added lead qualification and required confirmation of spreadsheet delivery. That server workflow belongs to the earlier version.\n\n## After the import\n\nI calculated monthly and biweekly payments for fleet quotes and worked on trade-in liens. The examples illustrate a booking collision and a payment schedule using sample values.\n\n## WarrantyHub\n\nA warranty quote depends on the coverage tier, term and vehicle. I worked on pricing rules that distinguish a base plan from optional coverage. For an included add-on, the contract needs to show the benefit without adding a charge.\n\nI built printable contracts that preserve the selected product and provider terms. I also worked on provider onboarding, team access and dealer remittances.\n\n## Purchase documents and signatures\n\nI grouped purchase documents into a customer package. When two buyers sign the same deal, each should edit only the fields assigned to them. I fixed how the signing workflow separates those fields and added audit reporting.\n\n## Other projects for the same client\n\nOn BridgeWork, I moved selected booking, quote and payment routes to Supabase Edge Functions while keeping older routes available during migration. On [ZazaSync](/projects/zazasync), I worked on distinguishing incomplete inventory scans from actual stock changes."
   },
   {
     "id": "stadiops",
     "slug": "stadiops",
-    "title": "Stadiops",
+    "title": "StadiOps",
     "date_label": "April – September 2026",
     "category": "Business Systems",
-    "summary": "I worked on group bookings, coach schedules and package management. I fixed a bug that could book the account owner instead of a dependent.",
+    "summary": "I built group bookings, coach schedule overrides and shift swaps in Next.js. I fixed a booking that could select a parent instead of a child when their IDs matched.",
     "role": "Software Developer · Three-person development team",
     "problem": "Participant selection had to distinguish an owner from a dependent even when their IDs matched. A mistaken selection could carry through checkout.",
-    "solution": "I kept the participant type with the ID through checkout and added a regression test. I also built controls for coach availability and package adjustments.",
+    "solution": "I checked the participant’s name and relationship as well as the ID and added a regression test. I worked on the Next.js client and its integration with a separate Laravel API.",
     "stack": [
       "Next.js",
       "React",
@@ -464,7 +464,7 @@
     "status": "published",
     "cover_image_url": "/assets/projects/stadiops.svg",
     "cover_alt": "Booking example with matching IDs and distinct participants",
-    "case_study_md": "## A booking for the wrong person\n\nConsider an account owner with ID 42 and a dependent with ID 42. The number alone cannot identify the intended participant. The selection must preserve which type of participant the customer chose.\n\n## My contribution\n\nI implemented participant selection in a Next.js client connected to a Laravel API. I fixed the overlapping-ID case and added a regression test to cover it.\n\n## Working with the team\n\nI contributed Playwright coverage for administrative workflows and delivered changes through pull requests in a three-developer team. The engagement lasted about six months.\n\n## Beyond checkout\n\nI added date-specific coach availability, package sales limits and balance adjustments. I also contributed to the two-factor login interface. I worked on the Next.js client and its integration with the team’s API.",
+    "case_study_md": "## A booking for the wrong person\n\nConsider an account owner with ID 42 and a dependent with ID 42. The number alone cannot identify the intended participant. The selection must preserve which type of participant the customer chose.\n\n## My contribution\n\nI implemented participant selection in a Next.js client connected to a Laravel API. I compared name and relationship when IDs overlapped and added a regression test to cover it.\n\n## Working with the team\n\nI contributed Playwright coverage for administrative workflows and delivered changes through pull requests in a three-developer team. My contract ran from April to September 2026.\n\n## Beyond checkout\n\nI built shift-swap requests and date-specific coach availability. At checkout I applied package limits, displayed coupon limits per customer and calculated tax after discounts. I also contributed to the two-factor login interface. I worked on the Next.js client and its integration with the team’s API.",
     "featured_order": 5
   },
   {
@@ -477,9 +477,9 @@
     "additional_categories": [
       "Automation"
     ],
-    "role": "Full-stack developer",
+    "role": "Developer · Assessment prototype",
     "delivery_label": "Assessment prototype",
-    "summary": "I built a review tool that keeps the original transcript, lets a human correct AI speaker labels and flags scores that rely on outdated evidence.",
+    "summary": "For an assessment, I built a review tool that keeps the original transcript, lets a human correct AI speaker labels and flags scores that rely on outdated evidence.",
     "problem": "A customer asks a question. If the transcript credits the agent instead, a reviewer may award the agent credit for something they never said.",
     "solution": "I separated transcription, evidence extraction and scoring. A human correction takes priority over AI speaker suggestions. A changed source needs a fresh assessment.",
     "stack": [
@@ -518,7 +518,7 @@
     "additional_categories": [
       "Business Systems"
     ],
-    "role": "Full-stack developer",
+    "role": "Full-stack developer · Inherited project",
     "delivery_label": "Staging project",
     "summary": "I extended an existing hiring marketplace with worker listings, employer approvals, private conversations and recovery when two people edit the same offer.",
     "problem": "An employer can update an offer while a worker is writing a reply. The older view must never confirm terms that the worker has not seen.",
@@ -546,7 +546,7 @@
     "status": "published",
     "cover_image_url": "/assets/projects/yaya-driver.svg",
     "cover_alt": "Yaya & Driver · Illustrated sample workflow",
-    "case_study_md": "## Joining an existing system\n\nI extended an inherited mobile app and connected the worker directory to listing and offer workflows. I added a review step for employer accounts, private conversations per offer and unread state.\n\n## Keep an edit recoverable\n\nWhen an offer changes, the app needs to tell a conflict apart from a network failure. I added explicit conflict handling and account limits for offers and messages. The example shows how someone can review updated terms before continuing.\n\n## Preparing for release\n\nI adapted Laravel storage for private documents, prepared an existing Python photo service for staging and added checks for release inputs. This walkthrough uses synthetic profiles and offers. It demonstrates staging work.",
+    "case_study_md": "## Joining an existing system\n\nI extended an inherited mobile app and connected the worker directory to listing and offer workflows. I added a review step for employer accounts, private conversations per offer and unread state.\n\n## Keep an edit recoverable\n\nWhen an offer changes, the app needs to tell a conflict apart from a network failure. I added explicit conflict handling and account limits for offers and messages. The example shows how someone can review updated terms before continuing.\n\n## Preparing for release\n\nI adapted Laravel storage for private documents, prepared an existing Python photo service for staging and added checks for release inputs. This walkthrough uses synthetic profiles and offers. My release work stopped at offline preparation.",
     "featured": false,
     "featured_order": 7
   },
@@ -555,8 +555,8 @@
     "slug": "leadflow-onboardnow",
     "title": "LeadFlow + OnboardNow",
     "category": "Automation",
-    "summary": "When an agent marks a rental application as Won, OnboardNow creates a tenant portal and queues an invitation. The agent tracks move-in progress in LeadFlow.",
-    "role": "Full-stack developer",
+    "summary": "In my local demo, marking a rental application as won creates a tenant portal and queues an invitation. The agent can track move-in steps in LeadFlow.",
+    "role": "Full-stack developer · Independent demo",
     "delivery_label": "Local demo · Synthetic data",
     "problem": "The leasing agent already has the renter’s details. Copying them into a second system slows down onboarding, and a failed connection can leave the agent unsure whether an invitation went out.",
     "solution": "I connected the apps through a PostgreSQL job queue and n8n. OnboardNow uses the lead reference to recognize retries, and LeadFlow shows the status of the original project.",
@@ -798,32 +798,40 @@
     "slug": "pvdocs",
     "title": "pvDOCS",
     "category": "Automation",
-    "summary": "I automated FormBay submissions with TypeScript and Playwright. When a submission’s outcome is uncertain, the workflow checks the external record before deciding how to proceed.",
+    "summary": "I built staff review screens, a PostgreSQL queue and a TypeScript worker to create and verify initial solar and battery jobs in FormBay and GreenDeal.",
     "role": "Automation Developer",
-    "problem": "A form can reach the portal even when the browser loses its confirmation. Repeating the whole workflow risks a duplicate submission.",
-    "solution": "I built input validation, submission safeguards and status checks into the browser workflow, including recovery from session interruptions.",
+    "problem": "A portal can save a job seconds before the connection drops. Creating it again could leave staff with two records for one installation.",
+    "solution": "I saved the reviewed details with the queued job and checked them against the portal record. When the worker couldn’t confirm a unique match, it asked staff to review the case.",
     "stack": [
       "TypeScript",
+      "Express",
       "Playwright",
-      "Browser automation",
-      "Form validation"
+      "PostgreSQL",
+      "GitHub Actions"
     ],
-    "tags": [],
+    "tags": [
+      "solar",
+      "job queue",
+      "FormBay",
+      "GreenDeal",
+      "browser automation",
+      "recovery"
+    ],
     "project_state": "client-work",
     "year": 2026,
     "client_work": true,
     "featured": false,
     "status": "published",
     "cover_image_url": "/assets/projects/pvdocs.svg",
-    "cover_alt": "A submission checked before a retry",
-    "case_study_md": "## Before submission\n\nI used Playwright to automate the portal steps and validate form data before submitting. This separates correctable input errors from problems encountered later in the session.\n\n## After interruption\n\nI added status checks and recovery paths for interrupted sessions. A key design question was whether the previous attempt had already completed. The same question applies to any workflow that submits a form on someone else’s behalf.\n\n## When to pause\n\nIn a recovery path I tested, a single negative lookup was insufficient. A stale or ambiguous result blocked closure and left the run available for operator review.",
+    "cover_alt": "A solar job checked after an interruption",
+    "case_study_md": "## Before submission\n\nI built screens for staff to check installation details, correct missing fields and follow a job’s status. The correction history shows what changed before the job entered the queue.\n\n## Creating the first record\n\nI worked on Express routes and a PostgreSQL queue. The worker claims a job with a row lock and a time-limited lease. It uses Playwright to create the initial record in FormBay or GreenDeal and checks the saved fields against the reviewed details. Final rebate submission was outside this workflow.\n\n## After interruption\n\nA lost confirmation leaves two possibilities. The portal may have saved the job, or the request may have failed. I made the worker look up the record before attempting another write.\n\n## When to pause\n\nIf the search came back empty or ambiguous after a possible save, I left the job for staff to review. A single failed lookup could mean the portal was slow to show a new record.\n\n## Testing the handoff\n\nI tested eight sample jobs in local simulations of the two portals. Each produced one matching record. I also simulated a timeout after creation on each portal and verified that neither test sent a second create request. I wrote operating guides and added browser and database checks to GitHub Actions.",
     "featured_order": 11
   },
   {
     "id": "innerfire-co",
-    "title": "Innerfire Co.",
+    "title": "InnerFire Co.",
     "slug": "innerfire-co",
-    "summary": "I built Shopify subscription and cart experiences and integrated checkout with a separate Flutter rewards app. I tested what happens when the basket changes or an order is refunded.",
+    "summary": "I connected Shopify subscription choices and Flutter rewards to checkout. I checked discounts against the current cart and tested partial and full refunds in staging.",
     "role": "Full-Stack Developer",
     "problem": "A shopper can change their cart after receiving a rewards quote. A refund can also arrive after points have been recorded.",
     "solution": "I checked the basket against the quote before applying the discount and tested how a refund or cancellation reverses the reward.",
@@ -875,8 +883,8 @@
         "value": "Live Shopify storefront"
       },
       {
-        "label": "Year",
-        "value": "2026"
+        "label": "Engagement",
+        "value": "March–October 2026"
       }
     ],
     "case_study_takeaways": [
@@ -889,7 +897,7 @@
       "Integrated Shopify checkout with the Flutter rewards app.",
       "Tested changes to the basket, order cancellations and refunds."
     ],
-    "case_study_md": "## From a product page to the cart\n\nI built subscription choices in Shopify Liquid. When a shopper selects a variant, the page checks which selling plans apply. The cart carries the selected plan alongside the product.\n\n## When a shopper changes the basket\n\nA rewards quote describes one basket. I added checks that compare the current cart with that quote. If the contents change, the old discount cannot be applied. I tested unavailable plans, conflicting discounts and mismatched quotes.\n\n## A separate Flutter rewards app\n\nI integrated Shopify checkout with the mobile app and worked on account switching and recovery. I kept one customer’s cached rewards from appearing while a different account loaded.\n\n## Refunds and cancellations\n\nThe rewards engine distinguishes pending points from spendable points. I tested the reversal entry created after a refund or cancellation. These were local checks of the accounting logic.",
+    "case_study_md": "## From a product page to the cart\n\nI built subscription choices in Shopify Liquid. When a shopper selects a variant, the page checks which selling plans apply. The cart carries the selected plan alongside the product.\n\n## When a shopper changes the basket\n\nA rewards quote describes one basket. I added checks that compare the current cart with that quote. If the contents change, the old discount cannot be applied. I tested unavailable plans, conflicting discounts and mismatched quotes.\n\n## A separate Flutter rewards app\n\nI integrated Shopify checkout with the mobile app and worked on account switching and recovery. I kept one customer’s cached rewards from appearing while a different account loaded.\n\n## Refunds and cancellations\n\nThe app keeps pending points separate from spendable points. I changed the refund calculation to account for amounts already reversed. On a staging order I followed Shopify webhooks through a partial refund and then the remaining refund. Each adjustment reflected only the new amount.",
     "featured_order": 12
   },
   {
@@ -940,8 +948,8 @@
     "additional_categories": [
       "AI"
     ],
-    "summary": "I connected RentalOps to a leasing dashboard. A renter can save an inquiry during a CRM outage, and agents can start onboarding when an application succeeds.",
-    "role": "Full-stack developer",
+    "summary": "I connected RentalOps to a leasing dashboard in a local demo. A renter can save an inquiry during a simulated CRM outage and an agent can resume the handoff.",
+    "role": "Full-stack developer · Independent demo",
     "delivery_label": "Local demo · Synthetic data",
     "problem": "A leasing agent needs the property, renter preferences and viewing request in one place. Repeated submissions or a failed sync can leave duplicate records or missing follow-ups.",
     "solution": "I save each confirmed inquiry and its pending automation in one PostgreSQL transaction. A Python worker calls n8n and records the result so an agent can inspect or retry it.",
@@ -1039,8 +1047,8 @@
     "slug": "onboardnow",
     "title": "OnboardNow",
     "category": "Automation",
-    "summary": "I built a client portal and agency dashboard that turn a brief into a kickoff checklist and follow up only on missing items.",
-    "role": "Full-stack developer",
+    "summary": "I built a local onboarding demo that turns a client brief into a kickoff checklist. It asks for missing items and keeps test messages in a local inbox.",
+    "role": "Full-stack developer · Independent demo",
     "delivery_label": "Local demo · Synthetic data",
     "problem": "A client can send a brief and files while the agency still lacks access to key accounts. Generic follow-ups ask for the same things twice.",
     "solution": "I built a shared checklist that separates what the client says they shared from what the agency has verified. A worker prepares reminders and waits for calendar updates before handoff.",
@@ -1220,10 +1228,10 @@
     "slug": "zazasync",
     "title": "ZazaSync",
     "category": "Automation",
-    "summary": "I worked on inventory monitoring for ZazaSync. A partial check preserves what we know and leaves missing stock information unresolved.",
+    "summary": "I built inventory checks in TypeScript and Playwright that preserve the last complete scan when a catalog loads only partly. I also added a daily key to catch repeated alerts.",
     "role": "Full-Stack Developer · Client project",
     "problem": "A single product listing tells you what is available now. To identify a restock, you also need the previous observation.",
-    "solution": "I tracked incomplete scans separately and built a repeatable alert key for each product, subscription and snapshot day.",
+    "solution": "I kept missing stock levels separate from zero and identified repeat alerts by rule, product, channel and day.",
     "stack": [
       "TypeScript",
       "Playwright",
@@ -1244,7 +1252,7 @@
     "id": "dailymacros",
     "title": "DailyMacros",
     "slug": "dailymacros",
-    "summary": "I built a shake builder that converts grams, milliliters and scoops into ingredient totals and shows how a change affects the nutrition breakdown.",
+    "summary": "I worked on ingredient quantities and nutrition displays for a shake builder. The calculation accounts for grams, volume, scoop size and ingredient density.",
     "role": "Full-Stack Developer",
     "problem": "Customers needed transparent nutrition while composing custom shakes, and operators needed dependable tools for ingredients, prices, allergens, orders, and fulfillment.",
     "solution": "Built a dual-sided ordering system with a real-time macro engine, unit conversion, allergen warnings, dynamic pricing, QR order tracking, role access, and operational dashboards.",
@@ -1283,14 +1291,14 @@
       "Implemented macro, conversion, allergen, and pricing engines.",
       "Built menu, fulfillment, and audit administration."
     ],
-    "case_study_md": "# DailyMacros\n\n## Overview\n\nDailyMacros is a live ordering platform where customers build protein shakes with immediate nutrition and price feedback while staff manage the menu and fulfillment.\n\n## Problem\n\nCustom ingredients create combinatorial pricing, unit, allergen, and nutrition rules. Hiding calculations until checkout creates errors and weakens trust.\n\n## Solution\n\nI built an interactive builder that converts ingredient units, updates macros and price in real time, flags allergens, and supports presets and custom orders. QR-linked tracking keeps customers informed.\n\n## Operations\n\nStaff and administrators manage drinks, ingredients, add-ons, pricing modes, order states, labels, and audit records through role-protected tools. Supabase provides authentication, data, and synchronized updates.\n\n## Outcome\n\nThe product joins a transparent customer experience with the controls needed to keep a configurable menu accurate and fulfill orders reliably.",
+    "case_study_md": "## How much is a scoop?\n\nA customer can add ingredients by weight, volume or scoop. I worked on how the React and TypeScript interface converts those measurements into ingredient totals and shows the nutrition breakdown.\n\n## Checking a recipe\n\nI used serving units and ingredient density in the calculation. The project includes calculation tests, so a change in quantity can be checked against the expected totals.",
     "featured_order": 19
   },
   {
     "id": "godavao-rideshare",
     "title": "GoDavao — Rideshare Platform",
     "slug": "godavao-rideshare",
-    "summary": "For our team thesis, we built a Flutter rideshare prototype for Davao. Riders can compare trips, and the fare calculation accounts for minimum charges and nighttime travel.",
+    "summary": "For our team thesis, I built route editing and live location features for a Flutter rideshare prototype. I added distance-based fare splitting and calculation tests.",
     "role": "Full-Stack Developer · Thesis team",
     "delivery_label": "Team thesis",
     "problem": "Davao riders and drivers needed transportation options tailored to local patterns, including shared rides, group fares, custom routes, and hourly vehicle hire.",
@@ -1337,7 +1345,7 @@
     "solution": "Built a React and Django RAG application with vector retrieval, citations, fuzzy matching, session memory, PokeAPI enrichment, and multiple model providers with offline fallbacks.",
     "category": "AI",
     "project_state": "source-available",
-    "year": 2025,
+    "year": 2026,
     "stack": [
       "React",
       "TypeScript",
@@ -1384,7 +1392,7 @@
     "status": "published",
     "client_work": false,
     "project_state": "source-available",
-    "summary": "I built 12 reusable Codex skills for employer research, eligibility checks and drafting introductions. A Python helper flags contact routes that need more evidence.",
+    "summary": "I built reusable Codex skills for employer research, eligibility checks and drafting introductions. A Python helper flags contact routes that need more evidence.",
     "role": "Developer",
     "problem": "An interesting product announcement can be mistaken for an opening. A saved draft can also be mistaken for a message that was sent.",
     "solution": "I separated employer research, qualification and writing into reusable Codex skills, with a Python helper for checking saved briefs against local records.",
@@ -1420,7 +1428,7 @@
     "solution": "Built a configurable writing tool supporting multiple AI providers, template prompts, streamed and batch outputs, image-assisted generation, live preview, favorites, and keyboard-first workflows.",
     "category": "AI",
     "project_state": "source-available",
-    "year": 2025,
+    "year": 2026,
     "stack": [
       "React",
       "TypeScript",

@@ -13,11 +13,12 @@ describe("professional experience", () => {
     });
   });
 
-  it("states majority sole-developer ownership and names delivered products", () => {
-    expect(experiences[0].bullets.join(" ")).toContain(
-      "sole full-stack developer",
-    );
-    expect(experiences[0].bullets.join(" ")).toContain("Shopify checkout");
+  it("describes personal contributions and scopes portal and commerce work", () => {
+    const facts = experiences[0].bullets.join(" ");
+    expect(facts).not.toMatch(/sole full-stack developer|final rebate submission/i);
+    for (const detail of ["FormBay", "GreenDeal", "PostgreSQL", "initial", "Shopify checkout", "staging"]) {
+      expect(facts).toContain(detail);
+    }
   });
 
   it("includes the resume-backed DICT software development internship", () => {

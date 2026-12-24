@@ -9,11 +9,11 @@
     "current": true,
     "description": "Building marketplaces, internal reporting tools and workflow integrations for clients.",
     "bullets": [
-      "Owned architecture, frontend, backend, data, integrations, deployment, and maintenance as the sole full-stack developer for the majority of engagements",
-      "Integrated a Flutter rewards app with Shopify checkout and tested discount handling after cart changes and refunds",
-      "Built Synergize credit workflows with database transactions and retry handling for administrative adjustments",
-      "Developed timesheet approvals, KPI corrections and Shopify signup reconciliation for a private operations team",
-      "Automated FormBay submissions for pvDOCS with TypeScript and Playwright, including validation and duplicate prevention"
+      "Built staff review screens, a PostgreSQL queue and a TypeScript worker for pvDOCS. Used Playwright to create and check initial jobs in FormBay and GreenDeal.",
+      "Routed uncertain portal results to staff, wrote operating guides and added browser and database checks to GitHub Actions.",
+      "Connected Flutter rewards to Shopify checkout for InnerFire Co. (March–October 2026). Tested partial and full refunds on a staging order.",
+      "Kept credit checks and purchases in the same PostgreSQL transaction for Synergize. Tested simultaneous orders and repeated approvals.",
+      "Built timesheet approvals that flag conflicting edits. Reconciled Shopify signup receipts with subscriber records and restricted changes to historical KPIs."
     ],
     "skills": [
       "React",
@@ -37,8 +37,8 @@
     "current": false,
     "description": "Built web and mobile tools for internal government workflows.",
     "bullets": [
-      "Built a Django Locator Slip system and contributed to a Flutter/Supabase fleet management application",
-      "Collaborated with stakeholders on requirements, implementation, testing, and documentation"
+      "Contributed to the Django Locator Slip workflow and a Flutter/Supabase fleet app. Checked fuel approval before driver sign-off.",
+      "Tested driver availability and route playback and wrote an acceptance checklist for passengers, drivers and approving staff."
     ],
     "skills": [
       "Django",
@@ -82,10 +82,7 @@
     "end_date": "2023-12-31",
     "current": false,
     "bullets": [
-      "Assisted in event hosting, logistics, and documentation preparation",
-      "Supported multi-team coordination for academic events",
-      "Managed production workflows and documentation systems",
-      "Coordinated with various teams for successful event execution"
+      "Coordinated logistics, hosting and documentation with other teams for campus events."
     ],
     "skills": [
       "Event Management",
@@ -107,8 +104,7 @@
     "bullets": [
       "Handled administrative tasks, documentation, and data entry",
       "Conducted market research and analysis",
-      "Coordinated tenant and vendor communications",
-      "Improved workflow organization and reporting accuracy"
+      "Coordinated tenant and vendor communications"
     ],
     "skills": [
       "Administrative Support",

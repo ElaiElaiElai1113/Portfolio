@@ -88,7 +88,7 @@ export function StaticPage({ pathname }: { pathname: string }) {
           </li>
           <li>
             <a href="/projects/stadiops">
-              Stadiops · Group bookings and scheduling
+              StadiOps · Group bookings and scheduling
             </a>
           </li>
           <li>

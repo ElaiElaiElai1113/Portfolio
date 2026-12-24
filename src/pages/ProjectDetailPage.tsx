@@ -66,8 +66,8 @@ export default function ProjectDetailPage() {
   const {hash,key,state} = useLocation();
   const navigate = useNavigate();
   // Keep links to the original reporting section working after the title change.
-  const anchor = slug === "internal-operations" && hash === "#follow-a-signup-into-a-report"
-    ? "checking-the-live-signup-report"
+  const anchor = slug === "internal-operations" && ["#follow-a-signup-into-a-report", "#checking-the-live-signup-report"].includes(hash)
+    ? "reconciling-shopify-signups"
     : hash.slice(1);
   const topic = topics[slug as keyof typeof topics];
   const caseStudyCardRef = useRef<HTMLDivElement | null>(null);

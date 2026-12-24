@@ -19,8 +19,7 @@ export default function AutomationPage() {
           <p className="text-xs uppercase tracking-[0.24em] text-primary">Automation / Inventory monitoring</p>
           <h1 className="font-serif text-5xl sm:text-7xl font-semibold">ZazaSync</h1>
           <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            I built a TypeScript worker that checks inventory every two hours. A single
-            reading tells you what’s in stock. Two readings tell you what came back.
+            I built inventory checks in TypeScript and Playwright. If a catalog stops loading halfway through, a missing item could still be in stock. I kept the last complete scan and marked uncertain readings as unknown.
           </p>
         </header>
         <section className="surface-paper space-y-6 p-5 sm:p-9" aria-labelledby="compare">
@@ -48,8 +47,8 @@ export default function AutomationPage() {
           </p>
           <dl className="grid gap-5 border-y border-border py-6 sm:grid-cols-3">
             {[
-              ["08:00 · D1 snapshot", previous + " units"],
-              ["10:00 · Worker", check.units === null ? "No reading" : check.units + " units"],
+              ["08:00 · Last scan", previous + " units"],
+              ["10:00 · New scan", check.units === null ? "No reading" : check.units + " units"],
               ["Restock queue", restocked ? "1 new alert" : "No change"],
             ].map(([label, value]) => (
               <div key={label}>
@@ -61,9 +60,9 @@ export default function AutomationPage() {
         </section>
         <ol className="grid gap-8 sm:grid-cols-3">
           {[
-            { Icon: Clock, title: "01 / Check", text: "A scheduled Cloudflare Worker reads the catalog. A short restock between runs can go undetected." },
-            { Icon: Database, title: "02 / Record", text: "D1 stores the inventory snapshots. Crawl status helps distinguish a failed read from zero stock." },
-            { Icon: Bell, title: "03 / Notify", text: "The worker queues a restock alert so notification delivery can happen separately from collection." },
+            { Icon: Clock, title: "01 / Check", text: "The scan records which pages loaded. A short restock between checks can go undetected." },
+            { Icon: Database, title: "02 / Record", text: "A failed scan leaves availability unknown. An explicit zero confirms that the item sold out." },
+            { Icon: Bell, title: "03 / Notify", text: "I used the alert rule, product, channel and day to identify repeat notifications." },
           ].map(({ Icon, title, text }) => (
             <li key={title} className="space-y-3">
               <Icon aria-hidden="true" className="text-primary" />

@@ -17,7 +17,7 @@
   },
   "/automation": {
     "title": "ZazaSync inventory automation",
-    "description": "See how a TypeScript Cloudflare Worker checks inventory every two hours, stores snapshots in D1 and queues restock alerts."
+    "description": "Try a TypeScript inventory example that distinguishes missing readings from zero stock and checks for repeat restock alerts."
   },
   "/certifications": {
     "title": "Certifications",

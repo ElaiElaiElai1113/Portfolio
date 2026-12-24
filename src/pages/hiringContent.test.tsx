@@ -57,7 +57,7 @@ describe("hiring-focused portfolio content", () => {
     expect(screen.getByRole("link", { name: /Try the EasyDrive booking fix/ })).toHaveAttribute(
       "href", "/projects/easydrive-ecosystem#appointments",
     );
-    expect(screen.getByText(/every eligible Shopify signup/)).toBeVisible();
+    expect(screen.getByText(/checked Shopify receipts against subscriber records/)).toBeVisible();
   });
 
   it("lets a repair prospect reproduce a conflict and choose a free slot", () => {

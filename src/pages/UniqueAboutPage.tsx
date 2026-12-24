@@ -66,10 +66,10 @@ export default function UniqueAboutPage() {
                     At EasyDrive Canada, I built inventory imports, appointment APIs and fleet quotes. On WarrantyHub, I worked on pricing and printable contracts. I also built <Link className="text-primary underline underline-offset-4" to="/projects/internal-operations">internal reporting tools</Link> for timesheets and subscriber records.
                     On <Link to="/experience" className="text-primary underline underline-offset-4">an education platform team</Link>,
                     I built tools for publishing courses and tracking lesson progress.
-                    I also helped the team release database changes and evaluate AI workflows.
+                    I moved repeated search work into PostgreSQL, helped release database changes and tested recovery after interrupted AI saves.
                   </p>
                   <p>
-                    One bug I fixed at <Link to="/projects/stadiops" className="text-primary underline underline-offset-4">Stadiops</Link> involved
+                    One bug I fixed at <Link to="/projects/stadiops" className="text-primary underline underline-offset-4">StadiOps</Link> involved
                     two people with the same numeric ID. I corrected the booking
                     logic and added a regression test to catch that case.
                   </p>
@@ -122,14 +122,14 @@ export default function UniqueAboutPage() {
                 icon: Target,
                 title: "Automate Repetitive Work",
                 description:
-                  "I worked on incomplete inventory scans and repeat alerts for ZazaSync. For pvDOCS, I used TypeScript and Playwright to validate forms and prevent duplicate submissions.",
+                  "For pvDOCS, I built a PostgreSQL queue and a TypeScript worker that creates and checks jobs in FormBay and GreenDeal. For ZazaSync, I kept partial scans from erasing known stock levels.",
                 color: "text-sage",
               },
               {
                 icon: Users,
-                title: "Lead & Collaborate",
+                title: "Teamwork and documentation",
                 description:
-                  "I set up a shared Git workflow for three developers and helped release database migrations. I checked that content counts matched before and after the release.",
+                  "I documented portal architecture and testing in two merged pull requests. On a separate education project, I helped release database migrations and checked record counts and access.",
                 color: "text-indigo",
               },
               {

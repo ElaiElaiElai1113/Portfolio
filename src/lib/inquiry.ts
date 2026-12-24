@@ -65,9 +65,9 @@ export const messages = {
     "Where can customers use a balance?",
     "Could we discuss avoiding duplicate gift card charges across stores?",
   ],
-  "pvDOCS · Form recovery": [
+  "pvDOCS · Job recovery": [
     "What happens if the confirmation is missing?",
-    "Could we discuss recovering an interrupted form submission without submitting it twice?",
+    "Could we discuss how to check an interrupted job before trying again?",
   ],
   "Rewards · Mobile checkout": [
     "When should a reward be restored?",

@@ -37,7 +37,7 @@ export default function UniqueHomePage() {
               <small>Full-stack developer · Freelance</small>
             </div>
             <p>
-              Alongside my team contracts, I’ve been the sole full-stack developer on most of my client projects, from database design through deployment and maintenance.
+              I built staff review screens and a job queue for two solar portals. I also connected Shopify checkout to a rewards app and built credit checks for a trading platform.
             </p>
           </div>
           <div className="job">
@@ -73,7 +73,7 @@ export default function UniqueHomePage() {
             <div>
               <h3>
                 <Link to="/projects/stadiops">
-                  Stadiops <ArrowUpRight aria-hidden />
+                  StadiOps <ArrowUpRight aria-hidden />
                 </Link>
               </h3>
               <small>Software developer · Contract</small>
@@ -187,7 +187,7 @@ export default function UniqueHomePage() {
             </div>
             <details>
               <summary>
-                <span className="label">Stadiops</span>
+                <span className="label">StadiOps</span>
                 <span>When two people have the same ID</span>
               </summary>
               <div className="story">
@@ -207,7 +207,7 @@ export default function UniqueHomePage() {
                   both participants the same number in the test data.
                 </p>
                 <Link className="text" to="/projects/stadiops">
-                  Stadiops case study ↗
+                  StadiOps case study ↗
                 </Link>
               </div>
             </details>

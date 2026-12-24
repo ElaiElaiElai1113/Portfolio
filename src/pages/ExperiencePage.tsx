@@ -76,15 +76,24 @@ export default function ExperiencePage() {
             Confidential education platform
           </h2>
           <p className="mt-5 max-w-3xl text-lg leading-relaxed">
-            I built course publishing and lesson progress tools for an education platform. I improved search while keeping each learner’s results within their access permissions.
+            I built course publishing and progress tracking with React and Supabase. I also worked on voice usage limits, audio recovery and the checks that decide which lessons a member can open.
           </p>
+          <div className="releaseNote">
+            <h3>Finding a lesson faster</h3>
+            <p>I precomputed search vectors in PostgreSQL so each query could reuse them. In hosted QA I ran the same four queries twice before and after the change. Mean response time fell from 3.52 seconds to 0.42 seconds across eight admin requests in each run. The results stayed in the same order and signed-out requests were denied in both runs.</p>
+            <p>An earlier feature used embeddings to find passages in approved documents and transcripts. I checked citations against the passages. That feature was later removed.</p>
+          </div>
+          <div className="releaseNote">
+            <h3>Testing the partner portal</h3>
+            <p>I adapted the client’s design for the portal and reviewed 26 pages at 12 viewport sizes, including tablet layouts. I checked keyboard navigation and what happened to a draft when an edit was interrupted.</p>
+          </div>
           <div className="releaseNote">
             <h3>Recovering an interrupted save</h3>
             <p>A lost confirmation could leave a learner unsure whether a draft was saved. I added a check for the saved result before retrying. In a regression test, overlapping retries saved one page without a second AI request.</p>
           </div>
           <div className="releaseNote">
             <h3>Checking a database release</h3>
-            <p>I helped rehearse database changes and checked record counts before and after the release. The counts matched. We checked access separately, because a record can exist without being visible to the right person.</p>
+            <p>I helped rehearse and apply 18 migrations and checked record counts before and after the release. The counts matched. We checked access separately, because a record can exist without being visible to the right person.</p>
           </div>
           <nav aria-label="Learning platform case studies" className="mt-8 flex flex-wrap gap-x-6 gap-y-4">
             {[
@@ -105,10 +114,10 @@ export default function ExperiencePage() {
           </div>
           <h2 id="easydrive-role" className="mt-3 font-serif text-3xl font-semibold sm:text-5xl">EasyDrive Canada</h2>
           <p className="mt-5 max-w-3xl text-lg leading-relaxed">
-            I built vehicle imports and scheduling tools in Next.js and Supabase. I fixed a sync rule that could merge two vehicles with the same stock number and added a PostgreSQL constraint to prevent double bookings.
+            I built vehicle imports and scheduling tools in Next.js and Supabase. I used source URLs and VINs to keep different vehicles separate when a dealer reused a stock number. A PostgreSQL rule allowed only one booked appointment per start time.
           </p>
           <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
-            I connected insurance inquiries to the dealer CRM, calculated fleet payments and built customer document packages. On WarrantyHub, I worked on pricing, printable contracts and provider onboarding.
+            I connected insurance inquiries to the dealer CRM, calculated monthly and biweekly payments and limited signature fields to the right buyer. On WarrantyHub, I worked on pricing, printable contracts and provider onboarding.
           </p>
           <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
             <Link to="/projects/easydrive-ecosystem" className="text-primary underline underline-offset-4">Dealership tools and WarrantyHub</Link>
@@ -128,12 +137,10 @@ export default function ExperiencePage() {
                     Team contract · April – September 2026
                   </p>
                   <h2 className="mt-2 text-xl font-semibold">
-                    Stadiops · Software Developer
+                    StadiOps · Software Developer
                   </h2>
                   <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-                    On a three-developer team, I built participant selection and checkout
-                    features with Next.js and a Laravel API, including coach availability overrides, package adjustments and tax calculations after discounts. I fixed a booking error
-                    involving matching participant IDs and added a regression test.
+                    On a three-developer team, I built group bookings, coach schedule overrides and shift swaps in Next.js against a separate Laravel API. I fixed a booking that could select a parent instead of a child when their IDs matched. I also worked on package limits and checkout tax after discounts.
                   </p>
                 </div>
               </div>

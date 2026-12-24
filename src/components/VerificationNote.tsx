@@ -1,6 +1,14 @@
 import { ChevronDown, ListChecks } from "lucide-react";
 
 const notes: Record<string, [string, string]> = {
+  pvdocs: [
+    "Eight sample jobs in two local portal simulations",
+    "Three FormBay and five GreenDeal examples each created one record with matching details. In separate tests, I simulated a timeout after Create in each portal. Neither test sent another create request. These tests used local fixtures.",
+  ],
+  "innerfire-co": [
+    "A staging order and two refunds",
+    "I followed Shopify webhooks from a partial refund through the remaining refund. The app reversed only the newly refunded amount each time. I used a test payment gateway.",
+  ],
   "internal-operations": [
     "Approvals and signup reporting",
     "In a local database test, a worker resubmitted a timesheet while an admin was reviewing it. The database rejected the outdated approval, accepted the new version once and left the next pay period untouched. Separate tests covered KPI corrections and signup counts.",

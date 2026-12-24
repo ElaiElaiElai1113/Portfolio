@@ -63,7 +63,7 @@ const work = [
     name: "Operations",
     label: "Timesheets",
     scope: "Private client · Anonymized",
-    desc: "I built approval and reporting tools. In a live check, every eligible Shopify signup matched the internal report, with no missing or extra IDs.",
+    desc: "I built timesheet approvals that flag edits during review. I also reconciled Shopify form receipts with subscriber records.",
     action: "Review a timesheet",
     anchor: "experiment",
     tool: ChartColumn,
@@ -71,7 +71,7 @@ const work = [
   {
     art: 2,
     slug: "stadiops",
-    name: "Stadiops",
+    name: "StadiOps",
     label: "Sports booking",
     scope: "Team contribution · Frontend",
     desc: "I built group booking and coach scheduling features. I fixed a checkout bug where two people shared the same numeric ID.",
@@ -417,7 +417,7 @@ export function SelectedTen() {
                           Retry test <ArrowUpRight />
                         </a>
                       ) : slug === "internal-operations" ? (
-                        <Link state={{ workOrigin: key }} to="/projects/internal-operations#checking-the-live-signup-report">
+                        <Link state={{ workOrigin: key }} to="/projects/internal-operations#reconciling-shopify-signups">
                           Report check <ArrowUpRight />
                         </Link>
                       ) : (
@@ -473,13 +473,13 @@ export function SelectedTen() {
         {mode === 1 && (
           <div className="client10 extra10">
             <Link state={{ workOrigin: key }} to="/projects/pvdocs#experiment">
-              pvDOCS · Automation <ArrowUpRight />
+              pvDOCS · Portal jobs <ArrowUpRight />
             </Link>
             <Link state={{ workOrigin: key }} to="/projects/medellin-rewards#experiment">
               Medellín · Rewards <ArrowUpRight />
             </Link>
             <Link state={{ workOrigin: key }} to="/projects/innerfire-co#experiment">
-              Innerfire · Shopify <ArrowUpRight />
+              InnerFire · Shopify <ArrowUpRight />
             </Link>
           </div>
         )}
@@ -535,9 +535,9 @@ export function SelectedTen() {
           <span>Two orders, one balance. Run two simultaneous SQLite transactions and inspect the debits.</span>
           <b>Run the lab <ArrowRight /></b>
         </Link>
-        <Link className="git10 report16" to="/projects/internal-operations#checking-the-live-signup-report">
+        <Link className="git10 report16" to="/projects/internal-operations#reconciling-shopify-signups">
           <strong><ChartColumn />Signup report</strong>
-          <span>Every eligible Shopify signup matched the internal report in a December 2026 check.</span>
+          <span>See how I checked Shopify receipts against subscriber records and handled duplicates.</span>
           <b>See the check <ArrowUpRight /></b>
         </Link>
         <div className="browse10">
@@ -571,7 +571,7 @@ export function SelectedTen() {
             ["medellin-rewards", "Rewards"],
             ["report", "Reporting"],
             ["easydrive-ecosystem", "Inventory"],
-            ["pvdocs", "Form recovery"],
+            ["pvdocs", "Portal jobs"],
             ["mobile", "Mobile checkout"],
             ["ai-call-review", "AI review"],
           ].map(([key, label]) => (

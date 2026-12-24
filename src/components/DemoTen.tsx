@@ -674,14 +674,14 @@ const demo: Record<string, Case> = {
     ],
   },
   pvdocs: {
-    topic: "pvDOCS · Form recovery",
-    title: "Did the form go through?",
+    topic: "pvDOCS · Job recovery",
+    title: "Was the solar job saved?",
     labels: ["Portal response", "Next step"],
     states: [
       {
         a: "Interrupted",
         b: "Check status",
-        body: "The connection stopped after submission. Choose the evidence returned by the portal before taking another action.",
+        body: "The connection dropped after the worker clicked Create. Choose what the portal shows when the worker looks for the job.",
         actions: [
           ["Unclear match", 1],
           ["Record found", 2],
@@ -691,26 +691,26 @@ const demo: Record<string, Case> = {
       {
         a: "Ambiguous",
         b: "Human review",
-        body: "A similar record exists. Pause the run and keep the evidence for review instead of sending another submission.",
+        body: "A similar record exists. Pause the run and keep the evidence for review instead of creating another job.",
         warn: true,
         actions: [["Check again", 0]],
       },
       {
         a: "Found",
         b: "Reconcile",
-        body: "Keep the matched record for an operator to confirm. Another submission risks a duplicate.",
+        body: "Keep the matched record for an operator to confirm. Another create request risks a duplicate.",
         actions: [["Check again", 0]],
       },
       {
         a: "No match",
         b: "Verify again",
-        body: "One negative result is insufficient. Check a second time with the same form and current evidence.",
+        body: "One negative result is insufficient. Check a second time using the reviewed installation details.",
         actions: [["Repeat lookup", 4]],
       },
       {
         a: "Two checks",
         b: "Review closure",
-        body: "The operator can now review closure of this paused run. That decision does not automatically resubmit the form.",
+        body: "The operator can now review closure of this paused run. Closing a run does not create a new job.",
         actions: [],
       },
     ],
